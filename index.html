@@ -339,6 +339,20 @@ html.xmas footer::before{content:"";position:absolute;left:0;right:0;top:0;heigh
 @media (prefers-reduced-motion: reduce){.xg i{animation:none}}
 </style>
 <script>(function(){var d=new Date();if(d>=new Date(2026,10,1)&&d<new Date(2027,0,9))document.documentElement.classList.add("xmas")})();</script>
+<style id="multi-css">
+.art.multi{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:240px;position:relative;cursor:pointer;background:#fff}
+.art.multi.m2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.art.multi img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.art.multi.m3 img:first-child{grid-row:1/3}
+.art.multi .mbadge{position:absolute;right:10px;bottom:10px;background:rgba(23,23,23,.88);color:#fff;font:600 12px Arial,sans-serif;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.art.multi:hover img,.art.multi:focus-visible img{filter:brightness(.92)}
+.card .more{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#8a6d0a}
+.vcount{color:#ddd;font:600 13px Arial,sans-serif;margin-top:10px;letter-spacing:.5px}
+.vthumbs{display:flex;gap:8px;margin-top:12px;max-width:94vw;overflow-x:auto;padding:2px}
+.vthumbs img{width:56px;height:56px;max-width:none;max-height:none;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;border:2px solid transparent;flex:none}
+.vthumbs img.on{opacity:1;border-color:#e7b928}
+.vthumbs.hidden,.vcount.hidden{display:none}
+</style>
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Introduction MINZOTO Lab">
@@ -690,6 +704,8 @@ target="_blank" rel="noopener" data-t="contactBtn" data-tl="Contact : bouton Wha
 <button class="prev" id="vPrev" type="button" aria-label="Création précédente">‹</button>
 <img id="vImg" alt="">
 <div class="cap" id="vCap"></div>
+<div class="vcount hidden" id="vCount"></div>
+<div class="vthumbs hidden" id="vThumbs"></div>
 <button class="next" id="vNext" type="button" aria-label="Création suivante">›</button>
 </div>
 <a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp"
@@ -729,9 +745,15 @@ el.addEventListener("blur", () => { const n = normPhone(el.value); if (el.value.
 });
 let works = [], shown = [], curCat = "Tout", viewerIdx = -1;
 const hasImg = p => !!(p && p.image && /^data:image\//.test(p.image));
+const imgsOf = p => Array.isArray(p && p.images) ? p.images.filter(x => /^data:image\//.test(x)) : [];
+const isMulti = p => imgsOf(p).length >= 2;
 function renderGallery() {
 shown = curCat === "Tout" ? works : works.filter(p => p.category === curCat);
 document.getElementById("projectGrid").innerHTML = shown.map((p, i) => {
+if (isMulti(p)) {
+const im = imgsOf(p), n = im.length;
+return `<article class="card"><div class="art multi m${Math.min(3, n)}" data-group="${i}" role="button" tabindex="0" aria-label="Voir les ${n} photos : ${esc(p.name)}">${im.slice(0, 3).map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}<span class="mbadge">${n} photos</span></div><div class="card-body"><h3>${esc(p.name)}</h3><p class="intro">${esc(p.category)} — ${esc(p.description)}</p><span class="more">Voir toutes les photos ›</span></div></article>`;
+}
 const has = hasImg(p);
 const img = has
 ? `<img src="${p.image}" alt="${esc(p.name)}" loading="lazy">`
@@ -761,23 +783,48 @@ const c = e.target.getAttribute && e.target.getAttribute("data-cat");
 if (c === null || c === undefined) return;
 curCat = c; renderChips(); renderGallery();
 });
-function showViewer(i) {
-const p = shown[i];
-if (!hasImg(p)) return;
-viewerIdx = i;
-document.getElementById("vImg").src = p.image;
-document.getElementById("vImg").alt = p.name || "";
-const desc = p.description && p.description !== "Aucune description" ? " — " + p.description : "";
-document.getElementById("vCap").textContent = (p.name || "") + desc;
+let vList = [], vIdx = 0, vGroup = false;
+function paintViewer() {
+const it = vList[vIdx];
+if (!it) return;
+document.getElementById("vImg").src = it.src;
+document.getElementById("vImg").alt = it.alt || "";
+document.getElementById("vCap").textContent = it.cap || "";
+const cnt = document.getElementById("vCount"), th = document.getElementById("vThumbs");
+cnt.classList.toggle("hidden", !vGroup);
+th.classList.toggle("hidden", !vGroup);
+if (vGroup) {
+cnt.textContent = (vIdx + 1) + " / " + vList.length;
+th.innerHTML = vList.map((x, k) => `<img src="${x.src}" alt="" data-th="${k}" class="${k === vIdx ? "on" : ""}">`).join("");
+const on = th.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({block: "nearest", inline: "center"});
+}
 document.getElementById("viewer").classList.remove("hidden");
 document.body.style.overflow = "hidden";
 }
-function stepViewer(dir) {
-let i = viewerIdx;
-for (let k = 0; k < shown.length; k++) {
-i = (i + dir + shown.length) % shown.length;
-if (hasImg(shown[i])) { showViewer(i); return; }
+function showViewer(i) {
+const p = shown[i];
+if (!hasImg(p)) return;
+vGroup = false;
+vList = []; let at = 0;
+shown.forEach((w, k) => {
+if (!hasImg(w) || isMulti(w)) return;
+if (k === i) at = vList.length;
+const d = w.description && w.description !== "Aucune description" ? " — " + w.description : "";
+vList.push({src: w.image, alt: w.name || "", cap: (w.name || "") + d});
+});
+vIdx = at; paintViewer();
 }
+function openGroup(i) {
+const p = shown[i];
+if (!isMulti(p)) return;
+vGroup = true;
+const d = p.description && p.description !== "Aucune description" ? " — " + p.description : "";
+vList = imgsOf(p).map((u, k) => ({src: u, alt: p.name || "", cap: (p.name || "") + d}));
+vIdx = 0; paintViewer();
+}
+function stepViewer(dir) {
+if (vList.length < 2) return;
+vIdx = (vIdx + dir + vList.length) % vList.length; paintViewer();
 }
 function closeViewer() {
 document.getElementById("viewer").classList.add("hidden");
@@ -785,9 +832,23 @@ document.getElementById("vImg").removeAttribute("src");
 document.body.style.overflow = "";
 }
 document.getElementById("projectGrid").addEventListener("click", e => {
+const g = e.target.closest && e.target.closest("[data-group]");
+if (g) { openGroup(Number(g.getAttribute("data-group"))); return; }
 const el = e.target.closest && e.target.closest("[data-view]");
 if (el) showViewer(Number(el.getAttribute("data-view")));
 });
+document.getElementById("projectGrid").addEventListener("keydown", e => {
+if (e.key !== "Enter" && e.key !== " ") return;
+const g = e.target.closest && e.target.closest("[data-group]");
+if (g) { e.preventDefault(); openGroup(Number(g.getAttribute("data-group"))); }
+});
+document.getElementById("vThumbs").addEventListener("click", e => {
+const t = e.target.getAttribute && e.target.getAttribute("data-th");
+if (t !== null && t !== undefined) { vIdx = Number(t); paintViewer(); }
+});
+(function(){var v=document.getElementById("viewer"),x0=null;
+v.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+v.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)stepViewer(dx<0?1:-1)},{passive:true});})();
 document.getElementById("vClose").addEventListener("click", closeViewer);
 document.getElementById("vPrev").addEventListener("click", () => stepViewer(-1));
 document.getElementById("vNext").addEventListener("click", () => stepViewer(1));
@@ -1015,12 +1076,60 @@ try { localStorage.setItem("mz_news", nid); } catch (e) {}
 })();
 const memberForm = document.getElementById("memberForm");
 const mMsg = document.getElementById("mMsg");
-function memberDone() {
+function memberDone(isNew, who) {
 memberForm.classList.add("hidden");
-document.getElementById("mDone").classList.remove("hidden");
+const d = document.getElementById("mDone");
+if (isNew) {
+const first = String(who || "").trim().split(" ")[0];
+d.innerHTML = "<strong>🎉 Félicitations" + (first ? " " + first.replace(/[<>&"]/g, "") : "") + " !</strong><br>Tu fais maintenant partie de la communauté MINZOTO Lab. Tu seras prévenu(e) des nouveautés.";
+}
+d.classList.remove("hidden");
+if (isNew) { try { d.scrollIntoView({block: "center", behavior: "smooth"}); } catch (e) {} fireworks(); }
+}
+function fireworks() {
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const c = document.createElement("canvas");
+c.setAttribute("aria-hidden", "true");
+c.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:10002";
+document.body.appendChild(c);
+const dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+c.width = W * dpr; c.height = H * dpr;
+const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineCap = "round";
+const cols = [[255, 214, 64], [255, 255, 255], [255, 125, 90], [120, 200, 255], [195, 150, 255], [120, 230, 160]];
+const P = [], R = [], t0 = performance.now(), times = [0, 350, 800, 1250, 1750, 2300, 2900];
+let next = 0;
+function launch() { R.push({x: W * (.15 + Math.random() * .7), y: H + 8, vy: -(Math.max(9, H * .013) + Math.random() * 3), ty: H * (.15 + Math.random() * .3)}); }
+function burst(px, py) {
+const col = cols[Math.floor(Math.random() * cols.length)], col2 = cols[Math.floor(Math.random() * cols.length)], n = 80;
+for (let i = 0; i < n; i++) {
+const a = Math.PI * 2 * i / n + Math.random() * .08, sp = (i % 2 ? 1.6 : 3.1) + Math.random() * 1.4;
+P.push({x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 1, d: .011 + Math.random() * .008, c: i % 5 === 0 ? col2 : col});
+}
+}
+function tick(t) {
+x.clearRect(0, 0, W, H);
+const el = t - t0;
+while (next < times.length && el >= times[next]) { launch(); next++; }
+for (let i = R.length - 1; i >= 0; i--) {
+const r = R[i];
+x.strokeStyle = "rgba(255,235,170,.9)"; x.lineWidth = 2; x.beginPath(); x.moveTo(r.x, r.y - r.vy * 2); x.lineTo(r.x, r.y); x.stroke();
+r.y += r.vy;
+if (r.y <= r.ty) { burst(r.x, r.y); R.splice(i, 1); }
+}
+for (let i = P.length - 1; i >= 0; i--) {
+const p = P[i], px = p.x, py = p.y;
+p.vx *= .985; p.vy = p.vy * .985 + .05; p.x += p.vx; p.y += p.vy; p.l -= p.d;
+if (p.l <= 0) { P.splice(i, 1); continue; }
+x.strokeStyle = "rgba(" + p.c[0] + "," + p.c[1] + "," + p.c[2] + "," + p.l.toFixed(2) + ")";
+x.lineWidth = 1 + p.l * 1.6; x.beginPath(); x.moveTo(px, py); x.lineTo(p.x, p.y); x.stroke();
+}
+if (next < times.length || R.length || P.length) requestAnimationFrame(tick);
+else c.remove();
+}
+requestAnimationFrame(tick);
 }
 function memberSay(text, ok) { mMsg.textContent = text; mMsg.className = "mmsg " + (ok ? "ok" : "err"); }
-try { if (localStorage.getItem("mz_member")) memberDone(); } catch (e) {}
+try { if (localStorage.getItem("mz_member")) memberDone(false); } catch (e) {}
 function fbHandle(v) {
 let s = String(v || "").trim();
 if (/^(https?:\/\/|www\.|m\.|facebook\.com|fb\.com)/i.test(s)) {
@@ -1057,7 +1166,7 @@ if (fbRaw) data.facebook = fbRaw.slice(0, 200);
 if (email) data.email = email;
 await setDoc(doc(db, "members", wa || ("fb_" + fbId)), data);
 try { localStorage.setItem("mz_member", "1"); } catch (e) {}
-memberDone();
+memberDone(true, name);
 } catch (e) {
 memberSay(e.code === "permission-denied"
 ? "Ce numéro ou ce compte Facebook est peut-être déjà inscrit. Sinon, réessaie un peu plus tard."
