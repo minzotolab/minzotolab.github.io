@@ -315,6 +315,30 @@ transition: opacity .4s ease; animation: introHint 1.8s ease-in-out infinite;
 #oBtn:disabled { opacity: .6; cursor: default; }
 </style>
 <noscript><style>#intro { display: none !important; }</style></noscript>
+<style id="xmas-css">
+/* ===== Noël (actif du 1er novembre au 8 janvier, puis se désactive tout seul) ===== */
+.xg,.xcaps,.xpill,#xToggle{display:none}
+html.xmas .xg{display:block}
+html.xmas .xcaps{display:inline}
+html.xmas .xpill{display:inline-flex}
+html.xmas #xToggle{display:block}
+html.introOn #xToggle{display:none}
+.xg{position:relative;height:30px;overflow:hidden;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='30'%3E%3Cpath d='M0 2Q38 26 76 2' fill='none' stroke='%23263a2f' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0/76px 30px}
+.xg i{--c:#e53935;position:absolute;top:9px;width:8px;height:13px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.95) 0 9%,var(--c) 48%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 9px 2px color-mix(in srgb,var(--c) 55%,transparent);animation:xtw 2.4s ease-in-out infinite}
+.xg i::before{content:"";position:absolute;left:1.5px;top:-4px;width:5px;height:5px;background:linear-gradient(90deg,#6b6b6b,#c9c9c9 45%,#5a5a5a);border-radius:1px 1px 0 0}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.45}}
+.xpill{align-items:center;gap:10px;margin:0 0 18px;padding:7px 18px;border-radius:999px;background:#fff;border:1px solid #dcc27a;color:#7e1f27;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;box-shadow:0 2px 12px rgba(120,90,20,.08)}
+.xpill b{color:#c9a227;font-size:12px;font-weight:400}
+.xsnow{position:relative}
+.xsnow::before{content:"";position:absolute;left:7%;right:7%;top:-6px;height:10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23dbe6f4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9C3 6 6 6 9 5C14 2 20 4 26 3C33 1 40 3.5 47 2.5C55 1 62 3 69 2.5C76 1.5 82 3 88 4.5C93 5.5 97 6 100 9C96 8.5 93 9.5 89 8.5C84 9.5 80 8 75 9C70 10 66 8.5 60 9.2C54 10 50 8.8 44 9.4C38 10 34 8.8 28 9.3C22 10 18 8.8 13 9.2C9 9.6 4 8.5 0 9Z' fill='url(%23g)'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:url(#xRough) drop-shadow(0 1px 1px rgba(70,100,150,.4))}
+html.xmas footer{position:relative}
+html.xmas footer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='14' viewBox='0 0 360 14'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cddbee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 H360 V6.2 C343.0 6.2 343.0 8.0 326.0 8.0 C319.0 8.0 319.0 5.8 312.0 5.8 C301.0 5.8 301.0 6.2 290.0 6.2 C283.0 6.2 283.0 6.5 276.0 6.5 C265.0 6.5 265.0 6.6 254.0 6.6 C245.0 6.6 245.0 6.1 236.0 6.1 C225.0 6.1 225.0 8.4 214.0 8.4 C207.0 8.4 207.0 9.2 200.0 9.2 C191.0 9.2 191.0 3.4 182.0 3.4 C175.0 3.4 175.0 7.4 168.0 7.4 C159.0 7.4 159.0 9.8 150.0 9.8 C137.0 9.8 137.0 7.2 124.0 7.2 C117.0 7.2 117.0 4.0 110.0 4.0 C99.0 4.0 99.0 3.7 88.0 3.7 C79.0 3.7 79.0 7.4 70.0 7.4 C57.0 7.4 57.0 4.3 44.0 4.3 C35.0 4.3 35.0 6.2 26.0 6.2 C13.0 6.2 13.0 6.2 0.0 6.2Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x 0 0/360px 14px;filter:url(#xRough)}
+#xSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10001}
+#xToggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;border:0;border-radius:999px;background:rgba(23,23,23,.82);color:#fff;font:600 12px Arial,sans-serif;padding:9px 13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#xToggle[aria-pressed="false"]{opacity:.7}
+@media (prefers-reduced-motion: reduce){.xg i{animation:none}}
+</style>
+<script>(function(){var d=new Date();if(d>=new Date(2026,10,1)&&d<new Date(2027,0,9))document.documentElement.classList.add("xmas")})();</script>
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Introduction MINZOTO Lab">
@@ -467,6 +491,7 @@ resize();
 raf = requestAnimationFrame(frame);
 })();
 </script>
+<div class="xg" id="xGarland" aria-hidden="true"></div>
 <div id="newsBar" class="news hidden" role="status">
 <span><b>Nouveau :</b><span id="newsText"></span></span>
 <button id="newsClose" type="button" aria-label="Fermer l'annonce">×</button>
@@ -495,6 +520,11 @@ raf = requestAnimationFrame(frame);
 <use class="s1" href="#star" transform="translate(452 245) scale(197 215)"/>
 <use class="s2" href="#star" transform="translate(672 128) scale(95 100)"/>
 <use class="s3" href="#star" transform="translate(698 355) scale(135 137)"/>
+</g>
+<g class="xcaps" style="filter:url(#xRoughH) drop-shadow(0 1.5px 1px rgba(60,90,140,.4))">
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(452 245) scale(197 215)"/>
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(672 128) scale(95 100)"/>
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(698 355) scale(135 137)"/>
 </g>
 </svg>
 <h1><b id="heroT1">Les idées deviennent</b><br><span id="heroT2">des créations.</span></h1>
@@ -1038,5 +1068,76 @@ btn.disabled = false;
 </script>
 <div style="background:#171717;text-align:center;padding:0 0 22px"><a href="/administration/" style="display:inline-block;color:#e7b928;border:1px solid #e7b928;border-radius:999px;padding:9px 18px;font-size:13px;text-decoration:none">Administration</a></div>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="xStarP" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/>
+<linearGradient id="xSnowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e0f1"/></linearGradient>
+<mask id="xM" maskUnits="userSpaceOnUse" x="-2" y="-2" width="4" height="4"><rect x="-2" y="-2" width="4" height="4" fill="#fff"/><use href="#xStarP" fill="#000" transform="translate(0 0.24)"/></mask>
+<filter id="xRough" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="xRoughH" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="xRoughI" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="9" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.05" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<button id="xToggle" type="button" aria-pressed="true">❄ Neige</button>
+<script>
+(function(){
+var root=document.documentElement;
+if(!root.classList.contains("xmas"))return;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+Array.prototype.forEach.call(document.querySelectorAll(".isvg"),function(sv){
+ var p=document.createElementNS("http://www.w3.org/2000/svg","use");
+ p.setAttribute("href","#xStarP");p.setAttribute("fill","url(#xSnowG)");p.setAttribute("mask","url(#xM)");p.setAttribute("style","filter:url(#xRoughI)");sv.appendChild(p);
+});
+var d=new Date(),yr=d.getMonth()>=5?d.getFullYear()+1:d.getFullYear();
+var hm=document.querySelector(".hero-main");
+if(hm)hm.insertAdjacentHTML("afterbegin",'<div class="xpill"><b>✦</b>Joyeux Noël et bonne année '+yr+'<b>✦</b></div>');
+Array.prototype.forEach.call(document.querySelectorAll(".join-top,.btn.gold,.info-card.pitch"),function(e){e.classList.add("xsnow");});
+var g=document.getElementById("xGarland"),cols=["#e53935","#f2b01e","#2e9e57","#2f80d9"];
+function bulbs(){
+ if(!g)return;g.innerHTML="";
+ var n=Math.ceil(g.clientWidth/76)+1;
+ for(var k=0;k<n;k++)for(var j=0;j<2;j++){
+  var i=document.createElement("i"),idx=k*2+j;
+  i.style.left=(k*76+(j?57:19)-4)+"px";i.style.setProperty("--c",cols[idx%4]);i.style.animationDelay=((idx%4)*0.6)+"s";
+  g.appendChild(i);
+ }
+}
+bulbs();window.addEventListener("resize",bulbs);
+var cv=document.createElement("canvas");cv.id="xSnow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+var ctx=cv.getContext("2d"),W=0,H=0,flakes=[],on=!reduce,dpr=Math.min(2,window.devicePixelRatio||1),btn=document.getElementById("xToggle");
+try{if(localStorage.getItem("mz_snow")==="off")on=false;}catch(e){}
+function sprite(){
+ var s=64,c=document.createElement("canvas");c.width=c.height=s;var x=c.getContext("2d");
+ var gr=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+ gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.4,"rgba(240,246,253,.95)");gr.addColorStop(.7,"rgba(205,220,240,.55)");gr.addColorStop(1,"rgba(190,208,232,0)");
+ x.fillStyle=gr;x.fillRect(0,0,s,s);return c;
+}
+var SP=sprite();
+function mk(init){
+ var z=Math.random();
+ return{x:Math.random()*W,y:init?Math.random()*H:-12,z:z,r:2+z*z*7,v:.3+z*1.25,a:.35+z*.5,s:Math.random()*6.28,w:.15+Math.random()*.45};
+}
+function resize(){
+ W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ var n=Math.round(Math.min(60,Math.max(24,W*H/17000)));
+ while(flakes.length<n)flakes.push(mk(true));flakes.length=n;
+}
+resize();window.addEventListener("resize",resize);
+function paintBtn(){btn.setAttribute("aria-pressed",on?"true":"false");btn.textContent=on?"❄ Neige":"❄ Neige : arrêtée";}
+paintBtn();
+btn.addEventListener("click",function(){on=!on;try{localStorage.setItem("mz_snow",on?"on":"off");}catch(e){}paintBtn();if(!on)ctx.clearRect(0,0,W,H);});
+var last=0;
+function frame(t){
+ requestAnimationFrame(frame);
+ if(!on||document.hidden||t-last<33)return;
+ last=t;ctx.clearRect(0,0,W,H);
+ for(var i=0;i<flakes.length;i++){
+  var f=flakes[i];f.y+=f.v;f.s+=.018;f.x+=Math.sin(f.s)*f.w+.12;
+  if(f.y>H+14||f.x>W+14){flakes[i]=f=mk(false);}
+  ctx.globalAlpha=f.a;ctx.drawImage(SP,f.x-f.r,f.y-f.r,f.r*2,f.r*2);
+ }
+ ctx.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
