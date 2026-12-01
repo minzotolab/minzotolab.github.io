@@ -3,1581 +3,1141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Administration | MINZOTO Lab</title>
-<meta name="description" content="Studio créatif">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="minzotolab.github.io">
-<meta property="og:title" content="Administration | MINZOTO Lab">
-<meta property="og:description" content="Studio créatif">
-<meta property="og:url" content="https://minzotolab.github.io/admin/">
+<title>MINZOTO Lab | Studio créatif</title>
+<meta name="description" content="MINZOTO Lab, studio créatif : logos, affiches, portraits numériques et retouche photo.">
 <meta name="theme-color" content="#171717">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/icons/admin.webmanifest">
+<link rel="manifest" href="/icons/site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MINZOTO Lab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MINZOTO Lab">
+<meta property="og:title" content="MINZOTO Lab | Studio créatif">
+<meta property="og:description" content="Logos, affiches, portraits numériques et retouche photo. Demande ton devis et deviens membre pour être prévenu(e) des nouveautés.">
+<meta property="og:url" content="https://minzotolab.github.io/">
+<meta property="og:image" content="https://minzotolab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f3;color:#202020}
-header{background:#171717;color:white;padding:22px}
-header strong{font-size:22px}
-header span{color:#e7b928}
-header p{color:#bbb;margin-bottom:0}
-main{max-width:950px;margin:auto;padding:22px}
-h1{font-size:27px}
-.muted{color:#777;font-size:14px;line-height:1.5}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-button{border:0;border-radius:7px;padding:12px 15px;background:#222;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
-nav button{background:white;color:#333;border:1px solid #ddd}
-nav button.active,.gold{background:#e7b928;color:#171717}
-.panel{background:white;border:1px solid #e6e6e6;border-radius:12px;padding:18px;margin:14px 0}
-.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.number{font-size:26px;font-weight:bold;margin-top:8px}
-label{display:block;font-size:14px;font-weight:bold;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font:inherit;background:white}
-textarea{min-height:75px}
-#projectDescription{min-height:150px}
-.item{border-bottom:1px solid #eee;padding:15px 0}
-.item:last-child{border:0}
-.item strong{display:block;margin-bottom:6px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small{padding:8px 10px;font-size:12px}
-.danger{background:#f8e5e5;color:#8d2222}
-.hidden{display:none!important}
-.notice{background:#fff6d8;padding:13px;border-radius:8px;font-size:13px;line-height:1.5}
-.error{color:#8d2222;font-size:14px;margin:12px 0 0;min-height:18px}
-.ok{color:#2c6e2c;font-size:14px;margin:12px 0 0;min-height:18px}
-#loginBox{max-width:420px;margin:40px auto}
-#loginBox button{width:100%;margin-top:18px}
-.logout{background:#333;color:#fff;padding:9px 12px;font-size:13px}
-.thumb{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #eee;flex:none;background:#f3f3f3}
-.proj{display:flex;gap:14px;align-items:center}
-.proj .info{flex:1;min-width:0}
-.preview{display:block;max-width:100%;max-height:240px;margin-top:10px;border-radius:8px;border:1px solid #eee}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chips button{background:#f0f0ee;color:#333;border:1px solid #ddd}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.wa{background:#25d366;color:#fff}
-.mail{background:#222;color:#fff}
-.fb{background:#0866ff;color:#fff}
-.member-line{word-break:break-all}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
-.modal .box{background:#fff;border-radius:14px;padding:18px;max-width:430px;width:100%;max-height:92vh;overflow:auto}
-.modal .box h3{margin:0 0 4px}
-.choice{display:block;width:100%;margin-top:10px;text-align:left;background:#f4f4f1;color:#202020;border:1px solid #ddd;padding:13px 14px}
-.choice small{display:block;font-weight:normal;color:#666;margin-top:3px}
-.hint-box{background:#fff6d8;border-radius:8px;padding:11px;font-size:13px;line-height:1.5;margin-top:12px}
-details.notice summary{cursor:pointer}
-.field-hd{margin:22px 0 0;font-size:13px;color:#9c7810;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:520px){main{padding:15px}.stat{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+:root {
+--gold: #e7b928;
+--dark: #171717;
+--muted: #777;
+--light: #faf9f6;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+color: var(--dark);
+background: white;
+}
+header {
+padding: 20px 6%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #eee;
+}
+.logo { font-size: 23px; font-weight: 800; }
+.logo span { color: var(--gold); }
+nav a {
+margin-left: 16px;
+color: #333;
+text-decoration: none;
+font-size: 14px;
+}
+.hero {
+padding: 75px 7%;
+background: var(--light);
+text-align: center;
+}
+.stars { color: var(--gold); font-size: 36px; letter-spacing: 8px; }
+.logo-stars { width: 120px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.logo-stars use { transform-box: fill-box; transform-origin: center; }
+@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+.logo-stars .s1 { animation: twinkle 3.6s ease-in-out infinite; }
+.logo-stars .s2 { animation: twinkle 3.6s ease-in-out .9s infinite; }
+.logo-stars .s3 { animation: twinkle 3.6s ease-in-out 1.8s infinite; }
+@media (prefers-reduced-motion: reduce) { .logo-stars use { animation: none !important; } }
+.hero h1 {
+font-size: clamp(35px, 7vw, 65px);
+margin: 18px 0;
+line-height: 1.08;
+}
+.hero h1 b { font-weight: inherit; }
+.hero h1 span { color: #c69a16; }
+.hero p {
+color: #666;
+line-height: 1.8;
+max-width: 600px;
+margin: 18px auto 28px;
+}
+.btn {
+display: inline-block;
+padding: 14px 23px;
+background: var(--dark);
+color: white;
+border-radius: 5px;
+text-decoration: none;
+margin: 5px;
+}
+.btn.gold { background: var(--gold); color: #171717; }
+section { padding: 55px 7%; }
+h2 { font-size: 30px; margin-bottom: 10px; }
+.intro { color: var(--muted); line-height: 1.7; }
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 18px;
+margin-top: 28px;
+}
+.card {
+border: 1px solid #eee;
+border-radius: 10px;
+overflow: hidden;
+background: white;
+}
+.art {
+height: 155px;
+display: grid;
+place-items: center;
+background: #f3ead0;
+color: #665018;
+font-size: 25px;
+font-weight: bold;
+}
+.art{overflow:hidden}
+.art img{width:100%;height:auto;display:block}
+.art.has-img{height:auto;display:block;background:#f4f4f2}
+#projectGrid{align-items:start}
+.card:nth-child(2) .art { background: #e7e7e7; }
+.card:nth-child(3) .art { background: #eee5e1; }
+.card:nth-child(4) .art { background: #e4e8dc; }
+.card-body { padding: 18px; }
+.card h3 { margin: 0 0 8px; }
+.price { font-weight: bold; color: #9c7810; }
+.services { background: var(--light); }
+.contact { text-align: center; }
+footer {
+padding: 25px;
+background: var(--dark);
+color: white;
+text-align: center;
+font-size: 13px;
+}
+.hidden { display: none !important; }
+.news {
+background: var(--gold);
+color: #171717;
+padding: 12px 6%;
+display: flex;
+gap: 12px;
+align-items: center;
+justify-content: space-between;
+font-size: 14px;
+line-height: 1.5;
+}
+.news button {
+border: 0;
+background: transparent;
+color: #171717;
+font-size: 24px;
+line-height: 1;
+cursor: pointer;
+padding: 0 4px;
+}
+.member { text-align: center; }
+.form { max-width: 420px; margin: 24px auto 0; text-align: left; }
+.form label { display: block; font-size: 14px; font-weight: bold; margin: 14px 0 6px; }
+.form input[type=email],
+.form input[type=text],
+.form select,
+.form textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #ccc;
+border-radius: 7px;
+font: inherit;
+font-size: 16px;
+background: white;
+}
+.form textarea { min-height: 110px; resize: vertical; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form label.check {
+display: flex;
+gap: 10px;
+align-items: flex-start;
+font-weight: normal;
+font-size: 13px;
+color: #555;
+line-height: 1.5;
+}
+.form label.check input { margin-top: 3px; flex: none; }
+#mBtn, #qBtn { width: 100%; margin: 16px 0 0; border: 0; cursor: pointer; font: inherit; font-weight: bold; }
+#mBtn:disabled, #qBtn:disabled { opacity: .6; cursor: default; }
+.hint { font-size: 13px; color: #777; margin: 8px 0 0; line-height: 1.5; }
+.mmsg { min-height: 20px; font-size: 14px; margin: 12px 0 0; text-align: center; }
+.mmsg.ok { color: #2c6e2c; }
+.mmsg.err { color: #8d2222; }
+.quote, .member { text-align: center; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chip {
+border: 1px solid #ddd; background: white; color: #333;
+padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip.active { background: var(--dark); color: white; border-color: var(--dark); }
+.art.has-img { cursor: zoom-in; }
+.viewer {
+position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92);
+display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+}
+.viewer img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 6px; }
+.viewer .cap { color: #eee; text-align: center; margin-top: 12px; max-width: 640px; font-size: 14px; line-height: 1.5; }
+.viewer button {
+position: absolute; border: 0; background: rgba(255,255,255,.18); color: white;
+width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.viewer .x { top: 14px; right: 14px; }
+.viewer .prev { left: 10px; top: 50%; }
+.viewer .next { right: 10px; top: 50%; }
+.wa-float {
+position: fixed; right: 16px; bottom: 16px; z-index: 40;
+background: #25d366; color: #fff; padding: 13px 18px; border-radius: 999px;
+text-decoration: none; font-weight: bold; font-size: 15px;
+display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.28);
+}
+.wa-float svg { width: 22px; height: 22px; flex: none; }
+.promo { background: #fff6d8; }
+.promo-card { border-color: #ecd58a; }
+.badge {
+display: inline-block; background: var(--gold); color: #171717;
+font-weight: bold; font-size: 12px; padding: 4px 9px; border-radius: 999px; margin-bottom: 8px;
+}
+.when { color: #8d2222; font-weight: bold; font-size: 13px; margin: 8px 0 0; }
+.avis { font-style: italic; line-height: 1.7; color: #444; margin: 0 0 12px; }
+.who { font-weight: bold; margin: 0; color: #9c7810; font-size: 14px; }
+@media(max-width:600px) {
+header { padding: 17px 5%; flex-wrap: wrap; gap: 8px 12px; }
+footer { padding-bottom: 84px; }
+nav a { margin-left: 8px; font-size: 12px; }
+.logo { font-size: 19px; }
+.hero { padding: 55px 6%; }
+section { padding: 42px 6%; }
+}
+header { padding: 12px 5%; gap: 8px 14px; flex-wrap: wrap; }
+.head-right { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; order: 3; }
+header .logo { order: 1; }
+header nav { order: 2; }
+.join-top {
+display: inline-block; background: #ffdd12; color: #000; font-weight: 800; font-size: 14px;
+padding: 10px 16px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+box-shadow: 0 0 0 0 rgba(255,221,18,.6); animation: joinPulse 2.6s ease-out infinite;
+}
+.join-top:hover { background: #ffe94d; }
+@keyframes joinPulse { 0% { box-shadow: 0 0 0 0 rgba(255,221,18,.55); } 70%,100% { box-shadow: 0 0 0 12px rgba(255,221,18,0); } }
+.hero {
+padding: 14px 5% 22px; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 3vh, 30px);
+min-height: calc(100vh - 74px); min-height: calc(100svh - 74px); justify-content: center;
+}
+.hero-main { display: flex; flex-direction: column; align-items: center; max-width: 640px; }
+.logo-stars { width: 54px; }
+.hero h1 { font-size: clamp(26px, 5.2vw, 46px); margin: 8px 0 6px; line-height: 1.08; }
+.hero p#heroText { font-size: 14px; line-height: 1.55; margin: 4px auto 12px; max-width: 520px; }
+.hero .btn { padding: 11px 18px; font-size: 14px; margin: 3px; }
+.hero-info { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; max-width: 760px; text-align: left; }
+.info-card { border-radius: 14px; padding: 13px 15px; min-width: 0; }
+.info-card b { display: block; font-size: 15px; margin-bottom: 3px; }
+.info-card p { margin: 0; font-size: 13px; line-height: 1.5; }
+.pitch { background: #171717; color: #fff; display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+.pitch b { color: #ffdd12; }
+.pitch p { color: #e8e8e8; }
+.pitch .btn { background: #ffdd12; color: #000; font-weight: 800; margin: 0; padding: 9px 16px; }
+.creator { background: #fff; border: 1px solid #ece6d2; display: flex; gap: 12px; align-items: center; }
+.creator img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; object-position: 50% 50%; flex: none; border: 2px solid #ffdd12; }
+.creator .role { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9c7810; font-weight: 700; }
+.creator .who2 { display: block; font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+.creator p { color: #555; }
+@media (min-width: 760px) {
+.hero-info { grid-template-columns: 1fr 1.25fr; }
+.info-card { padding: 16px 18px; }
+.creator img { width: 84px; height: 84px; }
+}
+@media (max-width: 600px) {
+nav a { margin-left: 0; margin-right: 10px; font-size: 12px; }
+.head-right { order: 2; }
+header nav { order: 3; width: 100%; }
+.logo { font-size: 18px; }
+.hero { padding: 10px 5% 16px; min-height: auto; }
+}
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+html.reveal header, html.reveal main { animation: pageIn .8s cubic-bezier(.2,.7,.2,1) both; }
+html.introOn { overflow: hidden; }
+#intro { position: fixed; inset: 0; z-index: 9999; background: #000; overflow: hidden; transition: opacity .8s ease; }
+#intro.out { opacity: 0; pointer-events: none; }
+#introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#introStage { position: absolute; left: 50%; top: 44%; width: min(88vw, 500px); aspect-ratio: 610 / 485; transform: translate(-50%, -50%); }
+.ipos { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: none; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
+#ip1 { left: 2.46%; top: 2.06%; width: 64.59%; height: 88.66%; cursor: pointer; outline: none; }
+#ip2 { left: 55.25%; top: 1.65%; width: 31.15%; height: 41.24%; opacity: 0; }
+#ip3 { left: 52.95%; top: 40.82%; width: 44.26%; height: 56.49%; opacity: 0; }
+.iglow {
+position: absolute; left: 50%; top: 50%; width: 260%; height: 260%; transform: translate(-50%, -50%); opacity: .2;
+background: radial-gradient(closest-side, rgba(255,221,18,.9), rgba(255,221,18,.38) 38%, rgba(255,221,18,0) 72%);
+pointer-events: none; will-change: transform, opacity;
+}
+.isvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; will-change: opacity; }
+#introBtn {
+position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%);
+font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+background: none; border: 0; outline: none; padding: 12px 18px; color: #ffdd12; cursor: pointer;
+transition: opacity .4s ease; animation: introHint 1.8s ease-in-out infinite;
+}
+#introBtn:focus-visible { text-decoration: underline; }
+@keyframes introHint { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+#intro.go #introBtn { opacity: 0 !important; animation: none; pointer-events: none; }
+#introWhite { position: absolute; inset: 0; background: #fff; opacity: 0; will-change: opacity; pointer-events: none; }
+.order-btn { display: inline-block; margin-top: 12px; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; background: #ffdd12; color: #000; padding: 11px 20px; border-radius: 999px; }
+.order-btn:hover { background: #ffe94d; }
+.omodal { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.omodal .obox { background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 430px; max-height: 92vh; overflow: auto; position: relative; }
+.omodal h3 { margin: 0 28px 4px 0; font-size: 20px; }
+.omodal .osum { background: #fff6d8; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 10px 0 0; color: #444; }
+.omodal .oclose { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #555; }
+.omodal .form { margin-top: 6px; }
+.omodal .form input[type=text], .omodal .form textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 7px; font: inherit; font-size: 16px; }
+.omodal .form textarea { min-height: 90px; }
+#oBtn { width: 100%; margin: 16px 0 0; border: 0; cursor: pointer; font: inherit; font-weight: bold; }
+#oBtn:disabled { opacity: .6; cursor: default; }
 </style>
+<noscript><style>#intro { display: none !important; }</style></noscript>
+<style id="xmas-css">
+/* ===== Noël (actif du 1er novembre au 8 janvier, puis se désactive tout seul) ===== */
+.xg,.xcaps,.xpill,#xToggle{display:none}
+html.xmas .xg{display:block}
+html.xmas .xcaps{display:inline}
+html.xmas .xpill{display:inline-flex}
+html.xmas #xToggle{display:block}
+html.introOn #xToggle{display:none}
+.xg{position:relative;height:30px;overflow:hidden;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='30'%3E%3Cpath d='M0 2Q38 26 76 2' fill='none' stroke='%23263a2f' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0/76px 30px}
+.xg i{--c:#e53935;position:absolute;top:9px;width:8px;height:13px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.95) 0 9%,var(--c) 48%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 9px 2px color-mix(in srgb,var(--c) 55%,transparent);animation:xtw 2.4s ease-in-out infinite}
+.xg i::before{content:"";position:absolute;left:1.5px;top:-4px;width:5px;height:5px;background:linear-gradient(90deg,#6b6b6b,#c9c9c9 45%,#5a5a5a);border-radius:1px 1px 0 0}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.45}}
+.xpill{align-items:center;gap:10px;margin:0 0 18px;padding:7px 18px;border-radius:999px;background:#fff;border:1px solid #dcc27a;color:#7e1f27;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;box-shadow:0 2px 12px rgba(120,90,20,.08)}
+.xpill b{color:#c9a227;font-size:12px;font-weight:400}
+.xsnow{position:relative}
+.xsnow::before{content:"";position:absolute;left:7%;right:7%;top:-6px;height:10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23dbe6f4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9C3 6 6 6 9 5C14 2 20 4 26 3C33 1 40 3.5 47 2.5C55 1 62 3 69 2.5C76 1.5 82 3 88 4.5C93 5.5 97 6 100 9C96 8.5 93 9.5 89 8.5C84 9.5 80 8 75 9C70 10 66 8.5 60 9.2C54 10 50 8.8 44 9.4C38 10 34 8.8 28 9.3C22 10 18 8.8 13 9.2C9 9.6 4 8.5 0 9Z' fill='url(%23g)'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:url(#xRough) drop-shadow(0 1px 1px rgba(70,100,150,.4))}
+html.xmas footer{position:relative}
+html.xmas footer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='14' viewBox='0 0 360 14'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23cddbee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 H360 V6.2 C343.0 6.2 343.0 8.0 326.0 8.0 C319.0 8.0 319.0 5.8 312.0 5.8 C301.0 5.8 301.0 6.2 290.0 6.2 C283.0 6.2 283.0 6.5 276.0 6.5 C265.0 6.5 265.0 6.6 254.0 6.6 C245.0 6.6 245.0 6.1 236.0 6.1 C225.0 6.1 225.0 8.4 214.0 8.4 C207.0 8.4 207.0 9.2 200.0 9.2 C191.0 9.2 191.0 3.4 182.0 3.4 C175.0 3.4 175.0 7.4 168.0 7.4 C159.0 7.4 159.0 9.8 150.0 9.8 C137.0 9.8 137.0 7.2 124.0 7.2 C117.0 7.2 117.0 4.0 110.0 4.0 C99.0 4.0 99.0 3.7 88.0 3.7 C79.0 3.7 79.0 7.4 70.0 7.4 C57.0 7.4 57.0 4.3 44.0 4.3 C35.0 4.3 35.0 6.2 26.0 6.2 C13.0 6.2 13.0 6.2 0.0 6.2Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x 0 0/360px 14px;filter:url(#xRough)}
+#xSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10001}
+#xToggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;border:0;border-radius:999px;background:rgba(23,23,23,.82);color:#fff;font:600 12px Arial,sans-serif;padding:9px 13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#xToggle[aria-pressed="false"]{opacity:.7}
+@media (prefers-reduced-motion: reduce){.xg i{animation:none}}
+</style>
+<script>(function(){var d=new Date();if(d>=new Date(2026,10,1)&&d<new Date(2027,0,9))document.documentElement.classList.add("xmas")})();</script>
 </head>
 <body>
-<header>
-  <div class="row">
-    <div>
-      <strong>MINZOTO <span>Lab</span></strong>
-      <p>Espace de gestion du studio créatif</p>
-    </div>
-    <button id="logoutBtn" class="logout hidden" onclick="logout()">Déconnexion</button>
-  </div>
-</header>
-
-<!-- ÉCRAN DE CONNEXION -->
-<main id="loginScreen">
-  <div id="loginBox" class="panel">
-    <h2>Connexion</h2>
-    <p class="muted">Accès réservé à l'administrateur.</p>
-    <label for="loginEmail">Adresse email</label>
-    <input id="loginEmail" type="email" autocomplete="username" placeholder="ton@email.com">
-    <label for="loginPassword">Mot de passe</label>
-    <input id="loginPassword" type="password" autocomplete="current-password">
-    <button class="gold" id="loginBtn" onclick="login()">Se connecter</button>
-    <p id="loginError" class="error"></p>
-  </div>
-</main>
-
-<!-- TABLEAU DE BORD -->
-<main id="dashboard" class="hidden">
-  <h1>Tableau de bord</h1>
-  <p class="muted">Gère ici tes projets, tes services et tes tarifs. Tout est enregistré en ligne et visible sur le site public.</p>
-
-  <div class="stat">
-    <div class="panel"><div class="muted">Projets</div><div class="number" id="projectCount">0</div></div>
-    <div class="panel"><div class="muted">Services</div><div class="number" id="serviceCount">0</div></div>
-  </div>
-
-  <div class="stat">
-    <div class="panel"><div class="muted">Visiteurs (total)</div><div class="number" id="visitorTotal">…</div></div>
-    <div class="panel"><div class="muted">Visiteurs aujourd'hui</div><div class="number" id="visitorToday">…</div></div>
-    <div class="panel"><div class="muted">Visites (7 derniers jours)</div><div class="number" id="visitWeek">…</div></div>
-    <div class="panel"><div class="muted">Membres</div><div class="number" id="memberCount">0</div></div>
-  </div>
-  <p id="statsMessage" class="muted"></p>
-
-  <nav>
-    <button class="active" onclick="showTab('projects',this)">Mes projets</button>
-    <button onclick="showTab('prices',this)">Mes tarifs</button>
-    <button onclick="showTab('services',this)">Mes services</button>
-    <button onclick="showTab('texts',this)">Textes du site</button>
-    <button onclick="showTab('members',this)">Membres</button>
-    <button id="quotesTab" onclick="showTab('quotes',this)">Devis</button>
-    <button onclick="showTab('reviews',this)">Témoignages</button>
-    <button onclick="showTab('promos',this)">Promotions</button>
-    <button id="ordersTab" onclick="showTab('orders',this)">Commandes</button>
-  </nav>
-
-  <section id="projects">
-    <div class="panel">
-      <h2>Ajouter un projet</h2>
-      <label for="projectPhoto">Photo (logo, affiche, visuel)</label>
-      <input id="projectPhoto" type="file" accept="image/*">
-      <img id="photoPreview" class="preview hidden" alt="Aperçu">
-      <p id="aiMessage" class="muted"></p>
-      <button type="button" class="small hidden" id="aiAgainBtn" onclick="analyzeCurrentPhoto(true)">Analyser à nouveau</button>
-      <label for="projectName">Nom du projet</label>
-      <input id="projectName" placeholder="Ex. Logo pour une entreprise">
-      <label for="projectCategory">Catégorie</label>
-      <select id="projectCategory">
-        <option>Logo</option><option>Affiche</option>
-        <option>Portrait numérique</option><option>Retouche photo</option>
-        <option>Autre création</option>
-      </select>
-      <label for="projectDescription">Description</label>
-      <textarea id="projectDescription" placeholder="Décris brièvement le projet"></textarea>
-      <details class="notice" style="margin-top:14px">
-        <summary><b>Analyse plus intelligente (gratuite, à faire une seule fois)</b></summary>
-        <p>Sans clé, le site lit le texte de l'image et ses couleurs pour proposer un titre, un type et une description. Avec une clé gratuite Google, l'analyse comprend vraiment l'image.</p>
-        <p>1. Ouvre <b>aistudio.google.com/apikey</b> avec ton compte Google.<br>2. Appuie sur « Créer une clé API ».<br>3. Copie la clé et colle-la ici.</p>
-        <input id="aiKey" placeholder="Clé Google (commence par AIza…)" autocomplete="off">
-        <div class="actions"><button type="button" class="small gold" onclick="saveAiKey()">Enregistrer la clé</button><button type="button" class="small danger" onclick="removeAiKey()">Retirer la clé</button></div>
-        <p id="aiKeyMsg" class="muted"></p>
-      </details>
-      <button class="gold" id="addProjectBtn" onclick="addProject()" style="margin-top:16px">Ajouter le projet</button>
-      <p id="projectMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <h2>Mes projets enregistrés</h2>
-      <div id="projectList"></div>
-    </div>
-  </section>
-
-  <section id="prices" class="hidden">
-    <div class="panel">
-      <h2>Modifier les tarifs</h2>
-      <label for="logoPrice">Création de logo</label>
-      <input id="logoPrice" value="Prix sur demande">
-      <label for="posterPrice">Affiche publicitaire</label>
-      <input id="posterPrice" value="Prix sur demande">
-      <label for="portraitPrice">Portrait numérique</label>
-      <input id="portraitPrice" value="Prix sur demande">
-      <div id="extraPriceList"></div>
-      <button class="gold" onclick="savePrices()" style="margin-top:16px">Enregistrer les tarifs</button>
-      <p id="priceMessage" class="muted"></p>
-    </div>
-  </section>
-
-  <section id="services" class="hidden">
-    <div class="panel">
-      <h2>Mes services</h2>
-      <div id="serviceList"></div>
-      <label for="newService">Ajouter un service</label>
-      <input id="newService" placeholder="Ex. Design de carte de visite">
-      <button class="gold" onclick="addService()" style="margin-top:16px">Ajouter le service</button>
-      <p id="serviceMessage" class="muted"></p>
-    </div>
-  </section>
-
-  <section id="texts" class="hidden">
-    <div class="panel">
-      <h2>Textes du site</h2>
-      <p class="muted">Modifie ici les textes de la page d'accueil et ton numéro WhatsApp.</p>
-      <label for="heroTitle1">Titre : première ligne</label>
-      <input id="heroTitle1">
-      <label for="heroTitle2">Titre : deuxième ligne (en doré)</label>
-      <input id="heroTitle2">
-      <label for="heroText">Texte de présentation</label>
-      <textarea id="heroText" style="min-height:120px"></textarea>
-      <label for="whatsapp">Numéro WhatsApp (écris-le comme d'habitude, ex. 081 234 5678)</label>
-      <input id="whatsapp" inputmode="tel" placeholder="081 234 5678">
-      <label for="waApp">Application WhatsApp de ton numéro client (utilisée par tous les boutons WhatsApp de l'admin)</label>
-      <select id="waApp">
-        <option value="business">WhatsApp Business (compte client)</option>
-        <option value="normal">WhatsApp normal</option>
-      </select>
-      <label for="footerTxt">Texte du bas de page</label>
-      <input id="footerTxt">
-      <button class="gold" onclick="saveTexts()" style="margin-top:16px">Enregistrer les textes</button>
-      <p id="textMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <h2>Tous les autres textes et ma photo</h2>
-      <p class="muted">Modifie ici n'importe quel texte du site, sans toucher au code. Les changements sont publiés tout de suite. Pour revenir au texte d'origine, efface le champ.</p>
-      <label for="creatorPhotoInput">Ma photo de présentation (créateur du site)</label>
-      <img id="creatorPreview" class="preview hidden" alt="Photo actuelle" style="max-height:150px">
-      <input id="creatorPhotoInput" type="file" accept="image/*">
-      <div class="actions"><button type="button" class="small danger" onclick="resetCreatorPhoto()">Remettre la photo d'origine</button></div>
-      <p id="creatorPhotoMsg" class="muted"></p>
-      <div id="allTextFields"></div>
-      <button class="gold" onclick="saveAllTexts()" style="margin-top:16px">Enregistrer tous les textes et la photo</button>
-      <p id="allTextMessage" class="muted"></p>
-    </div>
-  </section>
-
-  <section id="members" class="hidden">
-    <div class="panel">
-      <h2>Prévenir mes membres</h2>
-      <p class="muted">Écris ton annonce : elle s'affiche en haut du site pour les visiteurs. Ensuite, tu peux aussi prévenir chaque membre par WhatsApp, Messenger ou Gmail avec le même message.</p>
-      <div class="chips">
-        <button class="small" onclick="presetNews('tarifs')">Tarifs mis à jour</button>
-        <button class="small" onclick="presetNews('visuels')">Nouveaux visuels</button>
-        <button class="small" onclick="presetNews('offre')">Nouvelle offre</button>
-      </div>
-      <label for="newsTextInput">Annonce</label>
-      <textarea id="newsTextInput" placeholder="Ex. Les tarifs ont changé !"></textarea>
-      <div class="actions">
-        <button class="gold" onclick="notifyMembers()">Prévenir mes membres</button>
-        <button class="danger" onclick="removeNews()">Retirer l'annonce</button>
-      </div>
-      <p id="newsMessage" class="muted"></p>
-      <div id="notifyBox" class="notice hidden">
-        <strong>Annonce publiée sur le site. Prévenis maintenant tes membres :</strong>
-        <div class="actions">
-          <button class="wa" id="waNextBtn" onclick="notifyWhatsApp()"></button>
-        </div>
-        <p class="muted">WhatsApp ouvre une conversation à la fois, avec ton message déjà écrit : tu appuies sur Envoyer, tu reviens ici, puis tu appuies de nouveau sur le bouton pour le membre suivant.</p>
-        <div class="actions">
-          <button class="mail" id="mailAppBtn" onclick="notifyMail(false)"></button>
-          <button class="small mail" id="mailWebBtn" onclick="notifyMail(true)">Gmail dans le navigateur</button>
-        </div>
-        <p class="muted">Gmail prépare un seul mail pour plusieurs membres à la fois (adresses en copie cachée).</p>
-        <div class="actions">
-          <button class="fb" id="fbNextBtn" onclick="notifyMessenger()"></button>
-        </div>
-        <p class="muted">Messenger ne permet pas de pré-écrire le message : il est copié automatiquement. La conversation s'ouvre, tu colles le message (appui long, Coller) et tu envoies. Si le membre n'a donné que son nom Facebook, une recherche Facebook s'ouvre à la place.</p>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Inviter des personnes à devenir membres</h2>
-      <p class="muted">Envoie une invitation avec le lien d'inscription de ton site, par WhatsApp, par Messenger ou en la publiant sur Facebook. Sans numéro, WhatsApp te laisse choisir le contact ou le groupe.</p>
-      <label for="inviteText">Message d'invitation</label>
-      <textarea id="inviteText" style="min-height:110px"></textarea>
-      <div class="actions">
-        <button class="wa" onclick="inviteWhatsApp(false)">Inviter via WhatsApp</button>
-        <button class="small" onclick="copyInviteLink()">Copier le lien d'inscription</button>
-      </div>
-      <div class="actions">
-        <button class="fb" onclick="inviteMessenger()">Inviter via Messenger</button>
-        <button class="fb" onclick="shareFacebook()">Publier le lien sur Facebook</button>
-      </div>
-      <label for="inviteNumber">Ou écrire à un numéro précis (comme d'habitude, ex. 081 234 5678)</label>
-      <input id="inviteNumber" inputmode="tel" placeholder="081 234 5678">
-      <div class="actions">
-        <button class="wa" onclick="inviteWhatsApp(true)">Envoyer l'invitation à ce numéro</button>
-      </div>
-      <p id="inviteMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <h2>Mes comptes Facebook</h2>
-      <p class="muted">Enregistre jusqu'à 2 comptes Facebook (profil ou page) et choisis pour chacun l'application qui s'ouvre : Facebook Lite ou Facebook normal (sur Android). Tu peux ainsi gérer le compte directement dans la bonne application. Facebook ne permet pas à un site de lire ta liste d'amis ni d'écrire à ta place : tu choisis toi-même tes amis dans Messenger, ou l'endroit où publier sur Facebook. Pour passer d'un compte à l'autre, ouvre le compte voulu ici, connecte-toi dessus, puis reviens utiliser les boutons « Messenger » et « Publier sur Facebook ».</p>
-      <label for="fbLabel1">Compte 1 : nom</label>
-      <input id="fbLabel1" placeholder="Ex. Mon profil" maxlength="80">
-      <label for="fbUrl1">Compte 1 : lien</label>
-      <input id="fbUrl1" placeholder="facebook.com/ton.profil" maxlength="200">
-      <label for="fbApp1">Compte 1 : application à utiliser</label>
-      <select id="fbApp1">
-        <option value="lite">Facebook Lite</option>
-        <option value="fb">Facebook (icône bleue)</option>
-        <option value="web">Navigateur (Chrome…)</option>
-      </select>
-      <label for="fbLabel2">Compte 2 : nom</label>
-      <input id="fbLabel2" placeholder="Ex. Ma page MINZOTO Lab" maxlength="80">
-      <label for="fbUrl2">Compte 2 : lien</label>
-      <input id="fbUrl2" placeholder="facebook.com/ta.page" maxlength="200">
-      <label for="fbApp2">Compte 2 : application à utiliser</label>
-      <select id="fbApp2">
-        <option value="lite">Facebook Lite</option>
-        <option value="fb">Facebook (icône bleue)</option>
-        <option value="web">Navigateur (Chrome…)</option>
-      </select>
-      <div class="actions">
-        <button class="gold" onclick="saveFbAccounts()">Enregistrer</button>
-        <button class="fb" onclick="openFbAccount(1)">Ouvrir le compte 1</button>
-        <button class="fb" onclick="openFbAccount(2)">Ouvrir le compte 2</button>
-      </div>
-      <p id="fbMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <div class="row"><h2>Mes membres</h2><button class="small" onclick="copyEmails()">Copier les emails</button></div>
-      <p id="memberMessage" class="muted"></p>
-      <div id="memberList"></div>
-    </div>
-  </section>
-
-  <section id="quotes" class="hidden">
-    <div class="panel">
-      <h2>Demandes de devis</h2>
-      <p class="muted">Les demandes envoyées depuis ton site arrivent ici. Réponds directement sur WhatsApp.</p>
-      <p id="quoteMessage" class="muted"></p>
-      <div id="quoteList"></div>
-    </div>
-  </section>
-
-  <section id="orders" class="hidden">
-    <div class="panel">
-      <h2>Commandes des offres</h2>
-      <p class="muted">Les commandes passées depuis les promotions de ton site arrivent ici, avec l'offre choisie et sa description. Réponds directement sur WhatsApp.</p>
-      <p id="orderMessage" class="muted"></p>
-      <div id="orderList"></div>
-    </div>
-  </section>
-
-  <section id="reviews" class="hidden">
-    <div class="panel">
-      <h2>Ajouter un témoignage</h2>
-      <p class="muted">Recopie l'avis d'un client (avec son accord). Il s'affiche sur le site dans « Ils m'ont fait confiance ».</p>
-      <label for="revName">Nom du client</label>
-      <input id="revName" maxlength="80">
-      <label for="revRole">Rôle, entreprise ou ville (facultatif)</label>
-      <input id="revRole" maxlength="80" placeholder="Ex. Responsable chez GB Tech">
-      <label for="revText">Témoignage</label>
-      <textarea id="revText" maxlength="600"></textarea>
-      <button class="gold" onclick="addReview()" style="margin-top:16px">Ajouter le témoignage</button>
-      <p id="reviewMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <h2>Mes témoignages</h2>
-      <div id="reviewList"></div>
-    </div>
-  </section>
-
-  <section id="promos" class="hidden">
-    <div class="panel">
-      <h2>Ajouter une promotion</h2>
-      <p class="muted">La promotion s'affiche sur le site et disparaît toute seule après sa date de fin.</p>
-      <label for="promoTitle">Titre</label>
-      <input id="promoTitle" maxlength="80" placeholder="Ex. -20 % sur les logos">
-      <label for="promoDesc">Description (facultatif)</label>
-      <textarea id="promoDesc" maxlength="300"></textarea>
-      <label for="promoPrice">Prix ou réduction (facultatif)</label>
-      <input id="promoPrice" maxlength="60" placeholder="Ex. 30 $ au lieu de 40 $">
-      <label for="promoEnd">Date de fin (facultatif)</label>
-      <input id="promoEnd" type="date">
-      <button class="gold" onclick="addPromo()" style="margin-top:16px">Ajouter la promotion</button>
-      <p id="promoMessage" class="muted"></p>
-    </div>
-    <div class="panel">
-      <h2>Mes promotions</h2>
-      <div id="promoList"></div>
-    </div>
-  </section>
-</main>
-
-<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="box">
-    <h3 id="shareTitle"></h3>
-    <p id="shareSub" class="muted"></p>
-    <div id="shareOptions"></div>
-    <div id="shareHint" class="hint-box hidden"></div>
-    <button type="button" class="small" style="margin-top:14px;background:#eee;color:#333" onclick="closeShare()">Fermer</button>
-  </div>
+<div id="intro" role="dialog" aria-label="Introduction MINZOTO Lab">
+<canvas id="introCanvas" aria-hidden="true"></canvas>
+<div id="introStage">
+<button type="button" id="ip1" class="ipos" aria-label="Clique sur l'étoile pour entrer"><span class="iglow"></span><svg class="isvg" viewBox="-1 -1 2 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdd12" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/></svg></button>
+<div id="ip2" class="ipos" aria-hidden="true"><span class="iglow"></span><svg class="isvg" viewBox="-1 -1 2 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdd12" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/></svg></div>
+<div id="ip3" class="ipos" aria-hidden="true"><span class="iglow"></span><svg class="isvg" viewBox="-1 -1 2 2" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdd12" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/></svg></div>
 </div>
-
+<button id="introBtn" type="button" data-t="introBtn" data-tl="Intro : texte sous l'étoile">Clique sur l'étoile</button>
+<div id="introWhite"></div>
+</div>
+<script>document.documentElement.classList.add("introOn");</script>
+<script>
+/* Intro : étoile unique sur fond noir → clic → les deux autres étoiles apparaissent, tout s'illumine jusqu'au blanc */
+(function () {
+var done;
+window.introDone = new Promise(function (r) { done = r; });
+var intro = document.getElementById("intro");
+if (!intro) { done(); return; }
+var root = document.documentElement;
+var seen = false; try { seen = sessionStorage.getItem("mz_intro") === "1"; } catch (e) {}
+if (seen) { if (intro.parentNode) intro.parentNode.removeChild(intro); root.classList.remove("introOn"); root.classList.add("reveal"); done(); return; }
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $("introStage"), cv = $("introCanvas"), ctx = cv.getContext("2d");
+var p1 = $("ip1"), p2 = $("ip2"), p3 = $("ip3"), white = $("introWhite");
+var g = function (p) { return p.querySelector(".iglow"); };
+var sv = function (p) { return p.querySelector(".isvg"); };
+var started = false, raf = 0, W = 0, H = 0, dpr = 1;
+/* --- petites étoiles très fines : chacune brille et bouge à sa manière --- */
+var stars = [];
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function resize() {
+dpr = Math.min(window.devicePixelRatio || 1, 2);
+W = window.innerWidth; H = window.innerHeight;
+cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+var n = Math.max(45, Math.min(95, Math.round(W * H / 9000)));
+stars = [];
+for (var i = 0; i < n; i++) {
+var kind = i % 3;
+stars.push({
+x: Math.random() * W, y: Math.random() * H,
+r: rnd(.7, 2.1),
+sp: rnd(.5, 2.6), ph: rnd(0, 6.28),            /* rythme et décalage du scintillement */
+vx: kind === 0 ? rnd(-9, 9) : 0, vy: kind === 0 ? rnd(-7, 7) : 0,   /* dérive lente */
+ax: kind === 1 ? rnd(6, 22) : 0, ay: kind === 1 ? rnd(6, 22) : 0,    /* balancement */
+ws: rnd(.15, .6), wp: rnd(0, 6.28),
+base: rnd(.45, 1), warm: Math.random() < .55
+});
+}
+placeStar1();
+}
+function frame(now) {
+var t = now / 1000;
+ctx.clearRect(0, 0, W, H);
+ctx.lineCap = "round";
+for (var i = 0; i < stars.length; i++) {
+var s = stars[i];
+var x = s.x + s.vx * t + s.ax * Math.sin(t * s.ws + s.wp);
+var y = s.y + s.vy * t + s.ay * Math.cos(t * s.ws * 1.3 + s.wp);
+x = ((x % W) + W) % W; y = ((y % H) + H) % H;
+var tw = .5 + .5 * Math.sin(t * s.sp + s.ph);
+tw = tw * tw;
+var a = s.base * (.12 + .88 * tw);
+var L = s.r * (1.6 + 5.5 * tw);
+var col = s.warm ? "255,226,110" : "255,255,255";
+ctx.strokeStyle = "rgba(" + col + "," + a.toFixed(3) + ")";
+ctx.lineWidth = .7;
+ctx.beginPath();
+ctx.moveTo(x - L, y); ctx.lineTo(x + L, y);
+ctx.moveTo(x, y - L); ctx.lineTo(x, y + L);
+ctx.stroke();
+ctx.fillStyle = "rgba(" + col + "," + Math.min(1, a * 1.2).toFixed(3) + ")";
+ctx.beginPath(); ctx.arc(x, y, s.r * .45, 0, 6.2832); ctx.fill();
+}
+raf = requestAnimationFrame(frame);
+}
+/* --- la grande étoile commence au centre de l'écran --- */
+var dx = 0, dy = 0;
+function placeStar1() {
+if (started) return;
+dx = stage.offsetWidth * 0.1525; dy = stage.offsetHeight * 0.0361;
+p1.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+}
+var easeStd = "cubic-bezier(.4,0,.2,1)";
+var blink = [
+sv(p1).animate([{ opacity: .5 }, { opacity: 1 }, { opacity: .5 }], { duration: 1500, iterations: Infinity, easing: "ease-in-out" }),
+g(p1).animate([
+{ opacity: .18, transform: "translate(-50%,-50%) scale(.85)" },
+{ opacity: 1, transform: "translate(-50%,-50%) scale(1.15)" },
+{ opacity: .18, transform: "translate(-50%,-50%) scale(.85)" }
+], { duration: 1500, iterations: Infinity, easing: "ease-in-out" })
+];
+function finish() {
+cancelAnimationFrame(raf);
+root.classList.remove("introOn");
+if (intro.parentNode) intro.parentNode.removeChild(intro);
+done();
+}
+function start() {
+if (started) return;
+started = true;
+try { sessionStorage.setItem("mz_intro", "1"); } catch (e) {}
+intro.classList.add("go");
+if (reduce) {
+root.classList.add("reveal"); intro.classList.add("out"); setTimeout(finish, 600); return;
+}
+blink.forEach(function (a) { a.cancel(); });
+/* 1) la grande étoile revient à sa place, sans autre mouvement ; elle s'illumine fortement */
+p1.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }],
+{ duration: 1100, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+g(p1).animate([
+{ opacity: .5, transform: "translate(-50%,-50%) scale(1)" },
+{ opacity: .85, transform: "translate(-50%,-50%) scale(1.12)" }
+], { duration: 1100, easing: easeStd, fill: "forwards" });
+/* 2) les deux autres étoiles apparaissent là où elles doivent être, avec une légère rotation, puis flottent doucement */
+[[p2, 950, -170, 3300], [p3, 1300, 150, 3700]].forEach(function (c) {
+var p = c[0], delay = c[1], rot = c[2], sway = c[3];
+p.animate([
+{ opacity: 0, transform: "scale(.05) rotate(" + rot + "deg)" },
+{ opacity: 1, transform: "scale(1) rotate(0deg)" }
+], { duration: 1250, delay: delay, easing: "cubic-bezier(.16,.9,.3,1)", fill: "both" });
+p.animate([
+{ transform: "scale(1) rotate(0deg)" }, { transform: "scale(1.05) rotate(6deg)" },
+{ transform: "scale(1) rotate(0deg)" }, { transform: "scale(1.05) rotate(-6deg)" },
+{ transform: "scale(1) rotate(0deg)" }
+], { duration: sway, delay: delay + 1250, iterations: Infinity, easing: "ease-in-out" });
+g(p).animate([
+{ opacity: 0, transform: "translate(-50%,-50%) scale(.6)" },
+{ opacity: .85, transform: "translate(-50%,-50%) scale(1.12)" }
+], { duration: 1250, delay: delay, easing: easeStd, fill: "both" });
+});
+/* 3) toutes les lueurs montent fort, puis tout devient blanc */
+[p1, p2, p3].forEach(function (p) {
+g(p).animate([
+{ opacity: .85, transform: "translate(-50%,-50%) scale(1.12)" },
+{ opacity: 1, transform: "translate(-50%,-50%) scale(2.7)" }
+], { duration: 1700, delay: 2000, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" });
+});
+white.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1300, delay: 2600, easing: "ease-in-out", fill: "forwards" });
+setTimeout(function () { root.classList.add("reveal"); intro.classList.add("out"); }, 3900);
+setTimeout(finish, 4800);
+}
+p1.addEventListener("click", start);
+$("introBtn").addEventListener("click", start);
+var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(resize, 120); });
+resize();
+raf = requestAnimationFrame(frame);
+})();
+</script>
+<div class="xg" id="xGarland" aria-hidden="true"></div>
+<div id="newsBar" class="news hidden" role="status">
+<span><b>Nouveau :</b><span id="newsText"></span></span>
+<button id="newsClose" type="button" aria-label="Fermer l'annonce">×</button>
+</div>
+<header>
+<div class="logo">MINZOTO <span>Lab</span></div>
+<div class="head-right">
+<a class="join-top" href="#membre" data-t="headerJoin" data-tl="Bouton jaune en haut à droite">Devenir membre</a>
+</div>
+<nav>
+<a href="#travaux" data-t="navWorks" data-tl="Menu : Travaux">Travaux</a>
+<a href="#services" data-t="navPrices" data-tl="Menu : Tarifs">Tarifs</a>
+<a href="#devis" data-t="navQuote" data-tl="Menu : Devis">Devis</a>
+<a href="#membre" data-t="navMember" data-tl="Menu : Membre">Membre</a>
+<a href="#contact" data-t="navContact" data-tl="Menu : Contact">Contact</a>
+</nav>
+</header>
+<main>
+<div class="hero">
+<div class="hero-main">
+<svg class="logo-stars" viewBox="240 20 610 485" role="img" aria-label="Trois étoiles MINZOTO Lab" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="star" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/>
+</defs>
+<g fill="#ffdd12">
+<use class="s1" href="#star" transform="translate(452 245) scale(197 215)"/>
+<use class="s2" href="#star" transform="translate(672 128) scale(95 100)"/>
+<use class="s3" href="#star" transform="translate(698 355) scale(135 137)"/>
+</g>
+<g class="xcaps" style="filter:url(#xRoughH) drop-shadow(0 1.5px 1px rgba(60,90,140,.4))">
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(452 245) scale(197 215)"/>
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(672 128) scale(95 100)"/>
+<use href="#xStarP" fill="url(#xSnowG)" mask="url(#xM)" transform="translate(698 355) scale(135 137)"/>
+</g>
+</svg>
+<h1><b id="heroT1">Les idées deviennent</b><br><span id="heroT2">des créations.</span></h1>
+<p id="heroText">Bienvenue chez MINZOTO Lab, votre studio créatif. Identité visuelle, affiches, portraits numériques et retouche photo pour donner vie à vos idées.</p>
+<div>
+<a class="btn gold" href="#travaux" data-t="heroBtn1" data-tl="Accueil : bouton 1">Découvrir mes travaux</a>
+<a class="btn" href="#contact" data-t="heroBtn2" data-tl="Accueil : bouton 2">Me contacter</a>
+</div>
+</div>
+<div class="hero-info">
+<div class="info-card pitch">
+<div>
+<b data-t="pitchTitle" data-tl="Devenir membre : titre">Deviens membre, c'est gratuit</b>
+<p data-t="pitchText" data-tl="Devenir membre : texte pour convaincre" data-tm="1">Sois le premier prévenu des nouveaux visuels, offres et tarifs, directement sur WhatsApp ou Facebook.</p>
+</div>
+<a class="btn" href="#membre" data-t="pitchBtn" data-tl="Devenir membre : bouton">Je deviens membre</a>
+</div>
+<div class="info-card creator">
+<img id="creatorPhoto" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAEsASwDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAgMBBAAFBgcI/8QAQRAAAgIBAgQEAwYEAwcDBQAAAQIAAxEEIQUSMUEGE1FhInGBBzKRobHBFCNCUtHh8BUkM2JygvGDkrIWQ1Nkwv/EABkBAAMBAQEAAAAAAAAAAAAAAAABAgMEBf/EACIRAQEAAgMBAAMBAQEBAAAAAAABAhEDITESE0FRBDIUYf/aAAwDAQACEQMRAD8A94zMzBmQAszMwZkALMzMGZACzMzBzIzACzMzA5pBaAHmZmK5pHPAG80zmieaZzwBvNJ5ojnmc0AfzTOaI55PPAH5mZiQ8nngDsycxXPJDQBmZOYGZOYAWZmYOZOYBMyZmRAJkTJEAnMzMjMiAFmZmDMgBZmZgzIAWZmYMyADmZmBmZmAHmZmBmZmAHmQWgEyC0APmgloBaAXgDC0gvFF4BeBHF4JeINkE2QB5eRzysbIJsgFvzJnmTQ8c8R8N8O6BtZxLUrVWB8K9Xc+ir1M8Y8SfaxxnjDWafhhPDtGxIU1n+c6+5PTPoPxjk2NvceL+JuD8BrL8T4hTpz2QnLn5KN5xHFPtu4Ho7Wq0Gi1mtcEDmIFS59N8k/hPCDYm+o1Gote2wHdssxz6nufn0i/IuZmdWDcnxBR2BMuYDb1HV/bnxywONPw/h2kycV85e1j+n6RFf25eJK3VbKOGWMPvL5LjP1DdZ51lcm0MilAOds9DmEpV7uWyljlcgj1znPv84/mE9p4V9u2le9KeLcIsqB+9dpbPMUf9pA/Weh8B8Y8B8SAjhfEa7bR1pbKWD/tO/4T5UCEg05B5zsQMFdjg/lDctplQVvi1B/Lbm5SpH+hv7mTcYb7GDQg0+cvDn2u8c4H5dPEG/2lpFVSVtJ81VPo+N/rn6T2/wAN+K+E+KdANVwzU8+APMpcctlZPZl/fpJssPboAcyYkNGBogPMyDmTAJmSMzIBkyZIMAzMjMyCTACzMzAzMzADzMzAzMzABzMzBzIzADzIzAJgloAZaAWgFoDPAhloDPFM8WzwBrWRZsimsimsjLZ5sizZENZFmyCdrJtnLeLPHXDfC9LV2P52vavmr067/Isewi/F3iyrw3oFK8r62/IorJ2z/cfYT5/1mu1et1NuoudrNQ93M9j7gk+v5bSpNnO1jjXGdVxziNmt1tz223ZJ+LKoOoAB6D/Ga652tuRlCNjZcYJbr0/GExwpss5WUHHMBv3gBlAY/Fz7nf1H9vfoRLM/ksKLRYuCWIXmboR+sIltM6IMqrEDONwAesrUjmurd8gqMqx67ess/E9rsxdA6YC/5+ntAFMqrqDX8QC78uMgk+ufeP05ssrflJRgMKueuB29MfhBND4FtLK1gJDEnYjtG1h7bLHH8vlB+DHXAxgf67QAanTyjbcoDK2G33zkb+//AJhALzlLGFjEHAI2GfeEKVt0zctvwtjODkjt0+ch62rXKZrYKGbfJ9CIjCwc27DlGeT4R07fSXOGcQ1vCOJ/xvDdXbp9QnwqyN1B7e49vxiKyvIVfnZgOoIz1G36QWwyfDgs5JOBjB9c94E+jfAPj6jxZovI1BSnitK/zagdrB/evt6jtO2Vp8icP11/DNTVr9DZ5OqqIdWGxyCcfTafR3gjxlR4t4QLsLVrqcLqKQc4P9w/5T+XSRYbsQ0MGV1eMDSTNmQQYWYBkgyZEAEwTCMEwCJGZhg5gBZmZg5mZgC8yOaDmQWgQi0AtBLRbPACZ4pngs8SzxlsbPFNZFtZEtZBNpjWRTWRbWRTPBNppslXWa6jQ6S3VamwV0VKWdj2Akl/eeb/AGs8cOn4bpuEVOQ2pPm3Y6hFOw+p/SOQt7unnnibjdniPxHfqrLG/mHkqTO1ajYD9zNYP5tjqGY4wCQepimI8jC8oYsctjfb09JNCixlBrbmbBl+NYPlsSkKm7j+4Dtn/X0h0G1K0Z1bmJOMjaPsrtNi+WicxPLjHQbwquFauywAV2fmRF9RXzQ214Wsk/dAUqgziQ1SGytC4cgZYZx8R6gHoJuavDetuYOyEHB3Zsn6ERJ8N8Ye1T5SkjbLEEEnMX3P6fxl/FZdKAjXI7K+QOQDYZ2/DAki10WywVl8t1OwxjGRkTZ1eHuJKHRqGZmAJcdP9d4Q4NxKqmtTpLHsx8eRkZJwCP8AXeH1B8Vq6Ka7WZ1VyvKQvLv1GM/PJBjbtMo1JqUgDm+EjoRnBHz9pfp4frK7TZZpra+Q8rcyNy45tyMe8YNE1S8zZcMNzjcEevpnOYfUHzWmtbkep91y4GMdgcfsfwkeYDqGRkCgEkEDAlqwOdMWLqoVjgk4yRg4Ppg7QvJIYuUYEpjIHqf036R7LRTf7zqCBzLgDfvn0Mv+HfEGr8L8e0/EdKWZUbFyDpch+9n/AFsd5qeYIShDVsBsfb1Ec3lh0ckAYJUn1/8AMZPqnhnE9LxXh9Gu0dos09yhkYfofcdJsFaeN/Y54gsZNXwLUW55f940wJ3xnDgfXB/Geuo/vM7NBbBjAZXVo0GIzJkgGZAIMEwjAMAEwTCMAwCMyMyCZGYEWWgFpBaLZoBLNFM0hmiXeMrUs8S7yGeId4ItE7xLPBZ4pmjRaJmiy0EtBJgi1JaeGfaLrRqvGWsQsXSlUpAHQYXJ/Mme4FgoLMcKNyfafN3FNcms4jrtWX5mvud15h1BY4lRfF6p1o1VqM6qQT0HtOt4XwqgUpqHBZ2GcMegPaczoaGexQ4XIXAJ3E7ij4alA6ACZ8uV/Tt4ce90aVIo+BFHc4EfUcGVzZ3hV3ZOJzOmNxQwIGDsO0tJg7A4mupuCgDrLKWDB9z1jC6HwfkMSxTZyv8AHuvWUq25hvnb3lhGGMfrGNNkH+HJG3WGUpsOCquB3I6ygtrpsDgd+4hLfyHoPpDZaHdwrQWJYr6WplcYYFes0er8P6NamFJsqGeit0+U3vnrykkj8ZR1NvYDP7QuVhfMrj7+A2lzZ5nOehOdyNu01GsqZv5aV+WV/uX27/j+c7V2we4+c1XHKQdGLwhJRsnBxtjB+crDlu+058M1uNX4c4qnAvEHDeIqRiu4K4xjCnZgfpmfTVbg9DkdjPky34Ka2YHAGTkfPt6z6a8Oaw63w7w3Us2Wt01bE+/KMzoycbokaPUylW8so0g1kGFFKYYMDTBMKDAAMAw2i2gAGRMME9YEqlotmmM0SzRpYzRDtJZoh2gm1jNEM0lmiWaNnaxmiyZhMAmCLUkyMzJgEZNT4n1Z0PhbieoBwV07gH0JGP3nzutXMVt5Qa0Hp+M93+0VingXXgZHOUUnHQFxPE61BZEGSMYYfT9Y434p0uaINqGW1hgjAC+06bPKgUek0PDaG88AA8ta9Sds5m+Oyhj1M5+S9u7inQSTDrGf/MhcNtiWK6+n7zNubVnuRLVfzi66vb/OWVXvn8YjkOqbbaWVbI7SouBtLFZyNsZhs9DLsBsfeL8xlOxjVr5hmNXTZHfPT5Q2WlY3uPnK9lh6Yx7/AOUuPpuUnbI+cr21FPix9YqIrc3KTn85Q4kf9zt9MZABxvmXLjyjHWavWuLKba8kqy4hPRl45Rs32C5axyljjsMj0/SfQvgK/wAzwVwo5+7UU29mI/afP+osdK3yQxI3Y/hn8p7f9mlh/wDonRITlkaxSexPMen4ztvjzcune1PLdbTW1NLlTSRF5TGAyuhjwYlDzImTIADRbRpimgCzAPWE0AneBNczRLNCZohmjZ1DtEM0J2iGaNFqGaKYyWMAmCLUEyJkyNDIYEgCDqdXp9DQbtVataDbJ7n2iqsZbdRofH2na7wNxML1RFfb2YGeH6EBwVJPU7EfT959Fc2i8RcI1elouV1uqapx0K8wxuJ4JwzQsuuUNuVtIbHqOsLenTxY2XVbzS6RdPQgx8eMt85Y8ktLCrzWb9DKHEeM6bh2xUsehInL3b075qTtaXTZIMclfKd9t5ybeK3Ksa+QDsO8xPF+B/MTvg4j/Fmf5cHbVsBtt19Y8ODn1nI6XxRp7GIZgB6zZrxemwAK+xEzymWPsa43HLyt1zAHc/OMR8sCQPxmjHEFZjht46vXBQMydtPh0dLKRjb9pZUBQDsN+205pOJKB975Rq8T5SCXwPeG03F0LsCpz/nKl6Y2AJOdyRKVPG9Nzgc6Zz2I3l1OLaG58eZXgZ/q6mPd/idRo9cxXK82flNQzF62BzvOg1+mN1bW17g9xvNDZmtwD2hLsWajndQQ3mV2Kcr07d9t/pPbPs1BXwZpdiAbLCBn3njurpKazK7lhnBnt/g7THReE+GUkgnyQ5x6t8X7ztl3i8zm6rqaml2puk11TS7U0ERsKzLCmVKjLKGJZokmQJkDC0W0Y0W0AU3SLJ3htFE7wJqWMQzQ3aIYxsrQsYljCYxTGNnagmATJJgxs6mSJAhqICCUTyP7VeO6irxJo9BprmRdNULHA6Fm9foB+M9gRZ4Z9o2htv8AtB1SLnmdKuX6gCRlZrt2/wCTHebaeHuN6ihtPxTSHlvGzVsdrF7qf8ZS07fxnGNZrPJWkW32WCoHZMnp+cAVJptPXXSc+UMbenrH8NTAss7sZhM9zTu5OOS/S6cqpPftNBxDh+ntsHMvOR3M3WqYogx1nPcS1rU7Kyqe7YLEfICTN29DqTdVW4VTZZny1APfpNfquBcgZ676sD+nmj9Dpddx3Wtp9GTlPvG59/8A2zT6hNTVqX096sLlblZMYOfTE6Mcct+scs8P4S9bVuVb8jmXdHqmqZQLSAOxl/iHhXWcN4bp9ZbuzrzWVYwUz0+so1cPJZWDZrcZVum/pKyuOWKePcy6bqjWYJ3JJ75ln+KGM5zK3DuH+bYq5wTNnruA2U6Q25Ix3nHZNu+Z1ptTxRqxlWGc9Jqb+L6u1iDaeUnOPWBqdPcbuUAsScDA6xdeh1F2pXTV1l7icco7fOdXHhjJtx83Jlbpn8VczfCzbnPXfMvadtdy4CNyYx6YGevzlOs1aWxl1FTs6sQQlnKVI+hm1Tiy8p8m0nb/AId4AP0YbH6gS8rf1GeExv8A1Wy4frtZpK0UXWjA2DnODN2HbV6YWnHPnfE53S8RTUPgpy2DqjCb7R2hspsCwnJne+468cZ89UizQ2aviGm0tJ/mXEVAnoCT1ntKanR8Mqo0bWKrJWFVFG/KBjOOwnlPD63XjWmtUhWqfzFLdBj19o/xH4hs4bXfdS/ma7VZDWDoo9vQe01mepr9ue8F5M9/p7JprkurWypw6MMhgcgzYVHpPMvsh4hdrfCt9d9rWNRqmUFjk4IB/XM9KpPSaRzZY/OVjYVGWkMp1S2hgcPEmCIUDC0U0Y0U0CLaJJ3jGiid4w0bGJYxjGJYwYWgYxRMNjFmNnagyJkyNKRGqN4sdY5BEqQ6sTzX7ROHCnxXo+JYwH0jr82Xp+Rnp1YnH/aPQhp4VbZsnmvWx/6h/lI5O47P8t1yR4drdZqbdQRW7KQ22J2fClsr0FfnACxhzED3ms0ulqGt1FZVTan3AZt6bvNwR8phvrT0uafs61PMODK50Na/FyAkb5xLg65jFwZnvRSbczqeGlbzqqRy2ruGBwfxh038T8wW4L39FtK5YD/qI/edM1IxjH4SBSFIJSXM7+03Cfxz12j1GuXOuexj1+K5zj88flNX/CjTl6qlIqD845zk57ztbNIDWxOy43B7zVNpltv52Ax6QvJqah48e7ulcF0hNiswxvOp1nD2v4c4UZPpKXC6M3BcbZnWrp+XSscdBjpMtt7jJp5PbpW09tgRFLBSBkdGwcQ9Dw/UcJZdTQ/m155mzSCT88HM6bW6NW1TOBgqe0u06BWoUp91tyMTTDk61WXLxd7cHrOG8M41xCzVBzRYx5rEqzhj6gEZBMt67g+i1XDtNo9HpSiruHALOf03M7FuB6S/Hm0qGPQlc4lnTcCWgny7HC42Ac/vmVlyX9VlOLH+PPH8HcS0arcWWxFO69WWXdPp7KGQvs2ek7y3TeXWemek5ziSL1UY9cTPLO5XttjjMZqNbxHVDSotgwrNtnOIni6afU8FT+HYXW1kM7Y+8T1+m8Hi/DbeKaD+Sw8yk8wT+8dx+8pcKrt0+nvFyNhaySD7CPL9VXDOrXoX2M0vXwTiDnPK+oGPmBvPVau047wDwo8K8KaStgBZbm5/m07GqdePjyuWy8l0u1dpbSVau0tJAoesmCJMDC0UxjGimMCKcxJO8Y5iSd4w0TGKYw2MUxjc1A0AwiYBjRUSRIkiCRrH1jpELLFY6RNMVqoTR+O+E/7V8J3qM81LC0Y6jHf9/pN9VLLU16ih6bVDVupVh6gybNx0cd+bK+fNZobNVo6wbFq1aj4bPXHYmDw99RuNWiLcrYYqdm9/nOi8QeH9fwTVOuo0l12m5j5d9SllI7Zx0PsZotLptQ/mXpo9SNMoHNe1RC5zsM4xmc8909LOy4dLxsxJS0qcj84gnO+ZgfEjKHhk2tNjMpJwNsDMegGMk7dpqUuxgBuvURtmr5Ad98SWp+u1i118o+RzNdRTba2eUgddxE+almoQ2seQnOO20m/xTpdOprWysWDbBO8NW+DcnrqeFVhWUAZc9Z1eny9HKCOneeX6bxHYj+dWRg+m+ZsqPF16MSpkf83tpr6nTfcZ4U9FnMmGycnHaV+D2Kheq0YYHAB7zVDxxWdSTqSpU7cpOJZu4np9eRZpQUZemDCbl8Kzc9dKKFccx3A6eklV5dx09pqOH8UVkCMwLHtLV2vVRgZxv1l2s9A4nqVrQgbEds7zkdTb5hJ9ZseIarzGzkEZ6zS22gWKc7SZ3VXrFtOG6V0KakVnyUJXm7Zj79NTfXeqqP8AebUpXA65YZ/KVdNTqNVVp6rNYK9JWxc1KCWJPXbpN7w3h9vEfEWlLNjRaX4q6gAN++flv+MuTeabnMePb0LTVCqpK1GAqhR9JsKh0lSpZdqE7XjxbqEtJK9Y6SysSzBJMgSCYGFjEsYxjEuYEU5iSd4bmJJ3jJpGMUxjGMU0bmoDBMIwDGiskiRJEChiyxX2lZZYriaYrtUu1SjVLtRibYrS5mr8UaX+N8M8QowSfJLKPddx+k2aybEFlbIQCGBUg+8VaR879B7RTtg5lrWVGrV3UkYNVjVn5qSJSsPwn1nPY7caD+JIOMdI9CLlyRtnqDNfZnmAH4y3pnC9e0jTeZdG6jRebUcNg9QR2nG2cG1Da1zbTlWbqG/Od416cnbEoahcnmAO52AmmGVnjLKS+ue02g1GkLNpuZ6+6E5/COpXid6lkpeoZ3YjcD29502k0nlgEqd/bvHVsReFxnI3ELd3Z49TThdbwN0tHJXqrXbfOARmdv4V4NqNPohZqlKsy4RG7D395tKawpwUKle5mzr1FVaBiQcj1iyytnYxmM8aa6ttPqD8ZGO3NtAs1bFSSd5e19tTocAZO3znOX2FW5ciYV0Ym3anmzvv3iNPTbrdVXRUpe2xuVVzjJ9JVawk5zidN4G0p1XiBLsDFCtYc+4wP1mvHj25+fk1jQ6M8Y0yrpdTwXVeeu3w1kg/UbGd54Y4dqtNQ9+tpSm2zZawclV9z6n9pulEfWs6JxyXbhz/ANGWePzrR1Sy7UvSIqWXKlls4fWI9RtFoI0RKFBJkkwGMDAxiHMYxldzAi3MSW3huYgneNLUNFmG0AxuagMGEYJjTUSRIkiBGL1j6zK6xyGJeK9UZdqM19Rl2oxN8V1IyJQxo6QaR4t420H+z/FGsAXlruIuX/u6/nmcsTzMZ6r9p3CWv4fp+J1KS1B8u3H9p6H6H9Z5XnExymq6cLuK7g4LeglRrnVgFMvW/cYDuJqNQttjFK8jPUgSZGty6bmi6tKRZc3bpG18SRjirTrgdGfec9XoOLWW8q3o1ePgLLsfb2l48K45Vha109uR/SSDKvHP6Mc7fI6LT8W1FCE3LprU/tIwR+EtJxGmtfN0Wmp81urWnm5fpOHso4xp7ufU8PuC/wDLvCrs4lqGavR6LUMxxnK47yfxtZllrbtLeP6hGH8TpqLV7tWOU/lIfiek1VLNpm5H/sY9JptD4d8S6qnmbToiZwWsfGJV1fhzj2jbzKH0tjFh8CWEk5+kPx/racs7J3Fu/iDBwrHY9pWe02MTvtKFtepqudbmQsDglTkZllTjB9sSbh2Mc+ksef5T0r7OtEU4XfrGXe5+RT/yr/mfynnNVbWOtSDNjEKo9TPcuD8OXhvCtNo1H/CrAb3bufxzNeOOT/Tl1pcRZarSDXXLKJgTVyyGVqJbQAdxKgWMAguLqkDuIzmX1E18zJ9Yj2vF19RFs49RKZJ9TFsT6wLay7j1ld3HrEsYpjGVpjsPWJLb9YLGATBO1AwDCMAxsKEwTCMAxprJkyZAhiNQxIjFMSpVutpcqaa9DLdTRVtjWxraWFMpVtLSNBrFPxBUt3h3iVbjIOmsOPkpP7T59OGHqJ9DcY+LgXEAOp01n/xM+dVsFVhDfdPf0Mzy9bcYnGUMQlYDZxky04wBjvEkkHOJFjaUddpSwsgx6iPTWuhBB2zKj/dyPwlezV8gPMufl1hJVyyV1FHiO6tAGbK42Dbx6eIWWw2Ilat12UenScGeMVVMQVYA9ziPHHNMMY5m9cLD4ybflwdhrfEOo1nMvnMFI+QMovxF66WFTcruOUEdQMYmlq19duDyufnHcxYgdIfNZ5Zy3oixQRyjc56nrJVQABHFAN/WYFABZugjkZ5ZLfBE5uNaI9/4hMf+4T3pa954hwCtv9q6Kwjc3pt6fEJ70te8vD9ufmngErlhU+GEiRvL8MtlISFk8sZyyCIAvEgw2izEANFsYbGKYxpAximMNjFMYFaBjAJksYGY07UzBMIwTBjQmAYZgmMgmZMMiCRCMUxQMMGBw9GlmtpTUx6NE1xrYVvLdbTW1vLdbxNZRcWcjgmvwQD/AA1nX/pM+dtQgKnE9+47by+HOJN/+s/6TwZ1GD3mWfrr4O5VXS6nDCiw7f0n9paZMjHYzV6mpskj6YlrQ6w2IKbfv/0t6+0PYv8A5pjqVXYShcnMNzk99uk2bkBckyje4+I4kdtZqtdZpaXJDAZ9cyU0FIPKG98iQTlub1hqxJBydjK7HS7TR5AGNxLgO3vK9BLL8R995bVGYjAikuxbIlUwuW6dcmRUDqbl2Pljpt+cixzqH8pB/LX7zep9vaX6EXIwDyjvHldTTPGfV2u8N/la7SOP6bk/+Qnvgr3M8BVsWo425WBHbpPoNN1VvUZj4/2z554hVhEbQhMmjAsiC0YcRbEQBbRTGMZhEOwgVCxiWMl3iWeNNYzRTNIZopmgipYwOaCWgZjTsqQZkgxswmQYRgmBBMiSZEEshAyJkAYDGo0QDDUwVKto0s1vKCtHo8TXGkeJ7gnhbiG/3quX8SBPFrBtier+MdStfhi9C2Dayqo9d8/tPK233xvMOT13/wCfxUdMr0lTyQCZsG77xDDf1kSuizau2qaoYt39G67e8Tdalu6MCD3EfqqwU95otTTykkZU9ipxNsbL6wylni/8IGO8wY5vaaCzU6pGx5hI7EiMqfWXEAuQvymnzE/WTqKLq1O7AAepl3nNycqEqp6nuZptBoeUKWJYnuZ0On5VQY+96mZZZSeNMcbfTKaMY2wvpLiAjYDHsIutSRnHvmPVSNyR9Jha3kYEJBG+cT3zh1y38M0lynIelGz/ANongue89k8I6v8AifCugOcsieWfmpx/hNOK9sOedRvswS0WXgNZNnKNnimeA1kS1kZbGzxLvAayJZ4JtEzxLNBZ4tmgi1LNFlpBaATGi1JMHMgmRmCdhzIkZmZjSyQZMiBBMiEYMCZMmTMwJOYQMCMqqttJFdbPjryjOIHBBobXJShex1RB1ZjgTbcO8Pvaos1fNWp6IOs8v+0d7KfGF2iQMmlpprNaZOPiGS3zzt9IsuptvxcdzuiPFXG14rqkSh+bS07Kf7j3ac2T1xuJIbAIPSKJIz6Tmyu3qceMxmmOM9ItwCN9j6w87QTvJaklTg82DtNdqaOabQnrkbRFnKScxzLSbi0L6Qk7iWtLpiG9JdNaPH0pWOozL+0/B2m07AYAzkdTNjVWExjBMRW2VAUYEtV5xvuZnauQ8EnHY94xQT1OAIlfX/OFlmJHaSs5QD/USJ1PhTxMOCl9PquZtHYc5Xc1t649DOVqXsY9V535ZWN0jPGZTVex8P4rpOLad7tDcLkTZ8bFfmOojWs95yP2Zadl8RatgDyfwhWwdieccv8A/U9F1HCKbSWQtWfQdJ0436m3ByYfGWmjayKayN1mkv0h+Ncp2cdJRZ42NpjPFM8Bniy0abRlostILQCYItEWgkwcyMwTsWZGYOZOYyDMkZmZgSZEyZmAQZEmQYEyRL2i4VqtdhkXkq//ACPsPp6zpNBwTTaMByvm2j+txsPkI5LTmNrRaDgV+rAstPk1HoSPib5CdTp9HTp9N5VSBVxj3PuY/lByMQgANjmXJI0mMiQOZAe2J5d9rfA2dNJx2pMiofw+owOik5RvxJH/AHCepJgfD9REa7RafX6O/R6qsWae9CliHuDJym5prhl8ZTJ8wZMWxm58U+HdR4W40/D7+Z6WBfTX42tTP6joR/jNKRjvOOzV1XqY2WbjM7dZGZBIgk7bSVpfYdcSrYpY7Ax5JzkwDYD12MIVivykdzHVKT/lCVVYkxqgAbDeGz+VinoDvLKb9JVRttvpHqTgbGKnIsrv1jU67SsjH3OZaqViwOMD2kq0aAcbSzpk+IA7HPWDXXj2E6rwl4ZbjmvDWKw0NJze393/ACD3Pf0HzEJu3UTlrGfVdt4A4UdDwZ9ZYuLNYwZcjfyxsv47n6idcekFFCqFUBVUYAAwAIRnbjNTTzcsrlbkWwBHTPzmr1nBNPqAWqHk2eo+6fmJtveZiWx1txGt4bq9Flra8p/eu4lAtPRSARggEHqDNJxDw9RqCbNOfIc9gPhP07RaRljXJkyMyxreH6nQNi+vCno43U/WVcwZVOZEjMzMCTMkZmZgETJGZmYJ2yTCpqt1FgrprZ3P9KjM6DQeGtxZrW/9JD+p/wAIaVJa0em0eo1lnJRUXPc9h8zOj4f4cqpxZqyLX6hB90f4zd06euisJWiog6KowIRGZUjSYyA5csoA6dIwDG2B9ZGN84zCJz2jqkb52gb5zDg4O8YSBncYHpDGGXPeKAA9YwRUNVx/w9oPEfDW0PEK8r96uxfv1N/cp/1meEeJPCHFPDGqNesr83Ssf5WrQfA/sf7W9j9Mz6PwCIrUaWnVad6NRUl1Ngw9brlWHuJnnhMm/FzZcd/+PldqGG4XY94oVnm5SN57Px/7LVPNfwKwKOv8LadvkrfsfxnnXEeBazh93l63R3ad8/8A3EIB+R6H6TlyxuPr0ePkxz8c81D8u0rOhU4YHM6OvQFjgrtE38JsZucBcTP6a/LRZGNjGVjPfMuvwq1c7dIVOgYdV/KP6h6pVNeWAGCfSXhpbGG4xLWm0YUg8o9Jtq9MGTMi5H8tDXpytoABOJs6tK5G6495veF8B1nEmxotG92/3sYUfMnad/wTwJpdIVv4kV1NvUUj/hg+/wDd+krHDLPxnny4YTv1x3hnwXquNOl93Np9B/VaRvZ7IP36fOetaLRafQaSvSaSlaqKxhUX/W5948KAABsBsAO0nOJ14YTCdODk5LyXvxkgzO8jE0Y2smScSIJrO0yZMxiAA1YYYIBHoRmc7xDwyrlrNG3Ix38tun0PadLMIzGm47eb6jS36SzkvqetvcbH5GJnpF2nrvqNdqK6HqrCc9xDwuMGzQv/AOk5/QxaY5YWeOZmQ7qbtNYa7q2rf0YYi8wQKmi3UWCumtrHPZRmdBoPC7ZWzWuFHXykO5+ZnR6bSafRV+Xp6lrXvjqfmY7EemkwkV9No6NMnJRUtanryjr9ZYwok9pnvG0D19ZmPaH3gnrAaCCeblhbdJCdYTd4AB6esjl+QhDdMyVAIzAizgeuZin239YwgQcbx7CVb12MMHPWARvCHTMVVKOLtoqvqaq6tLK26o6hgfoYQPw5hDeSuduc1vgfgOsyRpDp2PfTtyfl0/KabU/ZumD/AAuvx7W1/uD+07yZM7x432Ncebkx8ry6z7OOK8+Vu0bj3dh+0FPsy4oWy2p0S592OPynqYEmT+DBr/6uV59pPswrQD+K4mzDuKqsfmT+06LQeDeC6EDGlN7D+q9ub8un5ToMTJU48J5EXl5MvaFK1RAiKqqNgqjAEnYTM74kHYy2dukk4g+8gbiSN40W7Z1mTBJxAMkd5MyAYN5EleswwH62jpMkwYyTMxmTBzEKr6rRUayo131q6+/b5ek0F/hRWtJo1JSvsrLkj6zqJmI0XGV//9k=" alt="Emma, créateur du site" width="84" height="84">
+<div>
+<span class="role" data-t="creatorRole" data-tl="Créateur : rôle">Créateur du site</span>
+<span class="who2" data-t="creatorName" data-tl="Créateur : nom">Emma</span>
+<p data-t="whyText" data-tl="Pourquoi ce site : texte" data-tm="1">J'ai créé ce site pour montrer mes créations, recevoir vos demandes simplement et vous tenir informés de chaque nouveauté.</p>
+</div>
+</div>
+</div>
+</div>
+<section id="travaux">
+<h2 data-t="worksTitle" data-tl="Travaux : titre">Quelques créations</h2>
+<p class="intro" data-t="worksIntro" data-tl="Travaux : texte" data-tm="1">Un aperçu de l'univers créatif de MINZOTO Lab. Touche une création pour la voir en grand.</p>
+<div class="chips hidden" id="catChips"></div>
+<div class="grid" id="projectGrid">
+<article class="card">
+<div class="art">LOGO DESIGN</div>
+<div class="card-body">
+<h3>Identité visuelle</h3>
+<p class="intro">Des logos uniques pour vos projets et entreprises.</p>
+</div>
+</article>
+<article class="card">
+<div class="art">AFFICHE</div>
+<div class="card-body">
+<h3>Affiches & flyers</h3>
+<p class="intro">Des visuels clairs, créatifs et mémorables.</p>
+</div>
+</article>
+<article class="card">
+<div class="art">PORTRAIT</div>
+<div class="card-body">
+<h3>Portrait numérique</h3>
+<p class="intro">Des portraits artistiques personnalisés.</p>
+</div>
+</article>
+<article class="card">
+<div class="art">PHOTO RETOUCH</div>
+<div class="card-body">
+<h3>Retouche photo</h3>
+<p class="intro">Des images améliorées avec soin et précision.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="promo hidden" id="promos">
+<h2 data-t="promoTitle" data-tl="Promotions : titre">Promotions en cours</h2>
+<p class="intro" data-t="promoIntro" data-tl="Promotions : texte">Profite-en avant la fin de l'offre.</p>
+<div class="grid" id="promoGrid"></div>
+</section>
+<section class="services" id="services">
+<h2 data-t="pricesTitle" data-tl="Tarifs : titre">Services & tarifs</h2>
+<p class="intro" data-t="pricesIntro" data-tl="Tarifs : texte" data-tm="1">Voici des exemples de tarifs. Ils seront à personnaliser.</p>
+<div class="grid" id="serviceGrid">
+<article class="card"><div class="card-body">
+<h3>Création de logo</h3>
+<p class="price">Prix sur demande</p>
+</div></article>
+<article class="card"><div class="card-body">
+<h3>Affiche publicitaire</h3>
+<p class="price">Prix sur demande</p>
+</div></article>
+<article class="card"><div class="card-body">
+<h3>Portrait numérique</h3>
+<p class="price">Prix sur demande</p>
+</div></article>
+</div>
+</section>
+<section id="devis" class="quote">
+<h2 data-t="quoteTitle" data-tl="Devis : titre">Demander un devis</h2>
+<p class="intro" data-t="quoteIntro" data-tl="Devis : texte" data-tm="1">Décris ton projet : tu reçois une réponse sur WhatsApp.</p>
+<form id="quoteForm" class="form" novalidate onsubmit="return false">
+<label for="qName">Nom et prénom</label>
+<input id="qName" type="text" autocomplete="name" placeholder="Ex. Jean Mukendi" maxlength="80">
+<label for="qWa">Ton numéro WhatsApp</label>
+<input id="qWa" type="text" inputmode="tel" autocomplete="tel" placeholder="Ex. 081 234 5678">
+<p class="hint">Écris-le comme d'habitude. Hors RDC, commence par + et l'indicatif de ton pays.</p>
+<label for="qService">Service souhaité</label>
+<select id="qService"></select>
+<label for="qBudget">Budget (facultatif)</label>
+<input id="qBudget" type="text" placeholder="Ex. 50 $" maxlength="60">
+<label for="qDelay">Délai souhaité (facultatif)</label>
+<input id="qDelay" type="text" placeholder="Ex. pour vendredi" maxlength="60">
+<label for="qText">Décris ton projet</label>
+<textarea id="qText" placeholder="Ex. Je voudrais un logo pour mon salon de coiffure, en noir et or." maxlength="1500"></textarea>
+<input class="hp" id="qHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn gold" id="qBtn" type="submit" data-t="quoteBtn" data-tl="Devis : bouton d'envoi">Envoyer ma demande</button>
+<p id="qOut" class="mmsg" role="status"></p>
+</form>
+</section>
+<section id="avis" class="hidden">
+<h2 data-t="avisTitle" data-tl="Témoignages : titre">Ils m'ont fait confiance</h2>
+<div class="grid" id="avisGrid"></div>
+</section>
+<section id="membre" class="member">
+<h2 data-t="memberTitle" data-tl="Inscription membre : titre">Deviens membre</h2>
+<p class="intro" data-t="memberIntro" data-tl="Inscription membre : texte" data-tm="1">Laisse ton numéro WhatsApp ou ton compte Facebook (ou les deux) pour être prévenu(e) quand les tarifs changent, qu'une nouvelle offre arrive ou que de nouveaux visuels sont ajoutés. Pas de Gmail en tête ? Ce n'est pas grave, il est facultatif.</p>
+<form id="memberForm" class="form" novalidate onsubmit="return false">
+<label for="mName">Nom et prénom</label>
+<input id="mName" type="text" autocomplete="name" placeholder="Ex. Jean Mukendi" maxlength="80">
+<label for="mWa">Numéro WhatsApp</label>
+<input id="mWa" type="text" inputmode="tel" autocomplete="tel" placeholder="Ex. 081 234 5678">
+<p class="hint">Écris-le comme d'habitude. Si tu es hors de la RDC, commence par + et l'indicatif de ton pays (ex. +33 6 12 34 56 78).</p>
+<label for="mFb">Compte Facebook (lien de ton profil ou ton nom Facebook)</label>
+<input id="mFb" type="text" autocomplete="off" placeholder="facebook.com/ton.profil" maxlength="200">
+<p class="hint">Remplis au moins WhatsApp ou Facebook. Le Gmail est facultatif.</p>
+<label for="mEmail">Adresse Gmail (facultatif)</label>
+<input id="mEmail" type="email" autocomplete="email" placeholder="ton@gmail.com">
+<label class="check" for="mConsent">
+<input id="mConsent" type="checkbox">
+<span>J'accepte que MINZOTO Lab me contacte par email ou WhatsApp pour me donner ses nouveautés.</span>
+</label>
+<button class="btn gold" id="mBtn" type="submit" data-t="memberBtn" data-tl="Inscription membre : bouton">Devenir membre</button>
+<p id="mMsg" class="mmsg" role="status"></p>
+</form>
+<p id="mDone" class="mmsg ok hidden">Merci, tu es membre ! Tu seras prévenu(e) des nouveautés de MINZOTO Lab.</p>
+</section>
+<section id="contact" class="contact">
+<h2 data-t="contactTitle" data-tl="Contact : titre">Un projet en tête ?</h2>
+<p class="intro" data-t="contactIntro" data-tl="Contact : texte">Parlons de votre prochaine création.</p>
+<a class="btn gold" id="waBtn"
+href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%20discuter%20d%27un%20projet."
+target="_blank" rel="noopener" data-t="contactBtn" data-tl="Contact : bouton WhatsApp">Contacter sur WhatsApp</a>
+</section>
+</main>
+<div id="orderModal" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Commander cette offre">
+<div class="obox">
+<button class="oclose" id="oClose" type="button" aria-label="Fermer">×</button>
+<h3>Commander cette offre</h3>
+<div class="osum" id="oSum"></div>
+<form id="orderForm" class="form" novalidate onsubmit="return false">
+<label for="oName">Nom et prénom</label>
+<input id="oName" type="text" autocomplete="name" placeholder="Ex. Jean Mukendi" maxlength="80">
+<label for="oWa">Ton numéro WhatsApp</label>
+<input id="oWa" type="text" inputmode="tel" autocomplete="tel" placeholder="Ex. 081 234 5678">
+<label for="oText">Ta commande en quelques mots (facultatif)</label>
+<textarea id="oText" placeholder="Ex. Je veux le logo pour mon salon, en noir et or." maxlength="1000"></textarea>
+<input class="hp" id="oHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn gold" id="oBtn" type="submit">Passer la commande</button>
+<p id="oOut" class="mmsg" role="status"></p>
+</form>
+</div>
+</div>
+<div id="viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="Création en grand">
+<button class="x" id="vClose" type="button" aria-label="Fermer">×</button>
+<button class="prev" id="vPrev" type="button" aria-label="Création précédente">‹</button>
+<img id="vImg" alt="">
+<div class="cap" id="vCap"></div>
+<button class="next" id="vNext" type="button" aria-label="Création suivante">›</button>
+</div>
+<a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp"
+href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%20discuter%20d%27un%20projet.">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff"/></svg>
+<span data-t="floatBtn" data-tl="Bouton WhatsApp flottant">WhatsApp</span>
+</a>
+<footer id="footerText">
+© 2026 MINZOTO Lab — Studio créatif
+</footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc,
-  query, orderBy, where, getCountFromServer, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k",
-  authDomain: "minzoto-lab.firebaseapp.com",
-  projectId: "minzoto-lab",
-  storageBucket: "minzoto-lab.firebasestorage.app",
-  messagingSenderId: "591899158602",
-  appId: "1:591899158602:web:01677073ff278ab21e9eb3"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, query, orderBy, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = initializeApp({
+apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k",
+authDomain: "minzoto-lab.firebaseapp.com",
+projectId: "minzoto-lab",
+appId: "1:591899158602:web:01677073ff278ab21e9eb3"
+});
 const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-
-const DEFAULT_SERVICES = ["Création de logo","Affiche publicitaire","Portrait numérique"];
-let projects = [];
-let config = { prices: {logo:"Prix sur demande", poster:"Prix sur demande", portrait:"Prix sur demande"}, services: DEFAULT_SERVICES.slice(), extras: [],
-  texts: { heroTitle1:"Les idées deviennent", heroTitle2:"des créations.",
-    heroText:"Bienvenue chez MINZOTO Lab, votre studio créatif. Identité visuelle, affiches, portraits numériques et retouche photo pour donner vie à vos idées.",
-    whatsapp:"243835263914", footer:"© 2026 MINZOTO Lab — Studio créatif" },
-  siteTexts: {} };
-let photoData = "";
-let members = [];
-// Lien PUBLIC du site (page d'accueil). Les boutons de partage et d'invitation n'envoient jamais le lien de l'administration.
-const SITE_URL = "https://minzotolab.github.io/";
-// Numéro WhatsApp écrit comme d'habitude (081 234 5678, +243 81 234 5678, 0033 6…) → chiffres avec indicatif.
-// Sans indicatif, c'est l'indicatif de la RDC (243) qui est ajouté.
-function normPhone(raw){
-  const s = String(raw || "").trim();
-  const d = s.replace(/\D/g, "");
-  if (!d) return "";
-  if (s.charAt(0) === "+") return d;
-  if (d.slice(0, 2) === "00") return d.slice(2);
-  if (d.charAt(0) === "0") return "243" + d.slice(1);
-  if (d.length === 9) return "243" + d;
-  return d;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function normPhone(raw) {
+const s = String(raw || "").trim();
+const d = s.replace(/\D/g, "");
+if (!d) return "";
+if (s.charAt(0) === "+") return d;
+if (d.slice(0, 2) === "00") return d.slice(2);
+if (d.charAt(0) === "0") return "243" + d.slice(1);
+if (d.length === 9) return "243" + d;
+return d;
 }
-function phoneOk(n){ return /^\d{8,15}$/.test(n) && (n.slice(0, 3) !== "243" || n.length === 12); }
-const NEWS_PRESETS = {
-  tarifs: "Les tarifs ont été mis à jour. Viens les découvrir sur le site !",
-  visuels: "De nouveaux visuels viennent d'être ajoutés. Viens les voir sur le site !",
-  offre: "Nouvelle offre chez MINZOTO Lab. Viens la découvrir sur le site !"
-};
-let publishedNews = "";
-// Propose un texte d'annonce sans écraser un brouillon écrit par l'administrateur
-function suggestNews(text){
-  const cur = $("newsTextInput").value.trim();
-  if (!cur || cur === publishedNews) $("newsTextInput").value = text;
-}
-
-function escapeText(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function say(id, text, ok){
-  const el = $(id); el.textContent = text; el.style.color = ok ? "#2c6e2c" : "#8d2222";
-}
-
-/* ---------- Connexion ---------- */
-onAuthStateChanged(auth, user => {
-  $("loginScreen").classList.toggle("hidden", !!user);
-  $("dashboard").classList.toggle("hidden", !user);
-  $("logoutBtn").classList.toggle("hidden", !user);
-  if (user) {
-    // ce navigateur appartient à l'administrateur : ses visites ne sont pas comptées
-    try { localStorage.setItem("mz_admin", "1"); } catch (e) {}
-    loadAll();
-  }
+function phoneOk(n) { return /^\d{8,15}$/.test(n) && (n.slice(0, 3) !== "243" || n.length === 12); }
+["mWa", "qWa"].forEach(id => {
+const el = document.getElementById(id);
+el.addEventListener("blur", () => { const n = normPhone(el.value); if (el.value.trim() && phoneOk(n)) el.value = "+" + n; });
 });
-
-window.login = async function () {
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-  $("loginError").textContent = "";
-  if (!email || !password) { $("loginError").textContent = "Entre ton email et ton mot de passe."; return; }
-  $("loginBtn").disabled = true;
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    $("loginPassword").value = "";
-  } catch (e) {
-    const msgs = {
-      "auth/invalid-credential": "Email ou mot de passe incorrect.",
-      "auth/wrong-password": "Email ou mot de passe incorrect.",
-      "auth/user-not-found": "Email ou mot de passe incorrect.",
-      "auth/invalid-email": "Adresse email invalide.",
-      "auth/too-many-requests": "Trop de tentatives. Réessaie dans quelques minutes.",
-      "auth/network-request-failed": "Pas de connexion internet. Réessaie.",
-      "auth/unauthorized-domain": "Ce domaine n'est pas autorisé dans Firebase (Authentication > Paramètres > Domaines autorisés)."
-    };
-    $("loginError").textContent = msgs[e.code] || ("Connexion impossible (" + (e.code || e.message) + ")");
-  }
-  $("loginBtn").disabled = false;
-};
-window.logout = () => signOut(auth);
-$("loginPassword").addEventListener("keydown", e => { if (e.key === "Enter") window.login(); });
-
-/* ---------- Chargement ---------- */
-async function loadAll(){
-  try {
-    const snap = await getDocs(query(collection(db,"projects"), orderBy("createdAt","desc")));
-    projects = snap.docs.map(d => ({id:d.id, ...d.data()}));
-  } catch (e) {
-    say("projectMessage", e.code === "permission-denied"
-      ? "Accès refusé : publie les règles Firestore (Firebase > Firestore > Règles)."
-      : "Impossible de charger les projets : " + (e.code || e.message));
-  }
-  try {
-    const c = await getDoc(doc(db,"site","config"));
-    if (c.exists()) {
-      const d = c.data();
-      config.prices = Object.assign(config.prices, d.prices || {});
-      if (Array.isArray(d.services)) config.services = d.services;
-      if (Array.isArray(d.extras)) config.extras = d.extras;
-      config.texts = Object.assign(config.texts, d.texts || {});
-      config.siteTexts = (d.siteTexts && typeof d.siteTexts === "object") ? d.siteTexts : {};
-    }
-  } catch (e) { /* config pas encore créée */ }
-  $("logoPrice").value = config.prices.logo;
-  $("posterPrice").value = config.prices.poster;
-  $("portraitPrice").value = config.prices.portrait;
-  const T = config.texts;
-  $("heroTitle1").value = T.heroTitle1; $("heroTitle2").value = T.heroTitle2;
-  $("heroText").value = T.heroText; $("whatsapp").value = T.whatsapp; $("footerTxt").value = T.footer;
-  renderProjects(); renderServices();
-  renderAllTexts(); loadAiKey();
-  loadStats();
-  loadMembers();
-  loadFbAccounts();
-  loadQuotes();
-  loadOrders();
-  loadReviews();
-  loadOffers();
+let works = [], shown = [], curCat = "Tout", viewerIdx = -1;
+const hasImg = p => !!(p && p.image && /^data:image\//.test(p.image));
+function renderGallery() {
+shown = curCat === "Tout" ? works : works.filter(p => p.category === curCat);
+document.getElementById("projectGrid").innerHTML = shown.map((p, i) => {
+const has = hasImg(p);
+const img = has
+? `<img src="${p.image}" alt="${esc(p.name)}" loading="lazy">`
+: esc((p.category || "").toUpperCase());
+return `<article class="card"><div class="art${has ? " has-img" : ""}"${has ? ` data-view="${i}"` : ""}>${img}</div><div class="card-body"><h3>${esc(p.name)}</h3><p class="intro">${esc(p.category)} — ${esc(p.description)}</p></div></article>`;
+}).join("");
 }
-
-/* ---------- Visiteurs ---------- */
-function dayKey(back){
-  const d = new Date(); d.setDate(d.getDate() - back);
-  const p = n => String(n).padStart(2, "0");
-  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+function renderChips() {
+const cats = Array.from(new Set(works.map(p => p.category).filter(Boolean)));
+const box = document.getElementById("catChips");
+if (cats.length < 2) { box.classList.add("hidden"); return; }
+box.classList.remove("hidden");
+box.innerHTML = ["Tout"].concat(cats).map(c =>
+`<button type="button" class="chip${c === curCat ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
+).join("");
 }
-async function loadStats(){
-  try {
-    const [total, today, week] = await Promise.all([
-      getCountFromServer(collection(db,"visitors")),
-      getCountFromServer(query(collection(db,"visits"), where("day","==",dayKey(0)))),
-      getCountFromServer(query(collection(db,"visits"), where("day",">=",dayKey(6))))
-    ]);
-    $("visitorTotal").textContent = total.data().count;
-    $("visitorToday").textContent = today.data().count;
-    $("visitWeek").textContent = week.data().count;
-    $("statsMessage").textContent = "";
-  } catch (e) {
-    ["visitorTotal","visitorToday","visitWeek"].forEach(id => $(id).textContent = "—");
-    $("statsMessage").textContent = e.code === "permission-denied"
-      ? "Compteur indisponible : publie les nouvelles règles Firestore (fichier firestore.rules)."
-      : "Compteur indisponible : " + (e.code || e.message);
-  }
+const introDone = window.introDone || Promise.resolve();
+async function loadProjects(tries) {
+try {
+const snap = await getDocs(query(collection(db,"projects"), orderBy("createdAt","desc")));
+if (!snap.empty) { works = snap.docs.map(d => d.data()); introDone.then(() => { renderChips(); renderGallery(); }); }
+} catch (e) { console.warn("Projets non chargés", e); if ((tries || 0) < 3) setTimeout(() => loadProjects((tries || 0) + 1), 4000); }
 }
-
-/* ---------- Membres et annonces ---------- */
-async function loadMembers(){
-  try {
-    const snap = await getDocs(query(collection(db,"members"), orderBy("createdAt","desc")));
-    members = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    say("memberMessage", "", true);
-  } catch (e) {
-    members = [];
-    say("memberMessage", e.code === "permission-denied"
-      ? "Accès refusé : publie les nouvelles règles Firestore (fichier firestore.rules)."
-      : "Impossible de charger les membres : " + (e.code || e.message));
-  }
-  renderMembers();
-  try {
-    const n = await getDoc(doc(db,"site","news"));
-    if (n.exists() && !$("newsTextInput").value) {
-      publishedNews = String(n.data().text || "").trim();
-      $("newsTextInput").value = publishedNews;
-    }
-  } catch (e) { /* pas d'annonce */ }
-}
-function newsMessage(){
-  const t = $("newsTextInput").value.trim() || "Du nouveau chez MINZOTO Lab !";
-  return t + "\n" + SITE_URL;
-}
-function renderMembers(){
-  $("memberCount").textContent = members.length;
-  $("memberList").innerHTML = members.length ? members.map(m =>
-    `<div class="item"><strong class="member-line">${m.name ? escapeText(m.name) : "Nom non renseigné"}</strong>
-      <div class="muted">${m.whatsapp ? "WhatsApp : +" + escapeText(m.whatsapp) : "pas de WhatsApp"} — ${m.facebook ? "Facebook : " + escapeText(m.facebook) : "pas de Facebook"} — ${m.email ? "Gmail : " + escapeText(m.email) : "pas de Gmail"}</div>
-      <div class="actions">
-        ${m.whatsapp ? `<button class="small wa" data-wa="${escapeText(m.whatsapp)}">WhatsApp</button>` : ""}
-        ${m.facebook ? `<button class="small fb" data-fbp="${escapeText(m.facebook)}">Profil Facebook</button><button class="small fb" data-fb="${escapeText(m.facebook)}">Messenger</button>` : ""}
-        ${m.email ? `<button class="small mail" data-mail="${escapeText(m.email)}">Mail</button>` : ""}
-        <button class="small danger" data-delmem="${escapeText(m.id)}">Supprimer</button>
-      </div></div>`
-  ).join("") : "<p class='muted'>Aucun membre pour le moment.</p>";
-}
-$("memberList").addEventListener("click", async e => {
-  const g = n => e.target.getAttribute && e.target.getAttribute(n);
-  const wa = g("data-wa"), mail = g("data-mail"), fb = g("data-fb"), fbp = g("data-fbp"), del = g("data-delmem");
-  if (wa) {
-    waOpen(wa, newsMessage());
-  } else if (fbp) {
-    openMemberProfile(fbp);
-  } else if (fb) {
-    openMessenger(fb, newsMessage());
-    say("memberMessage","Message copié : colle-le dans la conversation Messenger, puis envoie.", true);
-  } else if (mail) {
-    location.href = "mailto:" + mail + "?subject=" + encodeURIComponent("Du nouveau chez MINZOTO Lab") + "&body=" + encodeURIComponent(newsMessage());
-  } else if (del) {
-    if (!confirm("Supprimer ce membre ?")) return;
-    try {
-      await deleteDoc(doc(db,"members",del));
-      members = members.filter(m => m.id !== del);
-      renderMembers();
-    } catch (err) { say("memberMessage","Suppression impossible : " + (err.code || err.message)); }
-  }
+loadProjects(0);
+document.getElementById("catChips").addEventListener("click", e => {
+const c = e.target.getAttribute && e.target.getAttribute("data-cat");
+if (c === null || c === undefined) return;
+curCat = c; renderChips(); renderGallery();
 });
-window.copyEmails = async function () {
-  const emails = members.map(m => m.email).filter(Boolean);
-  if (!emails.length) { say("memberMessage","Aucun email à copier."); return; }
-  const list = emails.join(", ");
-  try {
-    await navigator.clipboard.writeText(list);
-    say("memberMessage","Emails copiés : colle-les dans le champ « Cci » de ton mail.", true);
-  } catch (e) { prompt("Copie cette liste d'emails :", list); }
-};
-/* ---------- WhatsApp : tous les boutons ouvrent l'application choisie (Business par défaut) ---------- */
-const WA_PKG = { business: "com.whatsapp.w4b", normal: "com.whatsapp" };
-function waAppChoice(){
-  try { const v = localStorage.getItem("waApp"); if (v === "normal" || v === "business") return v; } catch (e) {}
-  return "business";
+function showViewer(i) {
+const p = shown[i];
+if (!hasImg(p)) return;
+viewerIdx = i;
+document.getElementById("vImg").src = p.image;
+document.getElementById("vImg").alt = p.name || "";
+const desc = p.description && p.description !== "Aucune description" ? " — " + p.description : "";
+document.getElementById("vCap").textContent = (p.name || "") + desc;
+document.getElementById("viewer").classList.remove("hidden");
+document.body.style.overflow = "hidden";
 }
-function waOpen(number, text){
-  const n = String(number || "").replace(/\D/g, "");
-  const web = "https://wa.me/" + n + "?text=" + encodeURIComponent(text || "");
-  if (/Android/i.test(navigator.userAgent)) {
-    location.href = "intent://send/?" + (n ? "phone=" + n + "&" : "") + "text=" + encodeURIComponent(text || "") +
-      "#Intent;scheme=whatsapp;package=" + WA_PKG[waAppChoice()] + ";S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
-  } else {
-    window.open(web, "_blank", "noopener");
-  }
+function stepViewer(dir) {
+let i = viewerIdx;
+for (let k = 0; k < shown.length; k++) {
+i = (i + dir + shown.length) % shown.length;
+if (hasImg(shown[i])) { showViewer(i); return; }
 }
-$("waApp").value = waAppChoice();
-$("waApp").addEventListener("change", () => { try { localStorage.setItem("waApp", $("waApp").value); } catch (e) {} });
-/* ---------- Invitation à devenir membre (via WhatsApp) ---------- */
-const INVITE_LINK = SITE_URL + "#membre";
-const INVITE_DEFAULT = "Bonjour ! Rejoins MINZOTO Lab et deviens membre pour être prévenu(e) des nouveaux tarifs, des nouvelles offres et des nouveaux visuels. Inscris-toi ici : " + INVITE_LINK;
-$("inviteText").value = INVITE_DEFAULT;
-window.inviteWhatsApp = function (toNumber) {
-  const text = $("inviteText").value.trim() || INVITE_DEFAULT;
-  let num = "";
-  if (toNumber) {
-    const n = normPhone($("inviteNumber").value);
-    if (!phoneOk(n)) { say("inviteMessage","Entre un numéro WhatsApp valide, par exemple 081 234 5678."); return; }
-    num = n;
-  }
-  waOpen(num, text);
-  say("inviteMessage","WhatsApp s'ouvre avec ton invitation : appuie sur Envoyer.", true);
-};
-window.copyInviteLink = async function () {
-  try {
-    await navigator.clipboard.writeText(INVITE_LINK);
-    say("inviteMessage","Lien copié : " + INVITE_LINK, true);
-  } catch (e) { prompt("Copie ce lien d'inscription :", INVITE_LINK); }
-};
-/* ---------- Facebook et Messenger ---------- */
-const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function copyText(t){ try { navigator.clipboard.writeText(t); } catch (e) {} }
-// Analyse de ce que le membre a écrit : lien de profil, pseudo, numéro Facebook ou simple nom
-const FB_RESERVED = ["share","people","groups","pages","watch","marketplace","events","photo","photo.php","permalink.php","story.php","posts","reel","reels","stories","login","l.php","sharer","sharer.php","profile.php","hashtag","gaming","video","videos","public","pg","p","r.php","home.php","search"];
-function parseFb(value){
-  const s = String(value || "").trim();
-  const name = s.replace(/^@/, "");
-  const looksLink = /^(https?:\/\/)?((www|m|web|mbasic|l|lm)\.)?(facebook\.com|fb\.com|fb\.me|m\.me|messenger\.com)(\/|$|\?)/i.test(s);
-  if (looksLink) {
-    try {
-      const u = new URL(/^https?:/i.test(s) ? s : "https://" + s);
-      const host = u.hostname.toLowerCase().replace(/^(www|m|web|mbasic)\./, "");
-      let parts = u.pathname.split("/").filter(Boolean);
-      if (host === "messenger.com" && parts[0] === "t" && parts[1]) parts = [parts[1]];
-      if (host === "m.me" || host === "fb.me") {
-        if (parts[0]) return /^\d{6,}$/.test(parts[0])
-          ? { kind: "id", handle: parts[0], url: "https://www.facebook.com/profile.php?id=" + parts[0] }
-          : { kind: "handle", handle: parts[0], url: "https://www.facebook.com/" + parts[0] };
-      } else if (parts[0] === "profile.php") {
-        const id = u.searchParams.get("id");
-        if (id) return { kind: "id", handle: id, url: "https://www.facebook.com/profile.php?id=" + id };
-      } else if (parts[0] === "people" && /^\d{6,}$/.test(parts[2] || "")) {
-        return { kind: "id", handle: parts[2], url: "https://www.facebook.com/profile.php?id=" + parts[2] };
-      } else if (parts[0] === "pages" && /^\d{6,}$/.test(parts[parts.length - 1] || "")) {
-        const id = parts[parts.length - 1];
-        return { kind: "id", handle: id, url: "https://www.facebook.com/" + id };
-      } else if (parts[0] && FB_RESERVED.indexOf(parts[0].toLowerCase()) < 0) {
-        return /^\d{6,}$/.test(parts[0])
-          ? { kind: "id", handle: parts[0], url: "https://www.facebook.com/profile.php?id=" + parts[0] }
-          : { kind: "handle", handle: parts[0], url: "https://www.facebook.com/" + parts[0] };
-      }
-      // lien de partage (facebook.com/share/…) ou autre : on garde le lien tel quel, Facebook l'ouvre sur le bon profil
-      if (parts.length) return { kind: "link", handle: "", url: "https://www.facebook.com/" + parts.join("/") + (parts[0] === "share" ? "" : u.search) };
-    } catch (e) {}
-  }
-  if (/^\d{8,}$/.test(name)) return { kind: "id", handle: name, url: "https://www.facebook.com/profile.php?id=" + name };
-  if (/^[A-Za-z0-9.]{5,50}$/.test(name)) return { kind: "handle", handle: name, url: "https://www.facebook.com/" + name };
-  return { kind: "name", handle: "", url: "https://www.facebook.com/search/people/?q=" + encodeURIComponent(name) };
 }
-function messengerUrl(value){
-  const f = parseFb(value);
-  if (f.kind === "handle" || f.kind === "id") return "https://m.me/" + encodeURIComponent(f.handle);
-  return f.url; // lien de partage ou nom : le profil s'ouvre, appuie sur « Message » ou « Messenger »
+function closeViewer() {
+document.getElementById("viewer").classList.add("hidden");
+document.getElementById("vImg").removeAttribute("src");
+document.body.style.overflow = "";
 }
-function profileUrl(value){ return parseFb(value).url; }
-window.openMemberProfile = function (value) {
-  const f = parseFb(value);
-  openInFbApp(f.url, $("fbApp1") ? $("fbApp1").value : "web");
-  say("memberMessage", f.kind === "name"
-    ? "Ce membre n'a écrit que son nom : Facebook propose une recherche, choisis le bon profil."
-    : "Profil ouvert.", f.kind !== "name");
-};
-function openMessenger(value, text){
-  copyText(text);
-  window.open(messengerUrl(value), "_blank", "noopener");
-}
-window.inviteMessenger = function () {
-  const text = $("inviteText").value.trim() || INVITE_DEFAULT;
-  copyText(text);
-  if (isMobile) location.href = "fb-messenger://share/?link=" + encodeURIComponent(INVITE_LINK);
-  else window.open("https://www.messenger.com/", "_blank", "noopener");
-  say("inviteMessage","Invitation copiée. Dans Messenger, choisis ton ami et colle le message (appui long, Coller). Si Messenger ne s'ouvre pas, ouvre-le toi-même.", true);
-};
-window.shareFacebook = function () {
-  const text = $("inviteText").value.trim() || INVITE_DEFAULT;
-  copyText(text);
-  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL), "_blank", "noopener");
-  say("inviteMessage","Facebook s'ouvre : choisis où publier (ton journal, un groupe ou un ami). Le texte d'invitation est copié : tu peux le coller dans ta publication.", true);
-};
-let notifyFb = [], notifyFbIdx = 0;
-function refreshNotifyFb(){
-  const b = $("fbNextBtn");
-  if (!notifyFb.length) { b.disabled = true; b.textContent = "Messenger : aucun compte Facebook"; }
-  else if (notifyFbIdx >= notifyFb.length) { b.disabled = false; b.textContent = "Messenger : tous contactés (" + notifyFb.length + "). Recommencer"; }
-  else { b.disabled = false; b.textContent = "Messenger : écrire au membre " + (notifyFbIdx + 1) + " sur " + notifyFb.length + " (" + (notifyFb[notifyFbIdx].name || notifyFb[notifyFbIdx].v) + ")"; }
-}
-window.notifyMessenger = function () {
-  if (!notifyFb.length) return;
-  if (notifyFbIdx >= notifyFb.length) { notifyFbIdx = 0; refreshNotifyFb(); return; }
-  openMessenger(notifyFb[notifyFbIdx].v, newsMessage());
-  notifyFbIdx++;
-  refreshNotifyFb();
-  say("newsMessage","Message copié : colle-le dans la conversation Messenger, puis envoie.", true);
-};
-/* Mes comptes Facebook (enregistrés dans un espace privé, visible seulement par l'administrateur) */
-let fbAccounts = [{label:"", url:"", app:"lite"}, {label:"", url:"", app:"lite"}];
-const FB_APPS = { lite: "com.facebook.lite", fb: "com.facebook.katana" };
-function fbAppOf(v){ return (v === "fb" || v === "web") ? v : "lite"; }
-function renderFbAccounts(){
-  [1, 2].forEach(n => {
-    $("fbLabel" + n).value = fbAccounts[n - 1].label || "";
-    $("fbUrl" + n).value = fbAccounts[n - 1].url || "";
-    $("fbApp" + n).value = fbAppOf(fbAccounts[n - 1].app);
-  });
-}
-async function loadFbAccounts(){
-  try {
-    const s = await getDoc(doc(db,"private","facebook"));
-    if (s.exists() && Array.isArray(s.data().accounts)) {
-      fbAccounts = [0, 1].map(i => Object.assign({label:"", url:"", app:"lite"}, s.data().accounts[i] || {}));
-    }
-  } catch (e) { /* pas encore enregistrés */ }
-  renderFbAccounts();
-}
-window.saveFbAccounts = async function () {
-  fbAccounts = [1, 2].map(n => ({ label: $("fbLabel" + n).value.trim().slice(0, 80), url: $("fbUrl" + n).value.trim().slice(0, 200), app: fbAppOf($("fbApp" + n).value) }));
-  try {
-    await setDoc(doc(db,"private","facebook"), { accounts: fbAccounts });
-    say("fbMessage","Comptes Facebook enregistrés.", true);
-  } catch (e) {
-    say("fbMessage","Échec : " + (e.code || e.message) + (e.code === "permission-denied" ? " (publie les nouvelles règles Firestore)" : ""));
-  }
-};
-function facebookUrl(v){
-  const s = String(v || "").trim();
-  if (!s) return null;
-  try {
-    const u = new URL(/^https?:/i.test(s) ? s : "https://" + s);
-    if (u.protocol === "https:" && /(^|\.)(facebook\.com|fb\.com|fb\.me|m\.me|messenger\.com)$/i.test(u.hostname)) return u.href;
-  } catch (e) {}
-  return null;
-}
-// Android : ouvre le lien directement dans l'application choisie (Facebook Lite ou Facebook) ; sinon dans le navigateur
-function openInFbApp(url, app){
-  const pkg = FB_APPS[fbAppOf(app)];
-  if (pkg && /Android/i.test(navigator.userAgent)) {
-    const u = new URL(url);
-    location.href = "intent://" + u.host + u.pathname + u.search + u.hash +
-      "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
-    return true;
-  }
-  window.open(url, "_blank", "noopener");
-  return false;
-}
-window.openFbAccount = function (n) {
-  const url = facebookUrl($("fbUrl" + n).value);
-  if (!url) { say("fbMessage","Entre un lien Facebook valide pour le compte " + n + " (ex. facebook.com/ton.profil)."); return; }
-  const app = fbAppOf($("fbApp" + n).value);
-  const inApp = openInFbApp(url, app);
-  if (inApp) say("fbMessage", "Ouverture dans " + (app === "lite" ? "Facebook Lite" : "Facebook") + "… Si rien ne s'ouvre, vérifie que l'application est installée.", true);
-  else if (FB_APPS[app]) say("fbMessage", "Ouverture dans le navigateur : le choix de l'application ne fonctionne que sur un téléphone Android.");
-};
-window.presetNews = function (key) { $("newsTextInput").value = NEWS_PRESETS[key] || ""; };
-/* « Prévenir mes membres » : publie l'annonce sur le site, puis prépare WhatsApp et Gmail */
-let notifyWa = [], notifyWaIdx = 0, notifyMailBatches = [], notifyMailIdx = 0;
-const MAIL_BATCH = 40;
-function chunk(arr, n){ const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
-function refreshNotify(){
-  const w = $("waNextBtn"), m = $("mailAppBtn"), mw = $("mailWebBtn");
-  if (!notifyWa.length) { w.disabled = true; w.textContent = "WhatsApp : aucun membre"; }
-  else if (notifyWaIdx >= notifyWa.length) { w.disabled = false; w.textContent = "WhatsApp : tous contactés (" + notifyWa.length + "). Recommencer"; }
-  else { w.disabled = false; w.textContent = "WhatsApp : écrire au membre " + (notifyWaIdx + 1) + " sur " + notifyWa.length + " (" + (notifyWa[notifyWaIdx].name || "+" + notifyWa[notifyWaIdx].n) + ")"; }
-  if (!notifyMailBatches.length) {
-    m.disabled = true; mw.disabled = true; m.textContent = "Gmail : aucun email enregistré";
-  } else if (notifyMailIdx >= notifyMailBatches.length) {
-    m.disabled = false; mw.disabled = false; m.textContent = "Gmail : tous les mails préparés. Recommencer";
-  } else {
-    m.disabled = false; mw.disabled = false;
-    m.textContent = "Gmail : mail " + (notifyMailIdx + 1) + " sur " + notifyMailBatches.length + " (" + notifyMailBatches[notifyMailIdx].length + " membres)";
-  }
-}
-window.notifyMembers = async function () {
-  const text = $("newsTextInput").value.trim();
-  if (!text) { say("newsMessage","Écris d'abord ton annonce."); return; }
-  try {
-    await setDoc(doc(db,"site","news"), { text, id: String(Date.now()), createdAt: serverTimestamp() });
-    publishedNews = text;
-  } catch (e) { say("newsMessage","Échec de la publication : " + (e.code || e.message)); return; }
-  await loadMembers();
-  notifyWa = members.map(m => ({ n: String(m.whatsapp || "").replace(/\D/g,""), name: String(m.name || "").trim() })).filter(x => x.n.length >= 8);
-  const emails = members.map(m => String(m.email || "").trim()).filter(e => e.indexOf("@") > 0);
-  notifyMailBatches = chunk(Array.from(new Set(emails)), MAIL_BATCH);
-  notifyWaIdx = 0; notifyMailIdx = 0;
-  notifyFb = members.filter(m => String(m.facebook || "").trim()).map(m => ({ v: String(m.facebook).trim(), name: String(m.name || "").trim() }));
-  notifyFbIdx = 0;
-  $("notifyBox").classList.remove("hidden");
-  refreshNotify();
-  refreshNotifyFb();
-  say("newsMessage", members.length
-    ? "Annonce publiée sur le site. Choisis ci-dessous comment prévenir tes membres."
-    : "Annonce publiée sur le site. Tu n'as pas encore de membres à prévenir.", true);
-};
-window.notifyWhatsApp = function () {
-  if (!notifyWa.length) return;
-  if (notifyWaIdx >= notifyWa.length) { notifyWaIdx = 0; refreshNotify(); return; }
-  waOpen(notifyWa[notifyWaIdx].n, newsMessage());
-  notifyWaIdx++;
-  refreshNotify();
-};
-window.notifyMail = function (web) {
-  if (!notifyMailBatches.length) return;
-  if (notifyMailIdx >= notifyMailBatches.length) { notifyMailIdx = 0; refreshNotify(); return; }
-  const list = notifyMailBatches[notifyMailIdx];
-  const subject = "Du nouveau chez MINZOTO Lab", body = newsMessage();
-  if (web) {
-    window.open("https://mail.google.com/mail/?view=cm&fs=1&bcc=" + encodeURIComponent(list.join(",")) +
-      "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank", "noopener");
-  } else {
-    location.href = "mailto:?bcc=" + list.map(e => encodeURI(e)).join(",") +
-      "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-  notifyMailIdx++;
-  refreshNotify();
-};
-window.removeNews = async function () {
-  try {
-    await deleteDoc(doc(db,"site","news"));
-    $("newsTextInput").value = "";
-    publishedNews = "";
-    say("newsMessage","Annonce retirée du site.", true);
-  } catch (e) { say("newsMessage","Échec : " + (e.code || e.message)); }
-};
-
-/* ---------- Demandes de devis ---------- */
-let quotes = [];
-function fmtDateTime(ts){
-  try { return ts && ts.toDate ? ts.toDate().toLocaleString("fr-FR") : ""; } catch (e) { return ""; }
-}
-async function loadQuotes(){
-  try {
-    const snap = await getDocs(query(collection(db,"quotes"), orderBy("createdAt","desc")));
-    quotes = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    say("quoteMessage", "", true);
-  } catch (e) {
-    quotes = [];
-    say("quoteMessage", e.code === "permission-denied"
-      ? "Accès refusé : publie les nouvelles règles Firestore (fichier firestore.rules)."
-      : "Impossible de charger les devis : " + (e.code || e.message));
-  }
-  renderQuotes();
-}
-function renderQuotes(){
-  const fresh = quotes.filter(q => q.status === "new").length;
-  $("quotesTab").textContent = "Devis" + (fresh ? " (" + fresh + ")" : "");
-  $("quoteList").innerHTML = quotes.length ? quotes.map(q =>
-    `<div class="item"><div class="row"><strong>${escapeText(q.name)}</strong><span class="muted">${q.status === "new" ? "Nouveau" : "Traité"}</span></div>
-      <div class="muted">${escapeText(q.service)}${q.budget ? " · Budget : " + escapeText(q.budget) : ""}${q.delay ? " · Délai : " + escapeText(q.delay) : ""}</div>
-      <div style="margin-top:6px;white-space:pre-wrap">${escapeText(q.message)}</div>
-      <div class="muted">WhatsApp : +${escapeText(q.whatsapp)} — ${escapeText(fmtDateTime(q.createdAt))}</div>
-      <div class="actions">
-        <button class="small wa" data-qwa="${escapeText(q.id)}">Répondre sur WhatsApp</button>
-        <button class="small" data-qdone="${escapeText(q.id)}">${q.status === "new" ? "Marquer comme traité" : "Remettre en nouveau"}</button>
-        <button class="small danger" data-qdel="${escapeText(q.id)}">Supprimer</button>
-      </div></div>`
-  ).join("") : "<p class='muted'>Aucune demande pour le moment.</p>";
-}
-$("quoteList").addEventListener("click", async e => {
-  const g = n => e.target.getAttribute && e.target.getAttribute(n);
-  const wa = g("data-qwa"), done = g("data-qdone"), del = g("data-qdel");
-  const find = id => quotes.find(q => q.id === id);
-  if (wa) {
-    const q = find(wa); if (!q) return;
-    const txt = "Bonjour " + q.name + ", c'est MINZOTO Lab. Merci pour ta demande de devis (" + q.service + "). ";
-    waOpen(q.whatsapp, txt);
-  } else if (done) {
-    const q = find(done); if (!q) return;
-    const status = q.status === "new" ? "done" : "new";
-    try { await setDoc(doc(db,"quotes",done), { status }, { merge: true }); q.status = status; renderQuotes(); }
-    catch (err) { say("quoteMessage","Échec : " + (err.code || err.message)); }
-  } else if (del) {
-    if (!confirm("Supprimer cette demande ?")) return;
-    try { await deleteDoc(doc(db,"quotes",del)); quotes = quotes.filter(q => q.id !== del); renderQuotes(); }
-    catch (err) { say("quoteMessage","Suppression impossible : " + (err.code || err.message)); }
-  }
+document.getElementById("projectGrid").addEventListener("click", e => {
+const el = e.target.closest && e.target.closest("[data-view]");
+if (el) showViewer(Number(el.getAttribute("data-view")));
 });
-
-/* ---------- Commandes des offres ---------- */
-let orders = [];
-async function loadOrders(){
-  try {
-    const snap = await getDocs(query(collection(db,"orders"), orderBy("createdAt","desc")));
-    orders = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    say("orderMessage", "", true);
-  } catch (e) {
-    orders = [];
-    say("orderMessage", e.code === "permission-denied"
-      ? "Accès refusé : ajoute la règle « orders » dans les règles Firestore (voir les explications)."
-      : "Impossible de charger les commandes : " + (e.code || e.message));
-  }
-  renderOrders();
-}
-function renderOrders(){
-  const fresh = orders.filter(o => o.status === "new").length;
-  $("ordersTab").textContent = "Commandes" + (fresh ? " (" + fresh + ")" : "");
-  $("orderList").innerHTML = orders.length ? orders.map(o =>
-    `<div class="item"><div class="row"><strong>${escapeText(o.name)}</strong><span class="muted">${o.status === "new" ? "Nouvelle" : "Traitée"}</span></div>
-      <div class="hint-box"><b>Offre commandée :</b> ${escapeText(o.offerTitle || "")}${o.offerPrice ? " · " + escapeText(o.offerPrice) : ""}${o.offerDescription ? "<br>" + escapeText(o.offerDescription) : ""}</div>
-      ${o.message ? `<div style="margin-top:8px;white-space:pre-wrap"><b>Message du client :</b> ${escapeText(o.message)}</div>` : ""}
-      <div class="muted" style="margin-top:6px">WhatsApp : +${escapeText(o.whatsapp)} — ${escapeText(fmtDateTime(o.createdAt))}</div>
-      <div class="actions">
-        <button class="small wa" data-owa="${escapeText(o.id)}">Répondre sur WhatsApp</button>
-        <button class="small" data-odone="${escapeText(o.id)}">${o.status === "new" ? "Marquer comme traitée" : "Remettre en nouvelle"}</button>
-        <button class="small danger" data-odel="${escapeText(o.id)}">Supprimer</button>
-      </div></div>`
-  ).join("") : "<p class='muted'>Aucune commande pour le moment.</p>";
-}
-$("orderList").addEventListener("click", async e => {
-  const g = n => e.target.getAttribute && e.target.getAttribute(n);
-  const wa = g("data-owa"), done = g("data-odone"), del = g("data-odel");
-  const find = id => orders.find(o => o.id === id);
-  if (wa) {
-    const o = find(wa); if (!o) return;
-    waOpen(o.whatsapp, "Bonjour " + o.name + ", c'est MINZOTO Lab. Merci pour ta commande : « " + (o.offerTitle || "") + " ». ");
-  } else if (done) {
-    const o = find(done); if (!o) return;
-    const status = o.status === "new" ? "done" : "new";
-    try { await setDoc(doc(db,"orders",done), { status }, { merge: true }); o.status = status; renderOrders(); }
-    catch (err) { say("orderMessage","Échec : " + (err.code || err.message)); }
-  } else if (del) {
-    if (!confirm("Supprimer cette commande ?")) return;
-    try { await deleteDoc(doc(db,"orders",del)); orders = orders.filter(o => o.id !== del); renderOrders(); }
-    catch (err) { say("orderMessage","Suppression impossible : " + (err.code || err.message)); }
-  }
+document.getElementById("vClose").addEventListener("click", closeViewer);
+document.getElementById("vPrev").addEventListener("click", () => stepViewer(-1));
+document.getElementById("vNext").addEventListener("click", () => stepViewer(1));
+document.getElementById("viewer").addEventListener("click", e => { if (e.target.id === "viewer") closeViewer(); });
+document.addEventListener("keydown", e => {
+if (document.getElementById("viewer").classList.contains("hidden")) return;
+if (e.key === "Escape") closeViewer();
+else if (e.key === "ArrowLeft") stepViewer(-1);
+else if (e.key === "ArrowRight") stepViewer(1);
 });
-
-/* ---------- Témoignages ---------- */
-let reviews = [];
-async function loadReviews(){
-  try {
-    const snap = await getDocs(query(collection(db,"testimonials"), orderBy("createdAt","desc")));
-    reviews = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    say("reviewMessage", "", true);
-  } catch (e) {
-    reviews = [];
-    say("reviewMessage", e.code === "permission-denied"
-      ? "Accès refusé : publie les nouvelles règles Firestore (fichier firestore.rules)."
-      : "Impossible de charger les témoignages : " + (e.code || e.message));
-  }
-  renderReviews();
+function fillQuoteServices(list) {
+document.getElementById("qService").innerHTML = list.concat(["Autre (je l'explique ci-dessous)"])
+.map(n => `<option>${esc(n)}</option>`).join("");
 }
-function renderReviews(){
-  $("reviewList").innerHTML = reviews.length ? reviews.map(r =>
-    `<div class="item"><strong>${escapeText(r.name)}${r.role ? " · " + escapeText(r.role) : ""}</strong>
-      <div class="muted">« ${escapeText(r.text)} »</div>
-      <div class="actions"><button class="small danger" data-delrev="${escapeText(r.id)}">Supprimer</button></div></div>`
-  ).join("") : "<p class='muted'>Aucun témoignage pour le moment.</p>";
-}
-$("reviewList").addEventListener("click", async e => {
-  const id = e.target.getAttribute && e.target.getAttribute("data-delrev");
-  if (!id) return;
-  if (!confirm("Supprimer ce témoignage ?")) return;
-  try { await deleteDoc(doc(db,"testimonials",id)); reviews = reviews.filter(r => r.id !== id); renderReviews(); }
-  catch (err) { say("reviewMessage","Suppression impossible : " + (err.code || err.message)); }
+fillQuoteServices(["Création de logo", "Affiche publicitaire", "Portrait numérique"]);
+(async () => {
+try {
+const c = await getDoc(doc(db,"site","config"));
+if (c.exists()) {
+const d = c.data(), pr = d.prices || {};
+const t = d.texts || {};
+const setText = (id, v) => { if (v && String(v).trim()) document.getElementById(id).textContent = v; };
+const st = d.siteTexts || {};
+document.querySelectorAll("[data-t]").forEach(el => {
+const v = st[el.getAttribute("data-t")];
+if (v && String(v).trim()) el.textContent = v;
 });
-window.addReview = async function () {
-  const name = $("revName").value.trim(), role = $("revRole").value.trim(), text = $("revText").value.trim();
-  if (name.length < 2) { say("reviewMessage","Entre le nom du client."); return; }
-  if (text.length < 5) { say("reviewMessage","Écris le témoignage."); return; }
-  try {
-    const data = { name, role, text, createdAt: serverTimestamp() };
-    const ref = await addDoc(collection(db,"testimonials"), data);
-    reviews.unshift({ id: ref.id, name, role, text });
-    $("revName").value = ""; $("revRole").value = ""; $("revText").value = "";
-    renderReviews();
-    say("reviewMessage","Témoignage ajouté et publié sur le site.", true);
-  } catch (e) { say("reviewMessage","Échec : " + (e.code || e.message)); }
-};
-
-/* ---------- Promotions avec date de fin ---------- */
-let offers = [];
-function fmtDay(s){
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return "";
-  const p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0];
+if (st.creatorPhoto && /^data:image\//.test(st.creatorPhoto)) document.getElementById("creatorPhoto").src = st.creatorPhoto;
+setText("heroT1", t.heroTitle1); setText("heroT2", t.heroTitle2);
+setText("heroText", t.heroText); setText("footerText", t.footer);
+if (t.whatsapp) {
+const n = String(t.whatsapp).replace(/\D/g, "");
+if (n.length >= 8) document.getElementById("waBtn").href =
+"https://wa.me/" + n + "?text=" + encodeURIComponent("Bonjour MINZOTO Lab, j'aimerais discuter d'un projet.");
 }
-async function loadOffers(){
-  try {
-    const snap = await getDocs(query(collection(db,"offers"), orderBy("createdAt","desc")));
-    offers = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    say("promoMessage", "", true);
-  } catch (e) {
-    offers = [];
-    say("promoMessage", e.code === "permission-denied"
-      ? "Accès refusé : publie les nouvelles règles Firestore (fichier firestore.rules)."
-      : "Impossible de charger les promotions : " + (e.code || e.message));
-  }
-  renderOffers();
-}
-function renderOffers(){
-  const today = dayKey(0);
-  $("promoList").innerHTML = offers.length ? offers.map(o => {
-    const ended = o.endDate && o.endDate < today;
-    const state = ended ? "Terminée (cachée sur le site)" : (o.endDate ? "En cours, jusqu'au " + fmtDay(o.endDate) : "En cours, sans date de fin");
-    return `<div class="item"><strong>${escapeText(o.title)}</strong>
-      <div class="muted">${escapeText(state)}${o.price ? " · " + escapeText(o.price) : ""}</div>
-      ${o.description ? `<div class="muted">${escapeText(o.description)}</div>` : ""}
-      <div class="actions"><button class="small danger" data-delpromo="${escapeText(o.id)}">Supprimer</button></div></div>`;
-  }).join("") : "<p class='muted'>Aucune promotion pour le moment.</p>";
-}
-$("promoList").addEventListener("click", async e => {
-  const id = e.target.getAttribute && e.target.getAttribute("data-delpromo");
-  if (!id) return;
-  if (!confirm("Supprimer cette promotion ?")) return;
-  try { await deleteDoc(doc(db,"offers",id)); offers = offers.filter(o => o.id !== id); renderOffers(); }
-  catch (err) { say("promoMessage","Suppression impossible : " + (err.code || err.message)); }
+const base = [
+["Création de logo", pr.logo],
+["Affiche publicitaire", pr.poster],
+["Portrait numérique", pr.portrait]
+];
+const names = base.map(b => b[0]);
+const services = Array.isArray(d.services) ? d.services : names;
+const cards = [];
+base.forEach(([n, price]) => { if (services.includes(n)) cards.push([n, price || "Prix sur demande"]); });
+const extras = Array.isArray(d.extras) ? d.extras : [];
+services.filter(s => !names.includes(s)).forEach(s => {
+const x = extras.find(e => e && e.name === s);
+cards.push([s, (x && String(x.price || "").trim()) || "Prix sur demande"]);
 });
-window.addPromo = async function () {
-  const title = $("promoTitle").value.trim(), description = $("promoDesc").value.trim();
-  const price = $("promoPrice").value.trim(), endDate = $("promoEnd").value;
-  if (title.length < 2) { say("promoMessage","Entre le titre de la promotion."); return; }
-  if (endDate && endDate < dayKey(0)) { say("promoMessage","Cette date de fin est déjà passée."); return; }
-  try {
-    const data = { title, description, price, endDate: endDate || "", createdAt: serverTimestamp() };
-    const ref = await addDoc(collection(db,"offers"), data);
-    offers.unshift({ id: ref.id, title, description, price, endDate: endDate || "" });
-    $("promoTitle").value = ""; $("promoDesc").value = ""; $("promoPrice").value = ""; $("promoEnd").value = "";
-    renderOffers();
-    suggestNews("Promotion : " + title + (endDate ? " jusqu'au " + fmtDay(endDate) : "") + ". Viens la découvrir sur le site !");
-    say("promoMessage","Promotion ajoutée et publiée sur le site. Pense à prévenir tes membres (onglet Membres).", true);
-  } catch (e) { say("promoMessage","Échec : " + (e.code || e.message)); }
-};
-
-window.showTab = function (id, button) {
-  ["projects","prices","services","texts","members","quotes","orders","reviews","promos"].forEach(x => $(x).classList.toggle("hidden", x !== id));
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-};
-
-/* ---------- Photo : redimensionnée et compressée ---------- */
-function loadImage(file){
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const im = new Image();
-    im.onload = () => { URL.revokeObjectURL(url); resolve(im); };
-    im.onerror = () => reject(new Error("Image illisible"));
-    im.src = url;
-  });
+if (cards.length) {
+document.getElementById("serviceGrid").innerHTML = cards.map(([n, price]) =>
+`<article class="card"><div class="card-body"><h3>${esc(n)}</h3><p class="price">${esc(price)}</p></div></article>`
+).join("");
+fillQuoteServices(cards.map(c => c[0]));
 }
-async function compress(file){
-  const im = await loadImage(file);
-  let max = 1000, q = 0.82;
-  for (let i = 0; i < 7; i++) {
-    const r = Math.min(1, max / Math.max(im.width, im.height));
-    const c = document.createElement("canvas");
-    c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(im, 0, 0, c.width, c.height);
-    const out = c.toDataURL("image/jpeg", q);
-    if (out.length < 750000) return out;
-    max = Math.round(max * 0.8); q = Math.max(0.6, q - 0.05);
-  }
-  throw new Error("Image trop lourde");
 }
-$("projectPhoto").addEventListener("change", async e => {
-  const file = e.target.files[0];
-  photoData = "";
-  $("photoPreview").classList.add("hidden");
-  if (!file) return;
-  try {
-    say("projectMessage","Préparation de la photo…", true);
-    photoData = await compress(file);
-    $("photoPreview").src = photoData;
-    $("photoPreview").classList.remove("hidden");
-    say("projectMessage","", true);
-    analyzeCurrentPhoto(false);
-  } catch (err) { say("projectMessage","Photo non utilisable : " + err.message); }
+} catch (e) { console.warn("Tarifs non chargés", e); }
+})();
+document.getElementById("waFloat").href = document.getElementById("waBtn").href;
+(async () => {
+try {
+const snap = await getDocs(query(collection(db,"offers"), orderBy("createdAt","desc")));
+const now = new Date(), pad = n => String(n).padStart(2, "0");
+const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+const active = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(o => o.title && (!o.endDate || o.endDate >= today));
+window.__offers = active;
+if (active.length) {
+document.getElementById("promoGrid").innerHTML = active.map((o, idx) => {
+let when = "";
+if (o.endDate) {
+const left = Math.ceil((new Date(o.endDate + "T23:59:59") - now) / 86400000);
+const [y, m, d] = o.endDate.split("-");
+when = left <= 1 ? "Dernier jour !" : left <= 7 ? "Plus que " + left + " jours" : "Jusqu'au " + d + "/" + m + "/" + y;
+}
+return `<article class="card promo-card"><div class="card-body"><span class="badge">PROMO</span><h3>${esc(o.title)}</h3>`
++ (o.description ? `<p class="intro">${esc(o.description)}</p>` : "")
++ (o.price ? `<p class="price">${esc(o.price)}</p>` : "")
++ (when ? `<p class="when">${esc(when)}</p>` : "")
++ `<button type="button" class="order-btn" data-order="${idx}">Commander</button>`
++ `</div></article>`;
+}).join("");
+document.getElementById("promos").classList.remove("hidden");
+}
+} catch (e) { console.warn("Promotions non chargées", e); }
+})();
+(function () {
+let current = null;
+const $o = id => document.getElementById(id);
+function oSay(text, ok) { const o = $o("oOut"); o.textContent = text; o.className = "mmsg " + (ok ? "ok" : "err"); }
+function closeOrder() { $o("orderModal").classList.add("hidden"); current = null; }
+document.getElementById("promoGrid").addEventListener("click", ev => {
+const b = ev.target.closest && ev.target.closest("[data-order]");
+if (!b) return;
+const o = (window.__offers || [])[Number(b.getAttribute("data-order"))];
+if (!o) return;
+current = o;
+$o("oSum").textContent = o.title + (o.description ? " — " + o.description : "") + (o.price ? " (" + o.price + ")" : "");
+$o("oOut").textContent = "";
+$o("orderModal").classList.remove("hidden");
+setTimeout(() => $o("oName").focus(), 50);
 });
-
-
-/* ---------- Analyse automatique de l'image : titre, type, description ---------- */
-const autoFilled = { projectName: false, projectCategory: false, projectDescription: false };
-["projectName","projectCategory","projectDescription"].forEach(id => {
-  const el = $(id);
-  el.addEventListener("input", () => { autoFilled[id] = false; });
-  el.addEventListener("change", () => { autoFilled[id] = false; });
+$o("oClose").addEventListener("click", closeOrder);
+$o("orderModal").addEventListener("click", e => { if (e.target.id === "orderModal") closeOrder(); });
+$o("orderForm").addEventListener("submit", async ev => {
+ev.preventDefault();
+if (!current) return;
+if ($o("oHp").value) { oSay("Merci ! Ta commande est bien reçue.", true); return; }
+const name = $o("oName").value.trim().replace(/\s+/g, " ");
+const wa = normPhone($o("oWa").value);
+const message = $o("oText").value.trim().slice(0, 1000);
+if (name.length < 2 || name.length > 80) { oSay("Entre ton nom et ton prénom."); return; }
+if (!phoneOk(wa)) { oSay("Ton numéro WhatsApp n'est pas valide. Écris-le comme d'habitude, par exemple 081 234 5678."); return; }
+try {
+const last = Number(localStorage.getItem("mz_order_t") || 0);
+if (Date.now() - last < 30000) { oSay("Ta commande vient d'être envoyée. Attends un peu avant d'en envoyer une autre."); return; }
+} catch (e) {}
+const btn = $o("oBtn"); btn.disabled = true; oSay("Envoi en cours…", true);
+try {
+await addDoc(collection(db, "orders"), {
+offerId: String(current.id || "").slice(0, 80),
+offerTitle: String(current.title || "").slice(0, 120),
+offerDescription: String(current.description || "").slice(0, 400),
+offerPrice: String(current.price || "").slice(0, 80),
+name, whatsapp: wa, message, status: "new", createdAt: serverTimestamp()
 });
-function setAuto(id, value){
-  const el = $(id);
-  if (!value) return;
-  if (el.value.trim() && !autoFilled[id]) return; // ne jamais écraser ce que tu as écrit
-  el.value = value; autoFilled[id] = true;
+try { localStorage.setItem("mz_order_t", String(Date.now())); } catch (e) {}
+$o("oText").value = "";
+oSay("Merci ! Ta commande est bien reçue. Tu seras contacté(e) sur WhatsApp.", true);
+setTimeout(closeOrder, 2600);
+} catch (e) {
+oSay("Envoi impossible pour le moment. Réessaie plus tard ou contacte-moi sur WhatsApp.");
 }
-function categoryList(){ return Array.from($("projectCategory").options).map(o => o.value); }
-let aiKeyCache = "";
-async function loadAiKey(){
-  try { aiKeyCache = localStorage.getItem("aiKey") || ""; } catch (e) {}
-  if (!aiKeyCache) {
-    try { const d = await getDoc(doc(db,"private","ai")); if (d.exists()) aiKeyCache = String(d.data().key || ""); } catch (e) {}
-  }
-  $("aiKey").value = aiKeyCache ? "••••••••••••" : "";
-}
-window.saveAiKey = async function () {
-  const v = $("aiKey").value.trim();
-  if (!v || v.indexOf("•") >= 0) { say("aiKeyMsg","Colle ta clé dans la case.", false); return; }
-  if (!/^[A-Za-z0-9_\-]{20,}$/.test(v)) { say("aiKeyMsg","Cette clé ne semble pas valide. Elle commence par AIza.", false); return; }
-  aiKeyCache = v;
-  try { localStorage.setItem("aiKey", v); } catch (e) {}
-  try { await setDoc(doc(db,"private","ai"), { key: v }); } catch (e) {}
-  $("aiKey").value = "••••••••••••";
-  say("aiKeyMsg","Clé enregistrée. Les prochaines photos seront analysées par l'IA.", true);
-};
-window.removeAiKey = async function () {
-  aiKeyCache = "";
-  try { localStorage.removeItem("aiKey"); } catch (e) {}
-  try { await setDoc(doc(db,"private","ai"), { key: "" }); } catch (e) {}
-  $("aiKey").value = "";
-  say("aiKeyMsg","Clé retirée. L'analyse simple (texte et couleurs) reste active.", true);
-};
-/* Liste des modèles Gemini disponibles pour cette clé : on prend les plus récents (« flash ») automatiquement */
-let geminiModelCache = null;
-async function geminiModels(key){
-  if (geminiModelCache && geminiModelCache.length) return geminiModelCache;
-  let list = [];
-  try {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key } });
-    if (r.ok) {
-      const j = await r.json();
-      list = (j.models || [])
-        .filter(m => (m.supportedGenerationMethods || []).indexOf("generateContent") >= 0)
-        .map(m => String(m.name || "").replace(/^models\//, ""))
-        .filter(n => /^gemini-\d/.test(n) && !/(image|tts|audio|live|embedding|robotics|computer|learnlm|exp|vision)/i.test(n))
-        .map(n => {
-          const v = (n.match(/^gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1];
-          const tier = /pro/i.test(n) ? 2 : /flash/i.test(n) ? 3 : 1;
-          const lite = /lite/i.test(n) ? -1 : 0;
-          return { n, score: parseFloat(v) * 10 + tier + lite * 2 };
-        })
-        .sort((a, b) => b.score - a.score)
-        .map(x => x.n);
-    }
-  } catch (e) { /* on garde la liste de secours */ }
-  const fallback = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-  geminiModelCache = list.slice(0, 5).concat(fallback.filter(f => list.indexOf(f) < 0));
-  return geminiModelCache;
-}
-async function geminiAnalyze(dataUrl, cats, key){
-  const prompt =
-    "Tu es le directeur artistique d'un studio de design graphique en RDC (MINZOTO Lab). Observe ATTENTIVEMENT ce visuel (logo, affiche, flyer, visuel réseaux sociaux, marque de vêtements, portrait, retouche photo, carte de visite, programme…). " +
-    "Étape 1 : lis tous les textes visibles (titres, noms, dates, lieux, services, slogans). Étape 2 : repère le sujet, les éléments dessinés (personnes, objets, symboles, formes), le style, la typographie, les couleurs dominantes, l'ambiance et l'objectif du visuel. " +
-    "Réponds UNIQUEMENT en JSON : {\"title\":\"...\",\"category\":\"...\",\"description\":\"...\"}. " +
-    "title : 2 à 7 mots en français. Si un titre, un nom ou une marque est lisible sur le visuel, reprends-le exactement comme écrit. Sinon, invente un titre clair qui décrit le sujet. " +
-    "category : exactement une de ces valeurs : " + cats.join(" | ") + ". " +
-    "description : 3 à 4 phrases en français, précises et concrètes, qui décrivent vraiment ce qu'on voit : le sujet et le message, les éléments principaux et leur disposition, les couleurs dominantes, le style graphique, et les informations lisibles importantes (date, lieu, événement, services). " +
-    "Ne répète pas le titre mot pour mot. N'invente aucun nom, numéro, prix ou contact qui n'est pas lisible sur l'image. Écris comme un designer qui présente son travail à un client.";
-  const body = JSON.stringify({
-    contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: dataUrl.split(",")[1] } }] }],
-    generationConfig: { responseMimeType: "application/json", temperature: 0.5, maxOutputTokens: 1200 }
-  });
-  let lastErr = "";
-  const models = await geminiModels(key);
-  for (const model of models) {
-    let r;
-    try {
-      r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body
-      });
-    } catch (e) { lastErr = "pas de connexion"; continue; }
-    if (r.status === 404) { lastErr = "modèle indisponible"; continue; }
-    if (r.status === 429) { lastErr = "limite gratuite atteinte, réessaie dans une minute"; continue; }
-    if (r.status === 400 || r.status === 401 || r.status === 403) {
-      let m = ""; try { m = (await r.json()).error.message || ""; } catch (e) {}
-      if (/api key|API_KEY|permission|denied|not valid/i.test(m)) throw new Error("clé refusée par Google");
-      lastErr = "erreur " + r.status + (m ? " (" + m.slice(0, 80) + ")" : ""); continue;
-    }
-    if (!r.ok) { lastErr = "erreur " + r.status; continue; }
-    try {
-      const j = await r.json();
-      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
-      const raw = parts.map(p => p.text || "").join("");
-      const out = JSON.parse(raw.replace(/^\s*```json|```\s*$/g, "").trim());
-      return { title: String(out.title || "").slice(0, 90), category: String(out.category || ""), description: String(out.description || "").slice(0, 700) };
-    } catch (e) { lastErr = "réponse illisible"; continue; }
-  }
-  throw new Error(lastErr || "analyse impossible");
-}
-/* Analyse simple, sans clé : couleurs dominantes + texte lu sur l'image (OCR) */
-function colorNames(img){
-  const c = document.createElement("canvas"); c.width = c.height = 40;
-  const x = c.getContext("2d"); x.drawImage(img, 0, 0, 40, 40);
-  const d = x.getImageData(0, 0, 40, 40).data, count = {}; let n = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i] / 255, g = d[i+1] / 255, b = d[i+2] / 255;
-    const mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx + mn) / 2, dl = mx - mn;
-    let h = 0, sat = dl === 0 ? 0 : dl / (1 - Math.abs(2 * l - 1));
-    if (dl) { h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4; h = (h * 60 + 360) % 360; }
-    let name;
-    if (l < .14) name = "noir"; else if (l > .9 && sat < .25) name = "blanc"; else if (sat < .16) name = l > .55 ? "gris clair" : "gris";
-    else if (h < 15 || h >= 345) name = l > .72 ? "rose" : "rouge";
-    else if (h < 40) name = l < .4 ? "marron" : "orange";
-    else if (h < 68) name = "jaune"; else if (h < 165) name = "vert"; else if (h < 200) name = "turquoise";
-    else if (h < 255) name = "bleu"; else if (h < 300) name = "violet"; else name = "rose";
-    count[name] = (count[name] || 0) + 1; n++;
-  }
-  return Object.keys(count).map(k => [k, count[k] / n]).filter(a => a[1] > .1).sort((a, b) => b[1] - a[1]).slice(0, 3).map(a => a[0]);
-}
-function loadScript(src){
-  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("chargement impossible")); document.head.appendChild(s); });
-}
-async function localAnalyze(dataUrl, cats){
-  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl; });
-  const colors = colorNames(img);
-  let lines = [];
-  try {
-    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
-    const r = await window.Tesseract.recognize(dataUrl, "fra+eng");
-    lines = (r.data.lines || []).map(l => ({ t: l.text.replace(/[^\p{L}\p{N}' &.,!?-]+/gu, " ").replace(/\s+/g, " ").trim(), h: (l.bbox.y1 - l.bbox.y0), c: l.confidence }))
-      .filter(l => l.c > 55 && l.t.replace(/[^\p{L}]/gu, "").length >= 3);
-  } catch (e) { /* OCR indisponible : on garde les couleurs */ }
-  const text = lines.map(l => l.t).join(" ").toLowerCase();
-  let title = "";
-  if (lines.length) { const big = lines.slice().sort((a, b) => b.h - a.h)[0]; title = big.t.slice(0, 60); title = title.charAt(0).toUpperCase() + title.slice(1).toLowerCase(); }
-  // type : d'abord les mots lus, sinon la forme de l'image
-  let cat = "";
-  cats.forEach(c => { if (!cat) { const w = c.toLowerCase().split(/\s+/).filter(x => x.length > 3); if (w.some(x => text.indexOf(x.slice(0, Math.max(4, x.length - 1))) >= 0)) cat = c; } });
-  if (!cat && /anniversaire|birthday|bienvenue|promo|offre|services|prix|contact|culte|journée|événement|concert/.test(text)) cat = cats.find(c => /affiche/i.test(c)) || "";
-  if (!cat && lines.length <= 2 && colors.length <= 2) cat = cats.find(c => /logo/i.test(c)) || "";
-  if (!cat && lines.length >= 3) cat = cats.find(c => /affiche/i.test(c)) || "";
-  if (!cat) cat = cats[cats.length - 1];
-  const tones = colors.length ? "Visuel aux tons " + (colors.length > 1 ? colors.slice(0, -1).join(", ") + " et " + colors[colors.length - 1] : colors[0]) + "." : "";
-  const read = lines.length ? " Texte : « " + lines.slice(0, 3).map(l => l.t).join(" · ").slice(0, 140) + " »." : "";
-  return { title, category: cat, description: (tones + read).trim() };
-}
-let analyzing = false;
-window.analyzeCurrentPhoto = async function (force) {
-  if (!photoData || analyzing) return;
-  analyzing = true;
-  $("aiAgainBtn").classList.remove("hidden");
-  if (force) { autoFilled.projectName = autoFilled.projectCategory = autoFilled.projectDescription = true; }
-  say("aiMessage", "Analyse du visuel en cours…", true);
-  const cats = categoryList();
-  let res = null, how = "", err = "";
-  if (aiKeyCache) {
-    try { res = await geminiAnalyze(photoData, cats, aiKeyCache); how = "par l'IA"; }
-    catch (e) { err = e.message; }
-  }
-  if (!res) {
-    try { res = await localAnalyze(photoData, cats); how = "simple (texte et couleurs)"; }
-    catch (e) { err = err || e.message; }
-  }
-  analyzing = false;
-  if (!res) { say("aiMessage", "Analyse impossible (" + err + "). Remplis les champs à la main.", false); return; }
-  const match = cats.find(c => c.toLowerCase() === String(res.category).toLowerCase()) || "";
-  setAuto("projectName", res.title);
-  setAuto("projectCategory", match || cats[cats.length - 1]);
-  setAuto("projectDescription", res.description);
-  say("aiMessage", "Analyse " + how + " terminée" + (err && how.indexOf("simple") >= 0 ? " (l'IA n'a pas répondu : " + err + ")" : "") + ". Vérifie le titre, le type et la description, corrige si besoin, puis publie.", true);
-};
-
-/* ---------- Projets ---------- */
-function renderProjects(){
-  $("projectCount").textContent = projects.length;
-  $("projectList").innerHTML = projects.length ? projects.map(p =>
-    `<div class="item"><div class="proj">
-      ${p.image && /^data:image\//.test(p.image) ? `<img class="thumb" src="${p.image}" alt="">` : `<div class="thumb"></div>`}
-      <div class="info"><strong>${escapeText(p.name)}</strong><div class="muted">${escapeText(p.category)} — ${escapeText(p.description)}</div></div>
-      <button class="small danger" data-del="${escapeText(p.id)}">Supprimer</button>
-    </div>
-    <div class="actions">
-      <button class="small wa" data-sharewa="${escapeText(p.id)}">Partager sur WhatsApp</button>
-      <button class="small fb" data-sharefb="${escapeText(p.id)}">Partager sur Facebook</button>
-    </div>
-    <div class="actions hidden" id="fbacc_${escapeText(p.id)}">
-      <button class="small fb" data-shareacc="1" data-pid="${escapeText(p.id)}">Publier sur compte 1</button>
-      <button class="small fb" data-shareacc="2" data-pid="${escapeText(p.id)}">Publier sur compte 2</button>
-    </div></div>`
-  ).join("") : "<p class='muted'>Aucun projet pour le moment.</p>";
-}
-$("projectList").addEventListener("click", async e => {
-  const g = n => e.target.getAttribute && e.target.getAttribute(n);
-  const id = g("data-del"), wa = g("data-sharewa"), fb = g("data-sharefb"), acc = g("data-shareacc");
-  if (wa) { openShare(wa, "whatsapp", 0); return; }
-  if (fb) { const box = $("fbacc_" + fb); if (box) box.classList.toggle("hidden"); return; }
-  if (acc) { openShare(g("data-pid"), "facebook", Number(acc)); return; }
-  if (!id) return;
-  if (!confirm("Supprimer ce projet ?")) return;
-  try {
-    await deleteDoc(doc(db,"projects",id));
-    projects = projects.filter(p => p.id !== id);
-    renderProjects();
-  } catch (err) { say("projectMessage","Suppression impossible : " + err.code); }
+btn.disabled = false;
 });
-
-/* ---------- Partage d'un projet : WhatsApp / Facebook (comptes 1 et 2) ---------- */
-let shareCtx = null;
-function projectShareText(p){
-  const d = p.description && p.description !== "Aucune description" ? " — " + p.description : "";
-  return p.name + d + "\n" + SITE_URL + "#travaux";
+})();
+(async () => {
+try {
+const snap = await getDocs(query(collection(db,"testimonials"), orderBy("createdAt","desc")));
+if (!snap.empty) {
+document.getElementById("avisGrid").innerHTML = snap.docs.map(d => {
+const t = d.data();
+return `<article class="card"><div class="card-body"><p class="avis">« ${esc(t.text)} »</p><p class="who">${esc(t.name)}${t.role ? " · " + esc(t.role) : ""}</p></div></article>`;
+}).join("");
+document.getElementById("avis").classList.remove("hidden");
 }
-function dataUrlToFile(dataUrl, name){
-  const parts = dataUrl.split(","), mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
-  const bin = atob(parts[1]), u8 = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-  return new File([u8], name, { type: mime });
+} catch (e) { console.warn("Témoignages non chargés", e); }
+})();
+const quoteForm = document.getElementById("quoteForm");
+function qSay(text, ok) { const o = document.getElementById("qOut"); o.textContent = text; o.className = "mmsg " + (ok ? "ok" : "err"); }
+quoteForm.addEventListener("submit", async ev => {
+ev.preventDefault();
+if (document.getElementById("qHp").value) { qSay("Merci ! Ta demande est bien reçue.", true); return; } // anti-robot
+const name = document.getElementById("qName").value.trim().replace(/\s+/g, " ");
+const wa = normPhone(document.getElementById("qWa").value);
+const service = document.getElementById("qService").value.slice(0, 80);
+const budget = document.getElementById("qBudget").value.trim().slice(0, 60);
+const delay = document.getElementById("qDelay").value.trim().slice(0, 60);
+const message = document.getElementById("qText").value.trim();
+if (name.length < 2 || name.length > 80) { qSay("Entre ton nom et ton prénom."); return; }
+if (!phoneOk(wa)) { qSay("Ton numéro WhatsApp n'est pas valide. Écris-le comme d'habitude, par exemple 081 234 5678."); return; }
+if (message.length < 5) { qSay("Décris ton projet en quelques mots."); return; }
+if (message.length > 1500) { qSay("Ta description est trop longue (1500 caractères maximum)."); return; }
+try {
+const last = Number(localStorage.getItem("mz_quote_t") || 0);
+if (Date.now() - last < 60000) { qSay("Ta demande vient d'être envoyée. Attends une minute avant d'en envoyer une autre."); return; }
+} catch (e) {}
+const btn = document.getElementById("qBtn");
+btn.disabled = true; qSay("Envoi en cours…", true);
+try {
+const data = { name, whatsapp: wa, service, message, status: "new", createdAt: serverTimestamp() };
+if (budget) data.budget = budget;
+if (delay) data.delay = delay;
+await addDoc(collection(db, "quotes"), data);
+try { localStorage.setItem("mz_quote_t", String(Date.now())); } catch (e) {}
+["qBudget", "qDelay", "qText"].forEach(id => { document.getElementById(id).value = ""; });
+qSay("Merci ! Ta demande est bien reçue. Tu recevras une réponse sur WhatsApp.", true);
+} catch (e) {
+qSay("Envoi impossible pour le moment. Réessaie plus tard ou contacte-moi directement sur WhatsApp.");
 }
-function downloadImage(p){
-  const a = document.createElement("a");
-  a.href = p.image; a.download = (p.name || "visuel").replace(/[^\w-]+/g, "_") + ".jpg";
-  document.body.appendChild(a); a.click(); a.remove();
-}
-function waAppName(){ return waAppChoice() === "business" ? "WhatsApp Business" : "WhatsApp"; }
-function fbAppName(n){ const a = fbAppOf($("fbApp" + n).value); return a === "lite" ? "Facebook Lite" : a === "fb" ? "Facebook" : "Facebook"; }
-window.openShare = function (id, platform, account) {
-  const p = projects.find(x => x.id === id);
-  if (!p) return;
-  shareCtx = { p, platform, account };
-  const hasImg = p.image && /^data:image\//.test(p.image);
-  const isWa = platform === "whatsapp";
-  const lab = !isWa && fbAccounts[account - 1] && fbAccounts[account - 1].label ? " (" + fbAccounts[account - 1].label + ")" : "";
-  $("shareTitle").textContent = isWa ? "Partager sur WhatsApp" : "Publier sur le compte " + account + lab;
-  $("shareSub").textContent = "« " + p.name + " » — " + (hasImg ? "l'image part avec la légende et le lien du site." : "ce projet n'a pas d'image : seul le texte avec le lien sera partagé.");
-  const opts = isWa
-    ? [["message", "Message", "Envoyer à un contact ou à un groupe"], ["story", "Statut", "Publier dans ton statut WhatsApp"]]
-    : [["message", "Message", "Envoyer à un ami par Messenger"], ["story", "Story", "Publier dans ta story Facebook"], ["profil", "Profil", "Publier sur ton profil (fil d'actualité)"]];
-  $("shareOptions").innerHTML = (!isWa ? `<button type="button" class="choice" data-open="1" style="background:#e8f0ff">Ouvrir d'abord le compte ${account}<small>Pour être sûr d'être connecté sur le bon compte (${fbAppName(account)})</small></button>` : "") +
-    opts.map(o => `<button type="button" class="choice" data-mode="${o[0]}">${o[1]}<small>${o[2]}</small></button>`).join("");
-  $("shareHint").classList.add("hidden");
-  $("shareModal").classList.remove("hidden");
-};
-window.closeShare = function () { $("shareModal").classList.add("hidden"); shareCtx = null; };
-$("shareModal").addEventListener("click", e => { if (e.target.id === "shareModal") closeShare(); });
-$("shareOptions").addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("button"); if (!b || !shareCtx) return;
-  if (b.getAttribute("data-open")) {
-    const n = shareCtx.account, url = facebookUrl(fbAccounts[n - 1] && fbAccounts[n - 1].url);
-    if (!url) { showHint("Enregistre d'abord le compte " + n + " dans « Mes comptes Facebook » (onglet Membres)."); return; }
-    openInFbApp(url, fbAccounts[n - 1].app); return;
-  }
-  runShare(b.getAttribute("data-mode"));
+btn.disabled = false;
 });
-function showHint(t){ const h = $("shareHint"); h.textContent = t; h.classList.remove("hidden"); }
-async function runShare(mode){
-  const { p, platform, account } = shareCtx;
-  const text = projectShareText(p);
-  const hasImg = p.image && /^data:image\//.test(p.image);
-  copyText(text); // Facebook ignore souvent le texte envoyé : la légende est aussi copiée, il suffit de la coller
-  const isWa = platform === "whatsapp";
-  const app = isWa ? waAppName() : fbAppName(account);
-  const hints = isWa
-    ? { message: "Choisis « " + app + " », puis le contact ou le groupe. Appuie sur Envoyer.", story: "Choisis « " + app + " », puis « Mon statut ». Appuie sur Envoyer." }
-    : { message: "Choisis « Messenger », puis ton ami.", story: "Choisis « " + app + " », puis « Story » (compte " + account + ").", profil: "Choisis « " + app + " », puis « Fil d'actualité » (compte " + account + "). Si la légende n'apparaît pas, colle-la : elle est copiée." };
-  showHint(hints[mode] || "");
-  try {
-    if (hasImg && navigator.canShare) {
-      const file = dataUrlToFile(p.image, (p.name || "visuel").replace(/[^\w-]+/g, "_") + ".jpg");
-      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, title: p.name }); return; }
-    } else if (!hasImg && navigator.share) { await navigator.share({ text, title: p.name }); return; }
-  } catch (e) { if (e && e.name === "AbortError") return; }
-  // Partage direct impossible (ordinateur, ancien navigateur) : image enregistrée + lien ouvert
-  if (hasImg) downloadImage(p);
-  if (isWa) {
-    waOpen("", text);
-    showHint("L'image est enregistrée sur cet appareil. " + (mode === "story" ? "Dans WhatsApp, ouvre « Statut » et ajoute l'image." : "Dans WhatsApp, choisis le contact et joins l'image enregistrée.") + " La légende est copiée.");
-  } else if (mode === "message") {
-    if (isMobile) location.href = "fb-messenger://share/?link=" + encodeURIComponent(SITE_URL + "#travaux"); else window.open("https://www.messenger.com/", "_blank", "noopener");
-    showHint("L'image est enregistrée : joins-la dans la conversation. La légende est copiée.");
-  } else if (mode === "story") {
-    openInFbApp("https://www.facebook.com/", fbAccounts[account - 1] && fbAccounts[account - 1].app);
-    showHint("L'image est enregistrée : dans " + app + ", crée une Story avec cette image. La légende est copiée.");
-  } else {
-    openInFbApp("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL + "#travaux"), fbAccounts[account - 1] && fbAccounts[account - 1].app);
-    showHint("Le lien du site s'ouvre pour publication. L'image est enregistrée : ajoute-la à ta publication. La légende est copiée.");
-  }
+(async () => {
+let vid = "";
+try {
+if (localStorage.getItem("mz_admin")) return; // ne pas compter les visites de l'administrateur
+vid = localStorage.getItem("mz_vid") || "";
+if (!vid) {
+vid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+: Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+localStorage.setItem("mz_vid", vid);
 }
-window.addProject = async function () {
-  const name = $("projectName").value.trim();
-  if (!name) { alert("Entre le nom du projet."); return; }
-  $("addProjectBtn").disabled = true;
-  say("projectMessage","Enregistrement…", true);
-  try {
-    const data = {
-      name,
-      category: $("projectCategory").value,
-      description: $("projectDescription").value.trim() || "Aucune description",
-      image: photoData,
-      createdAt: serverTimestamp()
-    };
-    const ref = await addDoc(collection(db,"projects"), data);
-    projects.unshift({id: ref.id, ...data});
-    $("projectName").value = ""; $("projectDescription").value = "";
-    $("projectPhoto").value = ""; photoData = "";
-    $("photoPreview").classList.add("hidden");
-    $("aiAgainBtn").classList.add("hidden"); say("aiMessage","", true);
-    autoFilled.projectName = autoFilled.projectCategory = autoFilled.projectDescription = false;
-    renderProjects();
-    say("projectMessage","Projet ajouté et publié sur le site. Pense à prévenir tes membres (onglet Membres).", true);
-    suggestNews(NEWS_PRESETS.visuels);
-  } catch (e) {
-    say("projectMessage","Échec de l'enregistrement : " + (e.code || e.message));
-  }
-  $("addProjectBtn").disabled = false;
-};
-
-/* ---------- Tarifs ---------- */
-window.savePrices = async function () {
-  config.prices = { logo: $("logoPrice").value.trim(), poster: $("posterPrice").value.trim(), portrait: $("portraitPrice").value.trim() };
-  readExtraInputs();
-  try {
-    await setDoc(doc(db,"site","config"), config, {merge:true});
-    say("priceMessage","Tarifs enregistrés et publiés. Pense à prévenir tes membres (onglet Membres).", true);
-    suggestNews(NEWS_PRESETS.tarifs);
-  } catch (e) { say("priceMessage","Échec : " + (e.code || e.message)); }
-};
-
-/* ---------- Textes du site ---------- */
-window.saveTexts = async function () {
-  const wa = normPhone($("whatsapp").value);
-  if (!phoneOk(wa)) { say("textMessage","Numéro WhatsApp invalide. Écris-le comme d'habitude, par exemple 081 234 5678."); return; }
-  $("whatsapp").value = wa;
-  config.texts = { heroTitle1: $("heroTitle1").value.trim(), heroTitle2: $("heroTitle2").value.trim(),
-    heroText: $("heroText").value.trim(), whatsapp: wa, footer: $("footerTxt").value.trim() };
-  try {
-    await setDoc(doc(db,"site","config"), config, {merge:true});
-    say("textMessage","Textes enregistrés et publiés.", true);
-  } catch (e) { say("textMessage","Échec : " + (e.code || e.message)); }
-};
-
-
-/* ---------- Tous les textes du site + photo du créateur ---------- */
-const TEXT_FIELDS = [{"k": "introBtn", "l": "Intro : texte sous l'étoile", "d": "Clique sur l'étoile", "m": false}, {"k": "headerJoin", "l": "Bouton jaune en haut à droite", "d": "Devenir membre", "m": false}, {"k": "navWorks", "l": "Menu : Travaux", "d": "Travaux", "m": false}, {"k": "navPrices", "l": "Menu : Tarifs", "d": "Tarifs", "m": false}, {"k": "navQuote", "l": "Menu : Devis", "d": "Devis", "m": false}, {"k": "navMember", "l": "Menu : Membre", "d": "Membre", "m": false}, {"k": "navContact", "l": "Menu : Contact", "d": "Contact", "m": false}, {"k": "heroBtn1", "l": "Accueil : bouton 1", "d": "Découvrir mes travaux", "m": false}, {"k": "heroBtn2", "l": "Accueil : bouton 2", "d": "Me contacter", "m": false}, {"k": "pitchTitle", "l": "Devenir membre : titre", "d": "Deviens membre, c'est gratuit", "m": false}, {"k": "pitchText", "l": "Devenir membre : texte pour convaincre", "d": "Sois le premier prévenu des nouveaux visuels, offres et tarifs, directement sur WhatsApp ou Facebook.", "m": true}, {"k": "pitchBtn", "l": "Devenir membre : bouton", "d": "Je deviens membre", "m": false}, {"k": "creatorRole", "l": "Créateur : rôle", "d": "Créateur du site", "m": false}, {"k": "creatorName", "l": "Créateur : nom", "d": "Emma", "m": false}, {"k": "whyText", "l": "Pourquoi ce site : texte", "d": "J'ai créé ce site pour montrer mes créations, recevoir vos demandes simplement et vous tenir informés de chaque nouveauté.", "m": true}, {"k": "worksTitle", "l": "Travaux : titre", "d": "Quelques créations", "m": false}, {"k": "worksIntro", "l": "Travaux : texte", "d": "Un aperçu de l'univers créatif de MINZOTO Lab. Touche une création pour la voir en grand.", "m": true}, {"k": "promoTitle", "l": "Promotions : titre", "d": "Promotions en cours", "m": false}, {"k": "promoIntro", "l": "Promotions : texte", "d": "Profite-en avant la fin de l'offre.", "m": false}, {"k": "pricesTitle", "l": "Tarifs : titre", "d": "Services & tarifs", "m": false}, {"k": "pricesIntro", "l": "Tarifs : texte", "d": "Voici des exemples de tarifs. Ils seront à personnaliser.", "m": true}, {"k": "quoteTitle", "l": "Devis : titre", "d": "Demander un devis", "m": false}, {"k": "quoteIntro", "l": "Devis : texte", "d": "Décris ton projet : tu reçois une réponse sur WhatsApp.", "m": true}, {"k": "quoteBtn", "l": "Devis : bouton d'envoi", "d": "Envoyer ma demande", "m": false}, {"k": "avisTitle", "l": "Témoignages : titre", "d": "Ils m'ont fait confiance", "m": false}, {"k": "memberTitle", "l": "Inscription membre : titre", "d": "Deviens membre", "m": false}, {"k": "memberIntro", "l": "Inscription membre : texte", "d": "Laisse ton numéro WhatsApp ou ton compte Facebook (ou les deux) pour être prévenu(e) quand les tarifs changent, qu'une nouvelle offre arrive ou que de nouveaux visuels sont ajoutés. Pas de Gmail en tête ? Ce n'est pas grave, il est facultatif.", "m": true}, {"k": "memberBtn", "l": "Inscription membre : bouton", "d": "Devenir membre", "m": false}, {"k": "contactTitle", "l": "Contact : titre", "d": "Un projet en tête ?", "m": false}, {"k": "contactIntro", "l": "Contact : texte", "d": "Parlons de votre prochaine création.", "m": false}, {"k": "contactBtn", "l": "Contact : bouton WhatsApp", "d": "Contacter sur WhatsApp", "m": false}, {"k": "floatBtn", "l": "Bouton WhatsApp flottant", "d": "WhatsApp", "m": false}];
-let creatorPhotoPending = undefined; // undefined = inchangée, "" = remise à l'origine, "data:…" = nouvelle photo
-function renderAllTexts(){
-  const st = config.siteTexts || {};
-  $("allTextFields").innerHTML = TEXT_FIELDS.map((f, i) => {
-    const v = st[f.k] != null && String(st[f.k]).trim() ? st[f.k] : f.d;
-    const field = f.m
-      ? `<textarea id="at_${i}" style="min-height:90px">${escapeText(v)}</textarea>`
-      : `<input id="at_${i}" value="${escapeText(v)}">`;
-    return `<label for="at_${i}">${escapeText(f.l)}</label>${field}`;
-  }).join("");
-  const photo = st.creatorPhoto;
-  if (photo && /^data:image\//.test(photo)) { $("creatorPreview").src = photo; $("creatorPreview").classList.remove("hidden"); }
-  else $("creatorPreview").classList.add("hidden");
-  say("creatorPhotoMsg", photo ? "Photo personnalisée en ligne." : "Photo d'origine du site en ligne.", true);
+} catch (e) { return; }
+try {
+if (!localStorage.getItem("mz_counted")) {
+await setDoc(doc(db, "visitors", vid), { firstSeen: serverTimestamp() });
+localStorage.setItem("mz_counted", "1");
 }
-async function squarePhoto(file, size){
-  const im = await loadImage(file);
-  const side = Math.min(im.width, im.height);
-  const sx = (im.width - side) / 2, sy = (im.height - side) * 0.3;
-  const c = document.createElement("canvas"); c.width = c.height = size;
-  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, size, size);
-  x.drawImage(im, sx, sy, side, side, 0, 0, size, size);
-  return c.toDataURL("image/jpeg", 0.85);
+} catch (e) { /* silencieux */ }
+try {
+const d = new Date(), p = n => String(n).padStart(2, "0");
+const day = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+if (localStorage.getItem("mz_day") !== day) {
+await setDoc(doc(db, "visits", day + "_" + vid), { day, createdAt: serverTimestamp() });
+localStorage.setItem("mz_day", day);
 }
-$("creatorPhotoInput").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    creatorPhotoPending = await squarePhoto(f, 520);
-    $("creatorPreview").src = creatorPhotoPending; $("creatorPreview").classList.remove("hidden");
-    say("creatorPhotoMsg", "Nouvelle photo prête : appuie sur « Enregistrer tous les textes et la photo ».", true);
-  } catch (err) { say("creatorPhotoMsg", "Photo non utilisable."); }
+} catch (e) { /* silencieux */ }
+})();
+(async () => {
+try {
+const n = await getDoc(doc(db, "site", "news"));
+if (n.exists()) {
+const nd = n.data(), text = String(nd.text || "").trim(), nid = String(nd.id || "");
+let seen = "";
+try { seen = localStorage.getItem("mz_news") || ""; } catch (e) {}
+if (text && nid !== seen) {
+document.getElementById("newsText").textContent = " " + text;
+document.getElementById("newsBar").classList.remove("hidden");
+document.getElementById("newsClose").addEventListener("click", () => {
+document.getElementById("newsBar").classList.add("hidden");
+try { localStorage.setItem("mz_news", nid); } catch (e) {}
 });
-window.resetCreatorPhoto = function () {
-  creatorPhotoPending = "";
-  $("creatorPreview").classList.add("hidden"); $("creatorPhotoInput").value = "";
-  say("creatorPhotoMsg", "La photo d'origine reviendra après l'enregistrement.", true);
-};
-window.saveAllTexts = async function () {
-  const out = {};
-  TEXT_FIELDS.forEach((f, i) => {
-    const v = $("at_" + i).value.trim();
-    if (v && v !== f.d) out[f.k] = v.slice(0, 600);
-  });
-  const old = (config.siteTexts || {}).creatorPhoto;
-  const photo = creatorPhotoPending === undefined ? old : creatorPhotoPending;
-  if (photo) out.creatorPhoto = photo;
-  try {
-    await setDoc(doc(db,"site","config"), { siteTexts: out }, { mergeFields: ["siteTexts"] });
-    config.siteTexts = out; creatorPhotoPending = undefined;
-    say("allTextMessage", "Textes et photo enregistrés et publiés sur le site.", true);
-  } catch (e) { say("allTextMessage", "Échec : " + (e.code || e.message)); }
-};
-
-/* ---------- Services ---------- */
-/* Catégories proposées pour un visuel : les catégories de base + tous les services ajoutés */
-const BASE_CATEGORIES = ["Logo","Affiche","Portrait numérique","Retouche photo"];
-function refreshCategoryOptions(){
-  const sel = $("projectCategory");
-  if (!sel) return;
-  const current = sel.value;
-  const extra = extraServices().filter(n => !BASE_CATEGORIES.includes(n) && n !== "Autre création");
-  const list = BASE_CATEGORIES.concat(extra, ["Autre création"]);
-  sel.innerHTML = list.map(c => `<option>${escapeText(c)}</option>`).join("");
-  if (list.includes(current)) sel.value = current;
 }
-function renderServices(){
-  $("serviceCount").textContent = config.services.length;
-  refreshCategoryOptions();
-  $("serviceList").innerHTML = config.services.map((s,i) =>
-    `<div class="item row"><strong>${escapeText(s)}</strong><button class="small danger" data-delsvc="${i}">Supprimer</button></div>`
-  ).join("");
-  renderPriceExtras();
 }
-/* Prix des services ajoutés : une case par service dans « Mes tarifs » */
-function extraServices(){ return config.services.filter(s => !DEFAULT_SERVICES.includes(s)); }
-function readExtraInputs(){
-  const map = {};
-  (config.extras || []).forEach(x => { if (x && x.name) map[x.name] = x.price; });
-  document.querySelectorAll(".extra-price").forEach(i => { map[i.getAttribute("data-svc")] = i.value.trim(); });
-  config.extras = extraServices().map(n => ({ name: n, price: map[n] || "" }));
+} catch (e) { console.warn("Annonce non chargée", e); }
+})();
+const memberForm = document.getElementById("memberForm");
+const mMsg = document.getElementById("mMsg");
+function memberDone() {
+memberForm.classList.add("hidden");
+document.getElementById("mDone").classList.remove("hidden");
 }
-function renderPriceExtras(){
-  readExtraInputs();
-  $("extraPriceList").innerHTML = config.extras.map((x, i) =>
-    `<label for="extraPrice${i}">${escapeText(x.name)}</label><input class="extra-price" id="extraPrice${i}" data-svc="${escapeText(x.name)}" value="${escapeText(x.price || "Prix sur demande")}">`
-  ).join("");
+function memberSay(text, ok) { mMsg.textContent = text; mMsg.className = "mmsg " + (ok ? "ok" : "err"); }
+try { if (localStorage.getItem("mz_member")) memberDone(); } catch (e) {}
+function fbHandle(v) {
+let s = String(v || "").trim();
+if (/^(https?:\/\/|www\.|m\.|facebook\.com|fb\.com)/i.test(s)) {
+try {
+const u = new URL(/^https?:/i.test(s) ? s : "https://" + s);
+s = u.pathname.replace(/\//g, "") === "profile.php"
+? (u.searchParams.get("id") || "")
+: (u.pathname.split("/").filter(Boolean)[0] || "");
+} catch (e) { s = ""; }
 }
-$("serviceList").addEventListener("click", async e => {
-  const i = e.target.getAttribute && e.target.getAttribute("data-delsvc");
-  if (i === null || i === undefined) return;
-  config.services.splice(Number(i), 1);
-  await saveServices();
+return s.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9._-]+/g, ".").replace(/^\.+|\.+$/g, "").slice(0, 100);
+}
+memberForm.addEventListener("submit", async ev => {
+ev.preventDefault();
+const email = document.getElementById("mEmail").value.trim().toLowerCase();
+const wa = normPhone(document.getElementById("mWa").value);
+const name = document.getElementById("mName").value.trim().replace(/\s+/g, " ");
+if (name.length < 2 || name.length > 80) { memberSay("Entre ton nom et ton prénom."); return; }
+const rawWa = document.getElementById("mWa").value.trim();
+const fbRaw = document.getElementById("mFb").value.trim();
+if (rawWa && !phoneOk(wa)) { memberSay("Ton numéro WhatsApp n'est pas valide. Écris-le comme d'habitude, par exemple 081 234 5678."); return; }
+if (!rawWa && !fbRaw) { memberSay("Entre ton numéro WhatsApp ou ton compte Facebook (au moins un des deux)."); return; }
+if (fbRaw && fbRaw.length < 3) { memberSay("Entre le lien de ton profil Facebook ou ton nom Facebook."); return; }
+const fbId = fbHandle(fbRaw);
+if (!wa && fbId.length < 3) { memberSay("Entre le lien de ton profil Facebook ou ton nom Facebook."); return; }
+if (email && (!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email) || email.length > 254)) { memberSay("Cette adresse email n'est pas valide. Corrige-la ou laisse la case vide."); return; }
+if (!document.getElementById("mConsent").checked) { memberSay("Coche la case pour accepter d'être contacté(e)."); return; }
+const btn = document.getElementById("mBtn");
+btn.disabled = true; memberSay("Inscription en cours…", true);
+try {
+const data = { name, createdAt: serverTimestamp() };
+if (wa) data.whatsapp = wa;
+if (fbRaw) data.facebook = fbRaw.slice(0, 200);
+if (email) data.email = email;
+await setDoc(doc(db, "members", wa || ("fb_" + fbId)), data);
+try { localStorage.setItem("mz_member", "1"); } catch (e) {}
+memberDone();
+} catch (e) {
+memberSay(e.code === "permission-denied"
+? "Ce numéro ou ce compte Facebook est peut-être déjà inscrit. Sinon, réessaie un peu plus tard."
+: "Inscription impossible pour le moment. Vérifie ta connexion et réessaie.");
+}
+btn.disabled = false;
 });
-async function saveServices(){
-  readExtraInputs();
-  try {
-    await setDoc(doc(db,"site","config"), config, {merge:true});
-    renderServices();
-    say("serviceMessage","Services enregistrés.", true);
-    return true;
-  } catch (e) { say("serviceMessage","Échec : " + (e.code || e.message)); return false; }
+</script>
+<div style="background:#171717;text-align:center;padding:0 0 22px"><a href="/administration/" style="display:inline-block;color:#e7b928;border:1px solid #e7b928;border-radius:999px;padding:9px 18px;font-size:13px;text-decoration:none">Administration</a></div>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="xStarP" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/>
+<linearGradient id="xSnowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e0f1"/></linearGradient>
+<mask id="xM" maskUnits="userSpaceOnUse" x="-2" y="-2" width="4" height="4"><rect x="-2" y="-2" width="4" height="4" fill="#fff"/><use href="#xStarP" fill="#000" transform="translate(0 0.24)"/></mask>
+<filter id="xRough" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="xRoughH" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="xRoughI" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="9" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.05" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<button id="xToggle" type="button" aria-pressed="true">❄ Neige</button>
+<script>
+(function(){
+var root=document.documentElement;
+if(!root.classList.contains("xmas"))return;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+Array.prototype.forEach.call(document.querySelectorAll(".isvg"),function(sv){
+ var p=document.createElementNS("http://www.w3.org/2000/svg","use");
+ p.setAttribute("href","#xStarP");p.setAttribute("fill","url(#xSnowG)");p.setAttribute("mask","url(#xM)");p.setAttribute("style","filter:url(#xRoughI)");sv.appendChild(p);
+});
+var d=new Date(),yr=d.getMonth()>=5?d.getFullYear()+1:d.getFullYear();
+var hm=document.querySelector(".hero-main");
+if(hm)hm.insertAdjacentHTML("afterbegin",'<div class="xpill"><b>✦</b>Joyeux Noël et bonne année '+yr+'<b>✦</b></div>');
+Array.prototype.forEach.call(document.querySelectorAll(".join-top,.btn.gold,.info-card.pitch"),function(e){e.classList.add("xsnow");});
+var g=document.getElementById("xGarland"),cols=["#e53935","#f2b01e","#2e9e57","#2f80d9"];
+function bulbs(){
+ if(!g)return;g.innerHTML="";
+ var n=Math.ceil(g.clientWidth/76)+1;
+ for(var k=0;k<n;k++)for(var j=0;j<2;j++){
+  var i=document.createElement("i"),idx=k*2+j;
+  i.style.left=(k*76+(j?57:19)-4)+"px";i.style.setProperty("--c",cols[idx%4]);i.style.animationDelay=((idx%4)*0.6)+"s";
+  g.appendChild(i);
+ }
 }
-window.addService = async function () {
-  const v = $("newService").value.trim();
-  if (!v) return;
-  config.services.push(v); $("newService").value = "";
-  if (await saveServices()) {
-    say("serviceMessage","Offre ajoutée et publiée sur le site. Fixe son prix dans « Mes tarifs », puis prévenis tes membres (onglet Membres).", true);
-    suggestNews("Nouvelle offre : " + v + ". Viens la découvrir sur le site !");
-  }
-};
+bulbs();window.addEventListener("resize",bulbs);
+var cv=document.createElement("canvas");cv.id="xSnow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+var ctx=cv.getContext("2d"),W=0,H=0,flakes=[],on=!reduce,dpr=Math.min(2,window.devicePixelRatio||1),btn=document.getElementById("xToggle");
+try{if(localStorage.getItem("mz_snow")==="off")on=false;}catch(e){}
+function sprite(){
+ var s=64,c=document.createElement("canvas");c.width=c.height=s;var x=c.getContext("2d");
+ var gr=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+ gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.4,"rgba(240,246,253,.95)");gr.addColorStop(.7,"rgba(205,220,240,.55)");gr.addColorStop(1,"rgba(190,208,232,0)");
+ x.fillStyle=gr;x.fillRect(0,0,s,s);return c;
+}
+var SP=sprite();
+function mk(init){
+ var z=Math.random();
+ return{x:Math.random()*W,y:init?Math.random()*H:-12,z:z,r:2+z*z*7,v:.3+z*1.25,a:.35+z*.5,s:Math.random()*6.28,w:.15+Math.random()*.45};
+}
+function resize(){
+ W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ var n=Math.round(Math.min(60,Math.max(24,W*H/17000)));
+ while(flakes.length<n)flakes.push(mk(true));flakes.length=n;
+}
+resize();window.addEventListener("resize",resize);
+function paintBtn(){btn.setAttribute("aria-pressed",on?"true":"false");btn.textContent=on?"❄ Neige":"❄ Neige : arrêtée";}
+paintBtn();
+btn.addEventListener("click",function(){on=!on;try{localStorage.setItem("mz_snow",on?"on":"off");}catch(e){}paintBtn();if(!on)ctx.clearRect(0,0,W,H);});
+var last=0;
+function frame(t){
+ requestAnimationFrame(frame);
+ if(!on||document.hidden||t-last<33)return;
+ last=t;ctx.clearRect(0,0,W,H);
+ for(var i=0;i<flakes.length;i++){
+  var f=flakes[i];f.y+=f.v;f.s+=.018;f.x+=Math.sin(f.s)*f.w+.12;
+  if(f.y>H+14||f.x>W+14){flakes[i]=f=mk(false);}
+  ctx.globalAlpha=f.a;ctx.drawImage(SP,f.x-f.r,f.y-f.r,f.r*2,f.r*2);
+ }
+ ctx.globalAlpha=1;
+}
+requestAnimationFrame(frame);
+})();
 </script>
 </body>
-  </html>
+</html>
