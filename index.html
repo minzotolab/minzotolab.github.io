@@ -353,8 +353,29 @@ html.xmas footer::before{content:"";position:absolute;left:0;right:0;top:0;heigh
 .vthumbs img.on{opacity:1;border-color:#e7b928}
 .vthumbs.hidden,.vcount.hidden{display:none}
 </style>
+<style id="pro-css">
+.skip{position:absolute;left:-999px;top:8px;z-index:10005;background:#171717;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #171717;outline-offset:2px;box-shadow:0 0 0 5px #e7b928}
+.why{padding:46px 20px;text-align:center}
+.why h2{margin:0 0 6px}
+.why .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;max-width:1000px;margin:22px auto 0;text-align:left}
+.why .wi{background:#fff;border:1px solid #eee;border-radius:12px;padding:18px}
+.why .wi b{display:block;font-size:16px;margin-bottom:6px}
+.why .wi span{color:#555;font-size:14px;line-height:1.55}
+.why .wn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#171717;color:#e7b928;font-weight:700;font-size:14px;margin-bottom:10px}
+.legal{background:#171717;text-align:center;padding:0 16px 14px}
+.legal a{color:#bdbdbd;font-size:13px;text-decoration:underline}
+#privModal .obox{max-width:560px}
+#privModal h4{margin:16px 0 4px;font-size:15px}
+#privModal p,#privModal li{font-size:14px;line-height:1.6;color:#333;margin:0 0 6px}
+#privModal ul{padding-left:20px;margin:0 0 6px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MINZOTO Lab","url":"https://minzotolab.github.io/","description":"Studio créatif : logos, affiches, portraits numériques et retouche photo.","telephone":"+243835263914","areaServed":"CD","serviceType":["Création de logo","Affiche publicitaire","Portrait numérique","Retouche photo"]}</script>
+<link rel="canonical" href="https://minzotolab.github.io/">
 </head>
 <body>
+<a class="skip" href="#travaux">Aller au contenu</a>
 <div id="intro" role="dialog" aria-label="Introduction MINZOTO Lab">
 <canvas id="introCanvas" aria-hidden="true"></canvas>
 <div id="introStage">
@@ -624,6 +645,16 @@ raf = requestAnimationFrame(frame);
 </div></article>
 </div>
 </section>
+<section class="why" id="pourquoi">
+<h2>Pourquoi choisir MINZOTO Lab</h2>
+<p class="intro">Un studio créatif simple, direct et soigné.</p>
+<div class="wgrid">
+<div class="wi"><div class="wn">1</div><b>Créations sur mesure</b><span>Chaque logo, affiche ou portrait est pensé pour ton projet et ton public.</span></div>
+<div class="wi"><div class="wn">2</div><b>Échange direct</b><span>Tu parles directement au designer sur WhatsApp, sans intermédiaire.</span></div>
+<div class="wi"><div class="wn">3</div><b>Fichiers prêts à l'emploi</b><span>Tes visuels sont livrés pour l'impression et pour les réseaux sociaux.</span></div>
+<div class="wi"><div class="wn">4</div><b>Devis clair</b><span>Demande ton devis en ligne : budget et délai sont discutés avant de commencer.</span></div>
+</div>
+</section>
 <section id="devis" class="quote">
 <h2 data-t="quoteTitle" data-tl="Devis : titre">Demander un devis</h2>
 <p class="intro" data-t="quoteIntro" data-tl="Devis : texte" data-tm="1">Décris ton projet : tu reçois une réponse sur WhatsApp.</p>
@@ -666,7 +697,7 @@ raf = requestAnimationFrame(frame);
 <input id="mEmail" type="email" autocomplete="email" placeholder="ton@gmail.com">
 <label class="check" for="mConsent">
 <input id="mConsent" type="checkbox">
-<span>J'accepte que MINZOTO Lab me contacte par email ou WhatsApp pour me donner ses nouveautés.</span>
+<span>J'accepte que MINZOTO Lab me contacte par email ou WhatsApp pour me donner ses nouveautés. <a href="#" data-priv>Politique de confidentialité</a></span>
 </label>
 <button class="btn gold" id="mBtn" type="submit" data-t="memberBtn" data-tl="Inscription membre : bouton">Devenir membre</button>
 <p id="mMsg" class="mmsg" role="status"></p>
@@ -681,6 +712,23 @@ href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%
 target="_blank" rel="noopener" data-t="contactBtn" data-tl="Contact : bouton WhatsApp">Contacter sur WhatsApp</a>
 </section>
 </main>
+<div id="privModal" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Politique de confidentialité">
+<div class="obox">
+<button class="oclose" id="privClose" type="button" aria-label="Fermer">×</button>
+<h3>Politique de confidentialité</h3>
+<p>Dernière mise à jour : décembre 2026</p>
+<h4>Les informations que nous recueillons</h4>
+<ul><li>Quand tu deviens membre : ton nom, ton numéro WhatsApp et/ou ton compte Facebook, et ton adresse email si tu la donnes.</li>
+<li>Quand tu demandes un devis ou passes une commande : ton nom, ton numéro WhatsApp et ton message.</li>
+<li>Des statistiques de visite anonymes : un identifiant aléatoire enregistré dans ton navigateur, sans ton nom.</li></ul>
+<h4>Pourquoi</h4>
+<p>Pour répondre à tes demandes, te prévenir des nouveautés de MINZOTO Lab (tarifs, offres, nouveaux visuels) et mesurer la fréquentation du site.</p>
+<h4>Ce que nous ne faisons pas</h4>
+<p>Nous ne vendons ni ne partageons tes informations. Elles sont enregistrées chez Google (Firebase) et seul l'administrateur du site y a accès.</p>
+<h4>Tes droits</h4>
+<p>Tu peux demander à voir, corriger ou supprimer tes informations, ou ne plus recevoir de messages, en écrivant sur WhatsApp au +243 835 263 914.</p>
+</div>
+</div>
 <div id="orderModal" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Commander cette offre">
 <div class="obox">
 <button class="oclose" id="oClose" type="button" aria-label="Fermer">×</button>
@@ -716,6 +764,7 @@ href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%
 <footer id="footerText">
 © 2026 MINZOTO Lab — Studio créatif
 </footer>
+<div class="legal"><a href="#" data-priv>Politique de confidentialité</a></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, query, orderBy, serverTimestamp }
@@ -752,7 +801,7 @@ shown = curCat === "Tout" ? works : works.filter(p => p.category === curCat);
 document.getElementById("projectGrid").innerHTML = shown.map((p, i) => {
 if (isMulti(p)) {
 const im = imgsOf(p), n = im.length;
-return `<article class="card"><div class="art multi m${Math.min(3, n)}" data-group="${i}" role="button" tabindex="0" aria-label="Voir les ${n} photos : ${esc(p.name)}">${im.slice(0, 3).map(u => `<img src="${u}" alt="" loading="lazy">`).join("")}<span class="mbadge">${n} photos</span></div><div class="card-body"><h3>${esc(p.name)}</h3><p class="intro">${esc(p.category)} — ${esc(p.description)}</p><span class="more">Voir toutes les photos ›</span></div></article>`;
+return `<article class="card"><div class="art multi m${Math.min(3, n)}" data-group="${i}" role="button" tabindex="0" aria-label="Voir les ${n} photos : ${esc(p.name)}">${im.slice(0, 3).map(u => `<img src="${u}" alt="${esc(p.name)}" loading="lazy" decoding="async">`).join("")}<span class="mbadge">${n} photos</span></div><div class="card-body"><h3>${esc(p.name)}</h3><p class="intro">${esc(p.category)} — ${esc(p.description)}</p><span class="more">Voir toutes les photos ›</span></div></article>`;
 }
 const has = hasImg(p);
 const img = has
@@ -1176,6 +1225,14 @@ btn.disabled = false;
 });
 </script>
 <div style="background:#171717;text-align:center;padding:0 0 22px"><a href="/administration/" style="display:inline-block;color:#e7b928;border:1px solid #e7b928;border-radius:999px;padding:9px 18px;font-size:13px;text-decoration:none">Administration</a></div>
+<script>
+(function(){var m=document.getElementById("privModal");
+function open(e){e.preventDefault();m.classList.remove("hidden");document.body.style.overflow="hidden";document.getElementById("privClose").focus();}
+function close(){m.classList.add("hidden");document.body.style.overflow="";}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-priv]");if(t)open(e);else if(e.target===m||e.target.id==="privClose")close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.classList.contains("hidden"))close();});})();
+</script>
+<noscript><p style="text-align:center;padding:20px">Active JavaScript pour voir toutes les créations et envoyer une demande.</p></noscript>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <path id="xStarP" d="M0,-1 Q0.27,-0.27 1,0 Q0.27,0.27 0,1 Q-0.27,0.27 -1,0 Q-0.27,-0.27 0,-1Z"/>
@@ -1249,4 +1306,4 @@ requestAnimationFrame(frame);
 })();
 </script>
 </body>
-</html>
+ </html>
