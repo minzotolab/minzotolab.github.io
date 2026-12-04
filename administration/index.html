@@ -318,6 +318,7 @@ details.notice summary{cursor:pointer}
     <div class="panel">
       <div class="row"><h2>Mes membres</h2><button class="small" onclick="copyEmails()">Copier les emails</button></div>
       <p id="memberMessage" class="muted"></p>
+      <button class="small" type="button" onclick="exportCsv('members')">Exporter en Excel (CSV)</button>
       <div id="memberList"></div>
     </div>
   </section>
@@ -327,6 +328,7 @@ details.notice summary{cursor:pointer}
       <h2>Demandes de devis</h2>
       <p class="muted">Les demandes envoyées depuis ton site arrivent ici. Réponds directement sur WhatsApp.</p>
       <p id="quoteMessage" class="muted"></p>
+      <button class="small" type="button" onclick="exportCsv('quotes')">Exporter en Excel (CSV)</button>
       <div id="quoteList"></div>
     </div>
   </section>
@@ -336,6 +338,7 @@ details.notice summary{cursor:pointer}
       <h2>Commandes des offres</h2>
       <p class="muted">Les commandes passées depuis les promotions de ton site arrivent ici, avec l'offre choisie et sa description. Réponds directement sur WhatsApp.</p>
       <p id="orderMessage" class="muted"></p>
+      <button class="small" type="button" onclick="exportCsv('orders')">Exporter en Excel (CSV)</button>
       <div id="orderList"></div>
     </div>
   </section>
@@ -1498,6 +1501,21 @@ window.addProject = async function () {
   $("addProjectBtn").disabled = false;
 };
 
+window.exportCsv = function (kind) {
+  const D = {
+    members: [members, ["Nom","WhatsApp","Facebook","Email","Date"], m => [m.name, m.whatsapp && "+" + m.whatsapp, m.facebook, m.email, fmtDateTime(m.createdAt)]],
+    quotes: [quotes, ["Nom","WhatsApp","Service","Budget","Délai","Message","Statut","Date"], q => [q.name, q.whatsapp && "+" + q.whatsapp, q.service, q.budget, q.delay, q.message, q.status === "new" ? "Nouveau" : "Traité", fmtDateTime(q.createdAt)]],
+    orders: [orders, ["Nom","WhatsApp","Offre","Prix","Message","Statut","Date"], o => [o.name, o.whatsapp && "+" + o.whatsapp, o.offerTitle, o.offerPrice, o.message, o.status === "new" ? "Nouvelle" : "Traitée", fmtDateTime(o.createdAt)]]
+  }[kind];
+  if (!D[0].length) { alert("Rien à exporter pour le moment."); return; }
+  const cell = v => { v = String(v == null ? "" : v).replace(/\r?\n/g, " "); if (/^[=@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const csv = "\ufeff" + [D[1]].concat(D[0].map(D[2])).map(r => r.map(cell).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  a.download = "minzoto-" + kind + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
 /* ---------- Tarifs ---------- */
 window.savePrices = async function () {
   config.prices = { logo: $("logoPrice").value.trim(), poster: $("posterPrice").value.trim(), portrait: $("portraitPrice").value.trim() };
@@ -1638,4 +1656,4 @@ window.addService = async function () {
 };
 </script>
 </body>
-  </html>
+      </html>
