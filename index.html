@@ -373,6 +373,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MINZOTO Lab","url":"https://minzotolab.github.io/","description":"Studio créatif : logos, affiches, portraits numériques et retouche photo.","telephone":"+243835263914","areaServed":"CD","serviceType":["Création de logo","Affiche publicitaire","Portrait numérique","Retouche photo"]}</script>
 <link rel="canonical" href="https://minzotolab.github.io/">
+<style id="gift-css">
+#giftCta{text-align:center;margin:14px 0 0}
+#giftCta .btn{display:inline-block}
+.gcv{width:100%;height:auto;display:block;border-radius:10px;margin:12px 0;background:#600}
+.gsub{font-size:14px;color:#444;line-height:1.5;margin:6px 0}
+.gbtns{display:grid;gap:10px;margin-top:10px}
+.gbtns .btn{width:100%;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:700}
+.gbtns .btn.dark{background:#171717;color:#fff}
+#giftModal .check,#giftView .check{font-size:13px}
+</style>
 </head>
 <body>
 <a class="skip" href="#travaux">Aller au contenu</a>
@@ -395,7 +405,7 @@ window.introDone = new Promise(function (r) { done = r; });
 var intro = document.getElementById("intro");
 if (!intro) { done(); return; }
 var root = document.documentElement;
-var seen = false; try { seen = sessionStorage.getItem("mz_intro") === "1"; } catch (e) {}
+var seen = false; try { seen = sessionStorage.getItem("mz_intro") === "1" || /[?&]cadeau=/.test(location.search); } catch (e) {}
 if (seen) { if (intro.parentNode) intro.parentNode.removeChild(intro); root.classList.remove("introOn"); root.classList.add("reveal"); done(); return; }
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $ = function (id) { return document.getElementById(id); };
@@ -703,6 +713,7 @@ raf = requestAnimationFrame(frame);
 <p id="mMsg" class="mmsg" role="status"></p>
 </form>
 <p id="mDone" class="mmsg ok hidden">Merci, tu es membre ! Tu seras prévenu(e) des nouveautés de MINZOTO Lab.</p>
+<div id="giftCta" class="hidden"><button class="btn gold" id="giftBtn" type="button">🎁 Obtenir l'affiche Joyeux Noël</button></div>
 </section>
 <section id="contact" class="contact">
 <h2 data-t="contactTitle" data-tl="Contact : titre">Un projet en tête ?</h2>
@@ -712,6 +723,40 @@ href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%
 target="_blank" rel="noopener" data-t="contactBtn" data-tl="Contact : bouton WhatsApp">Contacter sur WhatsApp</a>
 </section>
 </main>
+<div id="giftModal" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Offrir une affiche de Joyeux Noël">
+<div class="obox">
+<button class="oclose" id="gClose" type="button" aria-label="Fermer">×</button>
+<h3>🎁 Offre une affiche de Joyeux Noël</h3>
+<div id="gMain">
+<p class="gsub">Dis-nous à qui tu souhaites Joyeux Noël. MINZOTO Lab lui enverra une belle affiche à son nom, de ta part.</p>
+<form id="giftForm" class="form" novalidate onsubmit="return false">
+<label for="gFrom">Ton nom</label>
+<input id="gFrom" type="text" autocomplete="name" maxlength="40" placeholder="Ex. Blandine Ekoko">
+<label for="gTo">Nom de la personne à qui tu souhaites Joyeux Noël</label>
+<input id="gTo" type="text" maxlength="40" placeholder="Ex. Emmanuel Kongawi">
+<label for="gWa">Son numéro WhatsApp</label>
+<input id="gWa" type="text" inputmode="tel" placeholder="Ex. 081 234 5678">
+<label class="check" for="gOk"><input id="gOk" type="checkbox"><span>Cette personne est d'accord pour que MINZOTO Lab lui envoie cette affiche sur WhatsApp.</span></label>
+<input class="hp" id="gHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn gold" id="gBtn" type="submit">Offrir cette affiche</button>
+<p id="gOut" class="mmsg" role="status"></p>
+</form>
+</div>
+<p id="gDone" class="mmsg ok hidden"></p>
+</div>
+</div>
+<div id="giftView" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Ton affiche de Joyeux Noël">
+<div class="obox">
+<button class="oclose" id="gvClose" type="button" aria-label="Fermer">×</button>
+<h3 id="gvTitle">🎁 Un cadeau pour toi</h3>
+<p class="gsub" id="gvSub"></p>
+<canvas class="gcv" id="gvCanvas" width="10" height="10"></canvas>
+<div class="gbtns" id="gvBtns">
+<button class="btn gold" id="gvDl" type="button">Télécharger l'affiche</button>
+<button class="btn dark" id="gvJoin" type="button">Offrir une affiche à mon tour</button>
+</div>
+</div>
+</div>
 <div id="privModal" class="omodal hidden" role="dialog" aria-modal="true" aria-label="Politique de confidentialité">
 <div class="obox">
 <button class="oclose" id="privClose" type="button" aria-label="Fermer">×</button>
@@ -765,6 +810,7 @@ href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%
 © 2026 MINZOTO Lab — Studio créatif
 </footer>
 <div class="legal"><a href="#" data-priv>Politique de confidentialité</a></div>
+<script src="polices.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, query, orderBy, serverTimestamp }
@@ -1133,6 +1179,7 @@ const first = String(who || "").trim().split(" ")[0];
 d.innerHTML = "<strong>🎉 Félicitations" + (first ? " " + first.replace(/[<>&"]/g, "") : "") + " !</strong><br>Tu fais maintenant partie de la communauté MINZOTO Lab. Tu seras prévenu(e) des nouveautés.";
 }
 d.classList.remove("hidden");
+const gc = document.getElementById("giftCta"); if (gc && new Date() < new Date(2027, 0, 1)) gc.classList.remove("hidden");
 if (isNew) { try { d.scrollIntoView({block: "center", behavior: "smooth"}); } catch (e) {} fireworks(); }
 }
 function fireworks() {
@@ -1214,7 +1261,7 @@ if (wa) data.whatsapp = wa;
 if (fbRaw) data.facebook = fbRaw.slice(0, 200);
 if (email) data.email = email;
 await setDoc(doc(db, "members", wa || ("fb_" + fbId)), data);
-try { localStorage.setItem("mz_member", "1"); } catch (e) {}
+try { localStorage.setItem("mz_member", "1"); localStorage.setItem("mz_name", name); } catch (e) {}
 memberDone(true, name);
 } catch (e) {
 memberSay(e.code === "permission-denied"
@@ -1223,6 +1270,94 @@ memberSay(e.code === "permission-denied"
 }
 btn.disabled = false;
 });
+
+/* ---------- Cadeau : affiche de Joyeux Noël ---------- */
+const GIFT_END = new Date(2027, 0, 1);
+const giftOn = () => new Date() < GIFT_END;
+const $g = id => document.getElementById(id);
+const cleanName = s => String(s || "").replace(/[^\p{L}\p{M}'’.\- ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40);
+const capW = w => w.split("-").map(p => p.charAt(0).toLocaleUpperCase("fr") + p.slice(1).toLocaleLowerCase("fr")).join("-");
+let posterAssets = null;
+function loadPosterAssets() {
+if (!posterAssets) posterAssets = Promise.all([
+new FontFace("MzBremlin", window.MZ_FONTS ? "url(" + MZ_FONTS.bremlin + ")" : "url(bremlin.otf)").load(),
+new FontFace("MzAndika", window.MZ_FONTS ? "url(" + MZ_FONTS.andbasr + ")" : "url(andbasr.ttf)").load(),
+new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "affiche-noel.jpg"; })
+]).then(r => { document.fonts.add(r[0]); document.fonts.add(r[1]); return r[2]; }).catch(e => { posterAssets = null; throw e; });
+return posterAssets;
+}
+async function drawPoster(cv, to, from) {
+const img = await loadPosterAssets();
+cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+const k = cv.width / 2362, x = cv.getContext("2d");
+x.drawImage(img, 0, 0);
+x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#fff";
+x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 10 * k; x.shadowOffsetY = 3 * k;
+const fit = (t, f, size, maxW) => { x.font = size * k + "px " + f; const w = x.measureText(t).width; if (w > maxW * k) size = size * maxW * k / w; x.font = size * k + "px " + f; };
+const parts = cleanName(to).split(" ").filter(Boolean);
+const first = (parts.shift() || "").toLocaleUpperCase("fr"), rest = parts.map(capW).join(" ");
+if (first) { fit(first, "MzBremlin", 309, 1700); x.fillText(first, 1183 * k, 867 * k); }
+if (rest) { fit(rest, "MzBremlin", 247, 1300); x.fillText(rest, 1183 * k, 1074 * k); }
+const fr = cleanName(from).toLocaleUpperCase("fr");
+if (fr) { fit(fr, "MzAndika", 85.6, 840); x.fillText(fr, 1180 * k, 1942 * k); }
+}
+const openM = id => { $g(id).classList.remove("hidden"); document.body.style.overflow = "hidden"; };
+const closeM = id => { $g(id).classList.add("hidden"); document.body.style.overflow = ""; };
+["gClose", "gvClose"].forEach(id => $g(id).addEventListener("click", () => closeM(id === "gClose" ? "giftModal" : "giftView")));
+$g("giftBtn").addEventListener("click", () => {
+try { if (!$g("gFrom").value) $g("gFrom").value = localStorage.getItem("mz_name") || ""; } catch (e) {}
+openM("giftModal");
+});
+$g("gWa").addEventListener("blur", () => { const n = normPhone($g("gWa").value); if ($g("gWa").value.trim() && phoneOk(n)) $g("gWa").value = "+" + n; });
+$g("giftForm").addEventListener("submit", async ev => {
+ev.preventDefault();
+const out = $g("gOut"), say = (t, ok) => { out.textContent = t; out.className = "mmsg" + (ok ? " ok" : ""); };
+if ($g("gHp").value) return;
+const fromName = cleanName($g("gFrom").value), toName = cleanName($g("gTo").value), wa = normPhone($g("gWa").value);
+if (fromName.length < 2) { say("Entre ton nom."); return; }
+if (toName.length < 2) { say("Entre le nom de la personne."); return; }
+if (!phoneOk(wa)) { say("Son numéro WhatsApp n'est pas valide. Exemple : 081 234 5678."); return; }
+if (!$g("gOk").checked) { say("Coche la case : la personne doit être d'accord."); return; }
+let n = 0; try { n = Number(localStorage.getItem("mz_gc") || 0); } catch (e) {}
+if (n >= 5) { say("Tu as déjà offert 5 affiches. Merci !"); return; }
+$g("gBtn").disabled = true; say("Envoi en cours…", true);
+try {
+await addDoc(collection(db, "gifts"), { toName, toWa: wa, fromName, status: "pending", createdAt: serverTimestamp() });
+try { localStorage.setItem("mz_gc", String(n + 1)); } catch (e) {}
+$g("gMain").classList.add("hidden");
+const d = $g("gDone"); d.textContent = "🎁 C'est noté ! MINZOTO Lab enverra ton affiche de Joyeux Noël à " + toName + " sur WhatsApp, de ta part. Merci !"; d.classList.remove("hidden");
+} catch (e) { say("Envoi impossible pour le moment. Réessaie un peu plus tard."); }
+$g("gBtn").disabled = false;
+});
+let gvGift = null;
+$g("gvDl").addEventListener("click", () => {
+$g("gvCanvas").toBlob(b => {
+if (!b) return;
+const slug = cleanName(gvGift && gvGift.toName).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "cadeau";
+const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "joyeux-noel-" + slug + ".jpg";
+document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}, "image/jpeg", 0.93);
+});
+$g("gvJoin").addEventListener("click", () => {
+closeM("giftView");
+let isMember = false; try { isMember = !!localStorage.getItem("mz_member"); } catch (e) {}
+if (isMember) { $g("giftBtn").click(); return; }
+if (gvGift) { $g("mName").value = cleanName(gvGift.toName); $g("mWa").value = "+" + gvGift.toWa; }
+const sec = document.getElementById("membre"); if (sec) sec.scrollIntoView({behavior: "smooth", block: "start"});
+});
+(function () {
+const m = /[?&]cadeau=([A-Za-z0-9]{10,40})/.exec(location.search);
+if (!m) return;
+const fail = t => { $g("gvTitle").textContent = "Cadeau introuvable"; $g("gvSub").textContent = t; $g("gvCanvas").classList.add("hidden"); $g("gvBtns").classList.add("hidden"); openM("giftView"); };
+getDoc(doc(db, "gifts", m[1])).then(async snap => {
+if (!snap.exists()) { fail("Ce lien n'est plus valide."); return; }
+gvGift = snap.data();
+$g("gvSub").textContent = cleanName(gvGift.fromName) + " t'offre cette affiche de Joyeux Noël. Télécharge-la et partage-la !";
+openM("giftView");
+try { await drawPoster($g("gvCanvas"), gvGift.toName, gvGift.fromName); }
+catch (e) { fail("L'affiche n'a pas pu s'afficher. Vérifie ta connexion et réessaie."); }
+}).catch(() => fail("Impossible d'ouvrir ce cadeau pour le moment. Réessaie un peu plus tard."));
+})();
 </script>
 <div style="background:#171717;text-align:center;padding:0 0 22px"><a href="/administration/" style="display:inline-block;color:#e7b928;border:1px solid #e7b928;border-radius:999px;padding:9px 18px;font-size:13px;text-decoration:none">Administration</a></div>
 <script>
@@ -1306,4 +1441,4 @@ requestAnimationFrame(frame);
 })();
 </script>
 </body>
- </html>
+                                                                          </html>
