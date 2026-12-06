@@ -338,6 +338,7 @@ details.notice summary{cursor:pointer}
 <div class="panel">
 <h2>Cadeaux Joyeux Noël</h2>
 <p class="muted">Un membre a offert une affiche à quelqu'un. Envoie le lien sur WhatsApp, une seule fois. Cette personne ne reçoit rien d'autre tant qu'elle n'est pas devenue membre.</p>
+<p id="giftStats" class="muted" style="font-weight:700"></p>
 <p id="giftMessage" class="muted"></p>
 <div id="giftList"></div>
 </div>
@@ -1012,6 +1013,8 @@ renderGifts();
 function renderGifts(){
 const fresh = gifts.filter(g => g.status === "pending").length;
 $("giftsTab").textContent = "Cadeaux" + (fresh ? " (" + fresh + ")" : "");
+  const joinedN = gifts.filter(g => members.some(m => m.whatsapp === g.toWa)).length;
+  $("giftStats").textContent = gifts.length ? "Membres : " + members.length + " · Cadeaux : " + gifts.length + " · En attente : " + fresh + " · Devenus membres : " + joinedN + " (" + Math.round(100 * joinedN / gifts.length) + " %)" : "";
 $("giftList").innerHTML = gifts.length ? gifts.map(g => {
 const joined = members.some(m => m.whatsapp === g.toWa);
 const st = joined ? "Devenu membre ✓" : (g.status === "sent" ? "Envoyé" : "En attente");
@@ -1712,4 +1715,4 @@ suggestNews("Nouvelle offre : " + v + ". Viens la découvrir sur le site !");
 };
 </script>
 </body>
-                                                                       </html>
+  </html>
