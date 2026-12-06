@@ -376,6 +376,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <style id="gift-css">
 #giftCta{text-align:center;margin:14px 0 0}
 #giftCta .btn{display:inline-block}
+#invBtn{margin-top:10px;background:#171717;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:700}
 .gcv{width:100%;height:auto;display:block;border-radius:10px;margin:12px 0;background:#600}
 .gsub{font-size:14px;color:#444;line-height:1.5;margin:6px 0}
 .gbtns{display:grid;gap:10px;margin-top:10px}
@@ -713,7 +714,7 @@ raf = requestAnimationFrame(frame);
 <p id="mMsg" class="mmsg" role="status"></p>
 </form>
 <p id="mDone" class="mmsg ok hidden">Merci, tu es membre ! Tu seras prévenu(e) des nouveautés de MINZOTO Lab.</p>
-<div id="giftCta" class="hidden"><button class="btn gold" id="giftBtn" type="button">🎁 Obtenir l'affiche Joyeux Noël</button></div>
+<div id="giftCta" class="hidden"><button class="btn gold" id="giftBtn" type="button">🎁 Obtenir l'affiche Joyeux Noël</button><br><button class="btn" id="invBtn" type="button">📲 Inviter un ami</button></div>
 </section>
 <section id="contact" class="contact">
 <h2 data-t="contactTitle" data-tl="Contact : titre">Un projet en tête ?</h2>
@@ -754,6 +755,7 @@ target="_blank" rel="noopener" data-t="contactBtn" data-tl="Contact : bouton Wha
 <div class="gbtns" id="gvBtns">
 <button class="btn gold" id="gvDl" type="button">Télécharger l'affiche</button>
 <button class="btn dark" id="gvJoin" type="button">Offrir une affiche à mon tour</button>
+<button class="btn dark" id="gvInv" type="button">📲 Inviter un ami</button>
 </div>
 </div>
 </div>
@@ -1329,6 +1331,9 @@ const d = $g("gDone"); d.textContent = "🎁 C'est noté ! MINZOTO Lab enverra t
 } catch (e) { say("Envoi impossible pour le moment. Réessaie un peu plus tard."); }
 $g("gBtn").disabled = false;
 });
+const INV = "🎄 Offre une affiche de Joyeux Noël à quelqu'un que tu aimes !\nC'est gratuit : deviens membre de MINZOTO Lab, donne le nom d'un proche, et on lui envoie une affiche personnalisée à son nom, de ta part. 🎁\n👉 https://minzotolab.github.io/noel.html\nOffre valable jusqu'au 31 décembre.";
+["invBtn", "gvInv"].forEach(id => $g(id).addEventListener("click", () => window.open("https://wa.me/?text=" + encodeURIComponent(INV), "_blank", "noopener")));
+if (!giftOn()) $g("gvInv").classList.add("hidden");
 let gvGift = null;
 $g("gvDl").addEventListener("click", () => {
 $g("gvCanvas").toBlob(b => {
@@ -1441,4 +1446,4 @@ requestAnimationFrame(frame);
 })();
 </script>
 </body>
-                                                                          </html>
+ </html>
