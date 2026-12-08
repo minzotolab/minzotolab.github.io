@@ -376,6 +376,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <style id="gift-css">
 #giftCta{text-align:center;margin:14px 0 0}
 #giftCta .btn{display:inline-block}
+#photoBtn{margin-top:10px;text-decoration:none}
 #invBtn{margin-top:10px;background:#171717;color:#fff;border:0;cursor:pointer;font:inherit;font-weight:700}
 .gcv{width:100%;height:auto;display:block;border-radius:10px;margin:12px 0;background:#600}
 .gsub{font-size:14px;color:#444;line-height:1.5;margin:6px 0}
@@ -406,7 +407,7 @@ window.introDone = new Promise(function (r) { done = r; });
 var intro = document.getElementById("intro");
 if (!intro) { done(); return; }
 var root = document.documentElement;
-var seen = false; try { seen = sessionStorage.getItem("mz_intro") === "1" || /[?&]cadeau=/.test(location.search); } catch (e) {}
+var seen = false; try { seen = sessionStorage.getItem("mz_intro") === "1" || /[?&](cadeau|ref)=/.test(location.search); } catch (e) {}
 if (seen) { if (intro.parentNode) intro.parentNode.removeChild(intro); root.classList.remove("introOn"); root.classList.add("reveal"); done(); return; }
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $ = function (id) { return document.getElementById(id); };
@@ -714,7 +715,7 @@ raf = requestAnimationFrame(frame);
 <p id="mMsg" class="mmsg" role="status"></p>
 </form>
 <p id="mDone" class="mmsg ok hidden">Merci, tu es membre ! Tu seras prévenu(e) des nouveautés de MINZOTO Lab.</p>
-<div id="giftCta" class="hidden"><button class="btn gold" id="giftBtn" type="button">🎁 Obtenir l'affiche Joyeux Noël</button><br><button class="btn" id="invBtn" type="button">📲 Inviter un ami</button></div>
+<div id="giftCta" class="hidden"><button class="btn gold" id="giftBtn" type="button">🎁 Affiche Joyeux Noël</button><br><a class="btn gold" id="photoBtn" href="affiche-photo.html">📸 Affiche Joyeux Noël avec photo</a><br><button class="btn" id="invBtn" type="button">📲 Inviter un ami</button></div>
 </section>
 <section id="contact" class="contact">
 <h2 data-t="contactTitle" data-tl="Contact : titre">Un projet en tête ?</h2>
@@ -1264,6 +1265,7 @@ if (fbRaw) data.facebook = fbRaw.slice(0, 200);
 if (email) data.email = email;
 await setDoc(doc(db, "members", wa || ("fb_" + fbId)), data);
 try { localStorage.setItem("mz_member", "1"); localStorage.setItem("mz_name", name); } catch (e) {}
+try { const rf = localStorage.getItem("mz_ref"); if (rf && wa) { await setDoc(doc(db, "pgifts", rf, "joins", wa), { name, createdAt: serverTimestamp() }); localStorage.removeItem("mz_ref"); } } catch (e) {}
 memberDone(true, name);
 } catch (e) {
 memberSay(e.code === "permission-denied"
@@ -1274,6 +1276,7 @@ btn.disabled = false;
 });
 
 /* ---------- Cadeau : affiche de Joyeux Noël ---------- */
+try { const rm = /[?&]ref=([A-Za-z0-9]{10,40})/.exec(location.search); if (rm) localStorage.setItem("mz_ref", rm[1]); } catch (e) {}
 const GIFT_END = new Date(2027, 0, 1);
 const giftOn = () => new Date() < GIFT_END;
 const $g = id => document.getElementById(id);
