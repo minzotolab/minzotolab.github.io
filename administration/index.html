@@ -338,7 +338,7 @@ details.notice summary{cursor:pointer}
 <section id="pgifts" class="hidden">
 <div class="panel">
 <h2>Affiches Joyeux Noël avec photo</h2>
-<p class="muted">Un membre a envoyé la photo d'un proche et invité 3 personnes. Quand l'une d'elles devient membre, la demande passe à « Éligible ». Clique alors sur « Envoyer sur WhatsApp ».</p>
+<p class="muted">Un membre a envoyé la photo d'un proche et invité une personne. Quand elle devient membre, la demande passe à « Éligible ». Clique alors sur « Envoyer sur WhatsApp ».</p>
 <p id="pgStats" class="muted" style="font-weight:700"></p>
 <p id="pgMessage" class="muted"></p>
 <div id="pgList"></div>
@@ -1048,7 +1048,7 @@ waOpen(x.toWa, "Bonjour " + first + " 👋\nIci MINZOTO Lab, studio de design gr
 try { await setDoc(doc(db,"gifts",wa), { status: "sent" }, { merge: true }); x.status = "sent"; renderGifts(); } catch (err) {}
 } else if (del) {
 if (!confirm("Supprimer ce cadeau ?")) return;
-try { await deleteDoc(doc(db,"gifts",del)); gifts = gifts.filter(k => k.id !== del); renderGifts(); }
+try { const gx = gifts.find(k => k.id === del); await deleteDoc(doc(db,"gifts",del)); if (gx && gx.toWa) { try { await deleteDoc(doc(db,"taken",gx.toWa)); } catch (e2) {} } gifts = gifts.filter(k => k.id !== del); renderGifts(); }
 catch (err) { say("giftMessage","Suppression impossible : " + (err.code || err.message)); }
 }
 });
@@ -1082,7 +1082,7 @@ const st = sent ? "Envoyée ✓" : (ok ? "Éligible ✓" : "En attente d'un memb
 const inv = (g.invitees || []).map((w, i) => escapeText((g.inviteNames || [])[i] || "") + " (+" + escapeText(w) + ")" + (g.joins.indexOf(w) >= 0 ? " ✅ membre" : "")).join("<br>");
 return `<div class="item"><div class="row"><strong>${escapeText(g.toName)}</strong><span class="muted"${ok && !sent ? ' style="color:#1a8f3c;font-weight:700"' : ""}>${st}</span></div>
 <div class="muted">+${escapeText(g.toWa)} — offert par ${escapeText(g.fromName)} (+${escapeText(g.fromWa)}) — ${escapeText(fmtDateTime(g.createdAt))}</div>
-<div class="muted" style="margin-top:6px">Invités :<br>${inv}</div>
+<div class="muted" style="margin-top:6px">Invité :<br>${inv}</div>
 <div class="actions">
 <button class="small" data-pgview="${escapeText(g.viewId)}">Voir l'affiche</button>
 <button class="small wa" data-pgsend="${escapeText(g.id)}">Envoyer sur WhatsApp</button>
@@ -1105,7 +1105,7 @@ if (!confirm("Supprimer cette demande et la photo ?")) return;
 const x = pgs.find(k => k.id === del); if (!x) return;
 try {
 for (const j of x.joins) await deleteDoc(doc(db,"pgifts",del,"joins",j));
-await deleteDoc(doc(db,"pview",x.viewId)); await deleteDoc(doc(db,"pgifts",del));
+await deleteDoc(doc(db,"pview",x.viewId)); await deleteDoc(doc(db,"pgifts",del)); try { await deleteDoc(doc(db,"taken",x.toWa)); } catch (e2) {}
 pgs = pgs.filter(k => k.id !== del); renderPG();
 } catch (err) { say("pgMessage","Suppression impossible : " + (err.code || err.message)); }
 }
