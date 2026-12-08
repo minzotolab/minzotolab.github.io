@@ -816,7 +816,7 @@ href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27aimerais%
 <script src="polices.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, query, orderBy, serverTimestamp }
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, writeBatch, query, orderBy, serverTimestamp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app = initializeApp({
 apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k",
@@ -1181,6 +1181,7 @@ if (isNew) {
 const first = String(who || "").trim().split(" ")[0];
 d.innerHTML = "<strong>🎉 Félicitations" + (first ? " " + first.replace(/[<>&"]/g, "") : "") + " !</strong><br>Tu fais maintenant partie de la communauté MINZOTO Lab. Tu seras prévenu(e) des nouveautés.";
 }
+if (!isNew && !document.getElementById("mAgain")) { const b = document.createElement("button"); b.id = "mAgain"; b.type = "button"; b.textContent = "Ce n'est pas moi / m'inscrire à nouveau"; b.style.cssText = "display:block;margin:10px auto 0;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:13px;opacity:.8;cursor:pointer"; b.onclick = () => { try { localStorage.removeItem("mz_member"); localStorage.removeItem("mz_name"); } catch (e) {} d.classList.add("hidden"); memberForm.classList.remove("hidden"); b.remove(); }; d.appendChild(b); }
 d.classList.remove("hidden");
 const gc = document.getElementById("giftCta"); if (gc && new Date() < new Date(2027, 0, 1)) gc.classList.remove("hidden");
 if (isNew) { try { d.scrollIntoView({block: "center", behavior: "smooth"}); } catch (e) {} fireworks(); }
@@ -1327,11 +1328,17 @@ let n = 0; try { n = Number(localStorage.getItem("mz_gc") || 0); } catch (e) {}
 if (n >= 5) { say("Tu as déjà offert 5 affiches. Merci !"); return; }
 $g("gBtn").disabled = true; say("Envoi en cours…", true);
 try {
-await addDoc(collection(db, "gifts"), { toName, toWa: wa, fromName, status: "pending", createdAt: serverTimestamp() });
+const bt = writeBatch(db);
+bt.set(doc(collection(db, "gifts")), { toName, toWa: wa, fromName, status: "pending", createdAt: serverTimestamp() });
+bt.set(doc(db, "taken", wa), { type: "simple", createdAt: serverTimestamp() });
+await bt.commit();
 try { localStorage.setItem("mz_gc", String(n + 1)); } catch (e) {}
 $g("gMain").classList.add("hidden");
 const d = $g("gDone"); d.textContent = "🎁 C'est noté ! MINZOTO Lab enverra ton affiche de Joyeux Noël à " + toName + " sur WhatsApp, de ta part. Merci !"; d.classList.remove("hidden");
-} catch (e) { say("Envoi impossible pour le moment. Réessaie un peu plus tard."); }
+} catch (e) {
+let used = false; try { used = e.code === "permission-denied" && (await getDoc(doc(db, "taken", wa))).exists(); } catch (x) {}
+say(used ? "Cette personne a déjà reçu (ou va recevoir) une affiche de Joyeux Noël. Une seule affiche par numéro." : "Envoi impossible pour le moment. Réessaie un peu plus tard.");
+}
 $g("gBtn").disabled = false;
 });
 const INV = "🎄 Offre une affiche de Joyeux Noël à quelqu'un que tu aimes !\nC'est gratuit : deviens membre de MINZOTO Lab, donne le nom d'un proche, et on lui envoie une affiche personnalisée à son nom, de ta part. 🎁\n👉 https://minzotolab.github.io/noel.html\nOffre valable jusqu'au 31 décembre.";
