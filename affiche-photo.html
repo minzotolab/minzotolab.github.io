@@ -82,7 +82,8 @@ a.lnk{color:var(--gold)}
   <section id="vForm" class="hide">
     <h1>📸 Une affiche de <em>Joyeux Noël</em><br>avec la photo de ton proche</h1>
     <p class="lead">Réservé aux membres. On place sa photo et son nom dans un beau cadre de fête, et on la lui envoie sur WhatsApp de ta part.</p>
-    <div class="steps"><div><b>1</b>Ta demande</div><div><b>2</b>Invite 3 amis</div><div><b>3</b>Un ami devient membre</div></div>
+    <a class="btn light" href="/#membre" style="margin:0 0 14px">Pas encore membre ? Deviens membre gratuitement</a>
+    <div class="steps"><div><b>1</b>Ta demande</div><div><b>2</b>Invite 1 ami</div><div><b>3</b>Il devient membre</div></div>
 
     <form id="f" novalidate onsubmit="return false">
       <div class="card">
@@ -101,16 +102,15 @@ a.lnk{color:var(--gold)}
         <p class="s" style="margin:0;text-align:center">Aperçu de son affiche</p>
       </div>
       <div class="card">
-        <h2>3. Invite 3 personnes</h2>
-        <p class="s">Écris le nom et le numéro WhatsApp de 3 personnes qui ne sont pas encore membres. Quand l'une d'elles devient membre, ton affiche est débloquée.</p>
-        <div class="inv"><input id="i0n" type="text" maxlength="40" placeholder="Nom 1"><input id="i0w" type="text" inputmode="tel" placeholder="WhatsApp 1"></div>
-        <div class="inv"><input id="i1n" type="text" maxlength="40" placeholder="Nom 2"><input id="i1w" type="text" inputmode="tel" placeholder="WhatsApp 2"></div>
-        <div class="inv"><input id="i2n" type="text" maxlength="40" placeholder="Nom 3"><input id="i2w" type="text" inputmode="tel" placeholder="WhatsApp 3"></div>
+        <h2>3. Invite 1 personne</h2>
+        <p class="s">Écris le nom et le numéro WhatsApp d'une personne qui n'est pas encore membre. Quand elle devient membre, ton affiche est débloquée.</p>
+        <div class="inv"><input id="i0n" type="text" maxlength="40" placeholder="Son nom"><input id="i0w" type="text" inputmode="tel" placeholder="Son WhatsApp"></div>
         <label class="chk" for="ok"><input id="ok" type="checkbox"><span>Les personnes concernées sont d'accord pour que MINZOTO Lab utilise la photo et les numéros pour cette affiche et ces invitations.</span></label>
       </div>
       <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn gold" id="go" type="submit">Envoyer ma demande</button>
       <p class="msg" id="fMsg" role="status"></p>
+      <a class="btn light hide" id="fJoin" href="/#membre">Devenir membre maintenant</a>
     </form>
     <p class="note">Tes données ne servent qu'à cette affiche. La photo peut être supprimée sur simple demande.</p>
   </section>
@@ -124,8 +124,8 @@ a.lnk{color:var(--gold)}
       <p class="s" id="sTxt" style="margin:0"></p>
     </div>
     <div class="card">
-      <h2>Tes 3 invités</h2>
-      <p class="s">Envoie-leur l'invitation sur WhatsApp. Il suffit qu'un seul devienne membre.</p>
+      <h2>Ton invité</h2>
+      <p class="s">Envoie-lui l'invitation sur WhatsApp. Dès qu'il devient membre, ton affiche est débloquée.</p>
       <div id="sList"></div>
     </div>
     <button class="btn dark" id="sRef" type="button">🔄 Actualiser</button>
@@ -137,7 +137,7 @@ a.lnk{color:var(--gold)}
 <script src="polices-affiche.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, serverTimestamp }
+import { getFirestore, collection, doc, getDoc, getDocs, writeBatch, serverTimestamp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const db = getFirestore(initializeApp({
   apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k", authDomain: "minzoto-lab.firebaseapp.com",
@@ -258,7 +258,7 @@ function formInit() {
   try { if (!$("fNom").value) $("fNom").value = localStorage.getItem("mz_name") || ""; } catch (e) {}
   loadAssets().then(prev).catch(() => {});
   ["tNom", "fNom"].forEach(i => $(i).addEventListener("input", prev));
-  ["fWa", "tWa", "i0w", "i1w", "i2w"].forEach(i => $(i).addEventListener("blur", () => { const n = normPhone($(i).value); if ($(i).value.trim() && phoneOk(n)) $(i).value = "+" + n; }));
+  ["fWa", "tWa", "i0w"].forEach(i => $(i).addEventListener("blur", () => { const n = normPhone($(i).value); if ($(i).value.trim() && phoneOk(n)) $(i).value = "+" + n; }));
   $("pick").onclick = () => $("file").click();
   $("file").onchange = function () {
     const f = this.files && this.files[0]; if (!f) return;
@@ -286,30 +286,37 @@ async function send(ev) {
   if (toName.length < 2) return say("Entre le nom de la personne.");
   if (!phoneOk(toWa)) return say("Son numéro WhatsApp n'est pas valide.");
   const names = [], was = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 1; i++) {
     const n = clean($("i" + i + "n").value), w = normPhone($("i" + i + "w").value);
     if (n.length < 2) return say("Entre le nom de l'invité " + (i + 1) + ".");
     if (!phoneOk(w)) return say("Le numéro de l'invité " + (i + 1) + " n'est pas valide.");
     names.push(n); was.push(w);
   }
   const all = was.concat([fromWa]);
-  if (new Set(all).size !== 4) return say("Les 3 invités doivent avoir 3 numéros différents, et différents du tien.");
-  if (was.indexOf(toWa) >= 0) return say("La personne à qui tu offres l'affiche ne peut pas être l'un des invités.");
+  if (all.indexOf(toWa) >= 0 && toWa === fromWa) return say("Tu ne peux pas t'offrir l'affiche à toi-même.");
+  if (was[0] === fromWa) return say("Ton invité doit avoir un autre numéro que le tien.");
+  if (was[0] === toWa) return say("La personne à qui tu offres l'affiche ne peut pas être ton invité.");
   if (!$("ok").checked) return say("Coche la case : les personnes doivent être d'accord.");
-  $("go").disabled = true; say("Envoi en cours…", true);
+  $("go").disabled = true; $("fJoin").classList.add("hide"); say("Envoi en cours…", true);
   try {
     let q = 0.82, url = "";
     for (; q > 0.4; q -= 0.1) { url = photo.toDataURL("image/jpeg", q); if (url.length < 330000) break; }
     const id = rid(), vid = rid();
-    await setDoc(doc(db, "pview", vid), { toName, fromName, photo: url, createdAt: serverTimestamp() });
-    await setDoc(doc(db, "pgifts", id), { fromName, fromWa, toName, toWa, viewId: vid, invitees: was, inviteNames: names, status: "pending", createdAt: serverTimestamp() });
+    const bt = writeBatch(db);
+    bt.set(doc(db, "pview", vid), { toName, fromName, photo: url, createdAt: serverTimestamp() });
+    bt.set(doc(db, "pgifts", id), { fromName, fromWa, toName, toWa, viewId: vid, invitees: was, inviteNames: names, status: "pending", createdAt: serverTimestamp() });
+    bt.set(doc(db, "taken", toWa), { type: "photo", createdAt: serverTimestamp() });
+    await bt.commit();
     try { localStorage.setItem("mz_pg", id); } catch (e) {}
     history.replaceState(null, "", "?suivi=" + id);
     suivi(id);
   } catch (e) {
-    say(e.code === "permission-denied"
-      ? "Ce numéro n'est pas encore membre. Deviens d'abord membre sur le site (c'est gratuit), puis reviens ici."
-      : "Envoi impossible pour le moment. Vérifie ta connexion et réessaie.");
+    if (e.code === "permission-denied") {
+      let used = false; try { used = (await getDoc(doc(db, "taken", toWa))).exists(); } catch (x) {}
+      if (used) say("Cette personne a déjà reçu (ou va recevoir) une affiche de Joyeux Noël. Une seule affiche par numéro.");
+      else { say("Ton numéro n'est pas encore membre. Deviens d'abord membre (c'est gratuit), puis reviens ici."); $("fJoin").classList.remove("hide"); }
+    }
+    else say("Envoi impossible pour le moment. Vérifie ta connexion et réessaie.");
   }
   $("go").disabled = false;
 }
@@ -330,14 +337,14 @@ async function suivi(id) {
     $("sHead").innerHTML = sent
       ? '<div class="e">✅</div><h2>Affiche envoyée !</h2><p class="s">MINZOTO Lab a envoyé l\'affiche à ' + esc(toN) + '. Merci et joyeux Noël !</p>'
       : joined
-        ? '<div class="e">🎉</div><h2>Affiche débloquée !</h2><p class="s">Un de tes invités est devenu membre. MINZOTO Lab envoie bientôt l\'affiche à ' + esc(toN) + ' sur WhatsApp.</p>'
-        : '<div class="e">⏳</div><h2>Demande reçue</h2><p class="s">Invite tes 3 amis. Dès que l\'un d\'eux devient membre, l\'affiche de ' + esc(toN) + ' est débloquée.</p>';
-    $("sBar").style.width = (sent || joined ? 100 : 40) + "%";
-    $("sTxt").textContent = sent || joined ? "Invités devenus membres : " + js.length + " sur 3 — objectif atteint ✅" : "Invités devenus membres : 0 sur 3 — il en faut au moins 1.";
+        ? '<div class="e">🎉</div><h2>Affiche débloquée !</h2><p class="s">Ton invité est devenu membre. MINZOTO Lab envoie bientôt l\'affiche à ' + esc(toN) + ' sur WhatsApp.</p>'
+        : '<div class="e">⏳</div><h2>Demande reçue</h2><p class="s">Invite ton ami. Dès qu\'il devient membre, l\'affiche de ' + esc(toN) + ' est débloquée.</p>';
+    $("sBar").style.width = (sent || joined ? 100 : 45) + "%";
+    $("sTxt").textContent = sent || joined ? "Invité devenu membre : ✅ objectif atteint" : "Invité devenu membre : pas encore. Envoie-lui l'invitation.";
     const box = $("sList"); box.innerHTML = "";
     g.invitees.forEach((w, i) => {
       const n = clean(g.inviteNames[i] || "Invité " + (i + 1)), r = document.createElement("div"); r.className = "row";
-      const msg = "Salut " + n + " ! 🎄 " + clean(g.fromName) + " t'invite à rejoindre MINZOTO Lab (c'est gratuit) pour que je puisse offrir une affiche de Joyeux Noël avec photo à un proche. 👉 " + SITE + "noel.html?ref=" + id;
+      const msg = "Salut " + n + " ! 🎄 C'est " + clean(g.fromName) + ". Rejoins MINZOTO Lab (c'est gratuit) : en devenant membre, tu m'aides à offrir une affiche de Joyeux Noël avec photo à un proche. 👉 " + SITE + "noel.html?ref=" + id;
       r.innerHTML = '<div class="n"><b>' + esc(n) + '</b><small>+' + esc(w) + '</small></div>' +
         (js.indexOf(w) >= 0 ? '<span class="tag ok">✅ Membre</span>' : '<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/' + w + '?text=' + encodeURIComponent(msg) + '">📲 Inviter</a>');
       box.appendChild(r);
