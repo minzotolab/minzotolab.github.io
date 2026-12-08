@@ -127,6 +127,7 @@ details.notice summary{cursor:pointer}
 <button onclick="showTab('promos',this)">Promotions</button>
 <button id="ordersTab" onclick="showTab('orders',this)">Commandes</button>
 <button id="giftsTab" onclick="showTab('gifts',this)">Cadeaux</button>
+<button id="pgTab" onclick="showTab('pgifts',this)">Affiches photo</button>
 </nav>
 
 <section id="projects">
@@ -331,6 +332,16 @@ details.notice summary{cursor:pointer}
 <p id="quoteMessage" class="muted"></p>
 <button class="small" type="button" onclick="exportCsv('quotes')">Exporter en Excel (CSV)</button>
 <div id="quoteList"></div>
+</div>
+</section>
+
+<section id="pgifts" class="hidden">
+<div class="panel">
+<h2>Affiches Joyeux Noël avec photo</h2>
+<p class="muted">Un membre a envoyé la photo d'un proche et invité 3 personnes. Quand l'une d'elles devient membre, la demande passe à « Éligible ». Clique alors sur « Envoyer sur WhatsApp ».</p>
+<p id="pgStats" class="muted" style="font-weight:700"></p>
+<p id="pgMessage" class="muted"></p>
+<div id="pgList"></div>
 </div>
 </section>
 
@@ -543,6 +554,7 @@ loadFbAccounts();
 loadQuotes();
 loadOrders();
 loadGifts();
+loadPG();
 loadReviews();
 loadOffers();
 }
@@ -1041,6 +1053,64 @@ catch (err) { say("giftMessage","Suppression impossible : " + (err.code || err.m
 }
 });
 
+/* ---------- Affiches avec photo ---------- */
+let pgs = [];
+async function loadPG(){
+try {
+const snap = await getDocs(query(collection(db,"pgifts"), orderBy("createdAt","desc")));
+pgs = await Promise.all(snap.docs.map(async d => {
+const js = await getDocs(collection(db,"pgifts",d.id,"joins"));
+return {id:d.id, ...d.data(), joins: js.docs.map(j => j.id)};
+}));
+say("pgMessage", "", true);
+} catch (e) {
+pgs = [];
+say("pgMessage", e.code === "permission-denied"
+? "Accès refusé : ajoute les règles « pgifts » et « pview » dans les règles Firestore."
+: "Impossible de charger les demandes : " + (e.code || e.message));
+}
+renderPG();
+}
+function renderPG(){
+const ready = pgs.filter(g => g.status !== "sent" && g.joins.length > 0).length;
+$("pgTab").textContent = "Affiches photo" + (ready ? " 🔴 " + ready : "");
+$("pgStats").textContent = pgs.length ? "Demandes : " + pgs.length + " · Éligibles à envoyer : " + ready + " · Envoyées : " + pgs.filter(g => g.status === "sent").length : "";
+const list = pgs.slice().sort((a, b) => (b.status !== "sent" && b.joins.length ? 1 : 0) - (a.status !== "sent" && a.joins.length ? 1 : 0));
+$("pgList").innerHTML = list.length ? list.map(g => {
+const ok = g.joins.length > 0, sent = g.status === "sent";
+const st = sent ? "Envoyée ✓" : (ok ? "Éligible ✓" : "En attente d'un membre");
+const inv = (g.invitees || []).map((w, i) => escapeText((g.inviteNames || [])[i] || "") + " (+" + escapeText(w) + ")" + (g.joins.indexOf(w) >= 0 ? " ✅ membre" : "")).join("<br>");
+return `<div class="item"><div class="row"><strong>${escapeText(g.toName)}</strong><span class="muted"${ok && !sent ? ' style="color:#1a8f3c;font-weight:700"' : ""}>${st}</span></div>
+<div class="muted">+${escapeText(g.toWa)} — offert par ${escapeText(g.fromName)} (+${escapeText(g.fromWa)}) — ${escapeText(fmtDateTime(g.createdAt))}</div>
+<div class="muted" style="margin-top:6px">Invités :<br>${inv}</div>
+<div class="actions">
+<button class="small" data-pgview="${escapeText(g.viewId)}">Voir l'affiche</button>
+<button class="small wa" data-pgsend="${escapeText(g.id)}">Envoyer sur WhatsApp</button>
+<button class="small danger" data-pgdel="${escapeText(g.id)}">Supprimer</button>
+</div></div>`;
+}).join("") : "<p class='muted'>Aucune demande pour le moment.</p>";
+}
+$("pgList").addEventListener("click", async e => {
+const g = n => e.target.getAttribute && e.target.getAttribute(n);
+const v = g("data-pgview"), snd = g("data-pgsend"), del = g("data-pgdel");
+if (v) { window.open(SITE_URL + "affiche-photo.html?voir=" + v, "_blank", "noopener"); }
+else if (snd) {
+const x = pgs.find(k => k.id === snd); if (!x) return;
+if (!x.joins.length && !confirm("Aucun invité n'est encore devenu membre. Envoyer quand même ?")) return;
+const first = String(x.toName).split(" ")[0];
+waOpen(x.toWa, "Bonjour " + first + " 👋\nIci MINZOTO Lab, studio de design graphique. " + x.fromName + " t'offre une affiche de Joyeux Noël avec ta photo 🎄📸\nClique ici pour la voir et la télécharger : " + SITE_URL + "affiche-photo.html?voir=" + x.viewId + "\nEt si tu veux en offrir une toi aussi à un proche, tu peux devenir membre gratuitement sur la même page.\nJoyeuses fêtes ! ✨");
+try { await setDoc(doc(db,"pgifts",snd), { status: "sent" }, { merge: true }); x.status = "sent"; renderPG(); } catch (err) {}
+} else if (del) {
+if (!confirm("Supprimer cette demande et la photo ?")) return;
+const x = pgs.find(k => k.id === del); if (!x) return;
+try {
+for (const j of x.joins) await deleteDoc(doc(db,"pgifts",del,"joins",j));
+await deleteDoc(doc(db,"pview",x.viewId)); await deleteDoc(doc(db,"pgifts",del));
+pgs = pgs.filter(k => k.id !== del); renderPG();
+} catch (err) { say("pgMessage","Suppression impossible : " + (err.code || err.message)); }
+}
+});
+
 /* ---------- Témoignages ---------- */
 let reviews = [];
 async function loadReviews(){
@@ -1138,8 +1208,9 @@ say("promoMessage","Promotion ajoutée et publiée sur le site. Pense à préven
 };
 
 window.showTab = function (id, button) {
-["projects","prices","services","texts","members","quotes","orders","gifts","reviews","promos"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+["projects","prices","services","texts","members","quotes","orders","gifts","pgifts","reviews","promos"].forEach(x => $(x).classList.toggle("hidden", x !== id));
 if (id === "gifts") renderGifts();
+if (id === "pgifts") renderPG();
 document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
 button.classList.add("active");
 };
