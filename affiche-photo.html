@@ -164,14 +164,21 @@ const rid = () => { const a = new Uint8Array(20); crypto.getRandomValues(a); ret
 /* ---------- Dessin de l'affiche ---------- */
 const WIN = { x: 98, y: 57, w: 1034, h: 1096 };
 let overlay = null, ready = null;
+function loadImg(srcs) {
+  return new Promise(ok => {
+    const t = i => { if (i >= srcs.length) { ok(null); return; } const im = new Image(); im.onload = () => ok(im); im.onerror = () => t(i + 1); im.src = srcs[i]; };
+    t(0);
+  });
+}
 function loadAssets() {
   if (ready) return ready;
   const F = window.MZ_FONTS2 || {};
+  const font = (n, u, o) => F[u] ? new FontFace(n, "url(" + F[u] + ")", o).load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve();
   ready = Promise.all([
-    new FontFace("MZRoboto", "url(" + F.roboto + ")", { weight: "900" }).load(),
-    new FontFace("MZSans", "url(" + F.sans + ")").load(),
-    new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "cadre-noel.png"; })
-  ]).then(r => { document.fonts.add(r[0]); document.fonts.add(r[1]); overlay = r[2]; }).catch(e => { ready = null; throw e; });
+    font("MZRoboto", "roboto", { weight: "900" }),
+    font("MZSans", "sans"),
+    loadImg(["cadre-noel.png", "JOYEUX-NOEL-AVEC-PHOTO.png"]).then(i => { overlay = i; })
+  ]);
   return ready;
 }
 function fit(c, t, fam, w, size, maxW) {
