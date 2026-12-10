@@ -1,7 +1,7 @@
 /* MINZOTO Lab : le site et l'administration s'ouvrent comme une application.
    Toujours la version la plus récente en priorité ; la copie enregistrée ne sert que sans connexion. */
-const CACHE = "minzoto-app-v1";
-const SHELL = ["/", "/index.html", "/administration/", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/site.webmanifest", "/icons/admin.webmanifest"];
+const CACHE = "minzoto-app-v2";
+const SHELL = ["/", "/index.html", "/administration/", "/style.css", "/app.js", "/administration/admin.css", "/administration/admin.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/site.webmanifest", "/icons/admin.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))));
   self.skipWaiting();
