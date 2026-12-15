@@ -6,24 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2d05">
 
-<title>Invitation numérique | MINZOTO Lab</title>
+<title>Mon invitation — MINZOTO Lab</title>
+
+<!-- Chargement de la police intégrée -->
+<link rel="stylesheet" href="fonts/aesthetic-moment.css">
 
 <style>
-@font-face {
-  font-family: "AestheticMoment";
-  src: url("./fonts/AestheticMoment.ttf") format("truetype");
-  font-style: italic;
-  font-weight: normal;
-  font-display: block;
-}
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 20px 0;
   background: #f5f1e8;
   color: #241b0c;
   font-family: Arial, sans-serif;
@@ -31,7 +25,7 @@ body {
 
 main {
   width: min(100% - 28px, 560px);
-  margin: auto;
+  margin: 24px auto 40px;
 }
 
 header {
@@ -41,7 +35,7 @@ header {
 
 h1 {
   font-size: 22px;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 header p {
@@ -65,26 +59,26 @@ label {
 
 input {
   width: 100%;
-  padding: 14px;
+  padding: 14px 13px;
   border: 1px solid #c9bea9;
   border-radius: 10px;
   font-size: 17px;
-  outline-color: #9b6a19;
 }
 
 .hint {
   font-size: 12px;
   color: #6c6253;
   line-height: 1.5;
-  margin: 10px 0;
+  margin: 8px 0 14px;
 }
 
 .preview {
   width: min(100%, 360px);
-  margin: 18px auto;
-  overflow: hidden;
+  margin: 18px auto 0;
   border-radius: 8px;
+  overflow: hidden;
   box-shadow: 0 4px 18px #25160022;
+  background: #4a2d05;
 }
 
 canvas {
@@ -103,8 +97,8 @@ canvas {
 button {
   border: 0;
   border-radius: 10px;
-  padding: 14px 8px;
-  font-size: 14px;
+  padding: 14px 10px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -119,15 +113,11 @@ button {
   color: #3a2b13;
 }
 
-button:disabled {
-  opacity: .5;
-}
-
 footer {
   text-align: center;
   font-size: 11px;
   color: #817766;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 @media(max-width:380px) {
@@ -158,35 +148,25 @@ footer {
     type="text"
     maxlength="32"
     placeholder="Écrivez le nom ici"
-    autocomplete="off"
+    autocomplete="name"
   >
 
-  <p class="hint" id="message">
+  <p class="hint" id="status">
     Le reste de votre invitation ne changera pas.
-    Saisissez un nom pour voir le résultat.
+    Modifiez le nom, vérifiez l'aperçu et téléchargez.
   </p>
 
   <div class="preview">
-    <canvas
-      id="canvas"
-      width="986"
-      height="1536">
-    </canvas>
+    <canvas id="canvas" width="986" height="1536"></canvas>
   </div>
 
   <div class="buttons">
 
-    <button
-      class="primary"
-      id="download"
-      disabled>
-      Télécharger
+    <button class="primary" id="download">
+      Télécharger l'invitation
     </button>
 
-    <button
-      class="secondary"
-      id="share"
-      disabled>
+    <button class="secondary" id="share">
       Partager
     </button>
 
@@ -202,110 +182,30 @@ footer {
 
 <script>
 
-const input = document.getElementById("guest");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const input = document.getElementById('guest');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
 
-const downloadBtn = document.getElementById("download");
-const shareBtn = document.getElementById("share");
-const message = document.getElementById("message");
+const status = document.getElementById('status');
+
+const downloadBtn = document.getElementById('download');
+const shareBtn = document.getElementById('share');
 
 const background = new Image();
 
-background.src = "./invitation-sans-nom.jpg";
+background.src = 'invitation-sans-nom.jpg';
 
-let imageReady = false;
-let fontReady = false;
 let ready = false;
+let fontReady = false;
 
-const FONT_NAME = "AestheticMoment";
-
-async function loadResources() {
-
-  try {
-
-    message.textContent = "Chargement de votre invitation...";
-
-    await Promise.all([
-
-      new Promise((resolve, reject) => {
-
-        if (background.complete && background.naturalWidth > 0) {
-          resolve();
-          return;
-        }
-
-        background.onload = resolve;
-        background.onerror = reject;
-
-      }),
-
-      (async () => {
-
-        const font = new FontFace(
-          FONT_NAME,
-          'url("./fonts/AestheticMoment.ttf")',
-          {
-            style: "italic",
-            weight: "normal"
-          }
-        );
-
-        await font.load();
-
-        document.fonts.add(font);
-
-        await document.fonts.load(
-          'italic 122px "AestheticMoment"'
-        );
-
-        if (!document.fonts.check(
-          'italic 122px "AestheticMoment"'
-        )) {
-          throw new Error("La police n'est pas disponible.");
-        }
-
-        fontReady = true;
-
-      })()
-
-    ]);
-
-    imageReady = true;
-    ready = imageReady && fontReady;
-
-    downloadBtn.disabled = false;
-    shareBtn.disabled = false;
-
-    message.textContent =
-      "Votre invitation est prête. Entrez le nom de votre invité.";
-
-    draw();
-
-  } catch (error) {
-
-    console.error(error);
-
-    message.textContent =
-      "Erreur de chargement. Vérifiez le fichier de l'image et celui de la police dans GitHub.";
-
-  }
-
-}
-
+// Dessiner l'invitation
 function draw() {
 
-  if (!ready) return;
+  if (!ready || !fontReady) return;
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, 986, 1536);
 
-  ctx.drawImage(
-    background,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
+  ctx.drawImage(background, 0, 0, 986, 1536);
 
   const name = input.value.trim();
 
@@ -313,14 +213,16 @@ function draw() {
 
   let size = 122;
 
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#f0dbde";
-  ctx.shadowColor = "transparent";
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
 
-  while (size > 28) {
+  ctx.fillStyle = '#f0dbde';
+  ctx.shadowColor = 'transparent';
 
-    ctx.font = `italic ${size}px "${FONT_NAME}"`;
+  // Conserver la police originale et son style italique
+  do {
+
+    ctx.font = `italic ${size}px AestheticMoment`;
 
     if (ctx.measureText(name).width <= 830) {
       break;
@@ -328,74 +230,129 @@ function draw() {
 
     size--;
 
-  }
+  } while (size > 28);
 
   ctx.fillText(name, 493, 260);
-
 }
 
+// Nom du fichier téléchargé
 function safeFileName() {
 
-  const clean = (input.value.trim() || "invitation")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9_-]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const clean = (
+    input.value.trim() || 'invitation'
+  )
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-zA-Z0-9_-]+/g, '-')
+  .replace(/^-|-$/g, '');
 
-  return `invitation-${clean || "invite"}.png`;
-
+  return `invitation-${clean || 'invite'}.png`;
 }
 
+// Créer l'image
 function makeBlob() {
 
   return new Promise(resolve => {
-
-    canvas.toBlob(resolve, "image/png");
-
+    canvas.toBlob(resolve, 'image/png');
   });
 
 }
 
-input.addEventListener("input", draw);
+// Modifier le nom en direct
+input.addEventListener('input', draw);
 
-downloadBtn.addEventListener("click", async () => {
+// Charger l'image et la police
+async function initialize() {
+
+  try {
+
+    await document.fonts.load(
+      'italic 122px AestheticMoment'
+    );
+
+    fontReady = document.fonts.check(
+      'italic 122px AestheticMoment'
+    );
+
+    if (!fontReady) {
+      throw new Error('Police non chargée');
+    }
+
+    ready = true;
+    draw();
+
+    status.textContent =
+      'Votre invitation est prête. Entrez le nom de votre invité.';
+
+  } catch (error) {
+
+    status.textContent =
+      'Erreur de chargement de la police. Vérifiez aesthetic-moment.css.';
+
+    console.error(error);
+
+  }
+
+}
+
+// Chargement de l'image
+background.onload = initialize;
+
+background.onerror = () => {
+
+  status.textContent =
+    'Image introuvable. Vérifiez invitation-sans-nom.jpg dans le dossier invitation.';
+
+};
+
+// Télécharger
+downloadBtn.addEventListener('click', async () => {
 
   if (!input.value.trim()) {
-
-    alert("Écrivez d'abord le nom de votre invité.");
+    alert('Écrivez d’abord le nom de votre invité.');
     input.focus();
     return;
+  }
 
+  if (!ready || !fontReady) {
+    alert('Veuillez patienter pendant le chargement.');
+    return;
   }
 
   draw();
 
   const blob = await makeBlob();
 
-  if (!blob) return;
+  if (!blob) {
+    alert('Impossible de créer l’image.');
+    return;
+  }
 
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
 
-  link.href = url;
-  link.download = safeFileName();
+  const a = document.createElement('a');
 
-  link.click();
+  a.href = url;
+  a.download = safeFileName();
 
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 2000);
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 
 });
 
-shareBtn.addEventListener("click", async () => {
+// Partager directement
+shareBtn.addEventListener('click', async () => {
 
   if (!input.value.trim()) {
-
-    alert("Écrivez d'abord le nom de votre invité.");
+    alert('Écrivez d’abord le nom de votre invité.');
     input.focus();
     return;
+  }
 
+  if (!ready || !fontReady) {
+    alert('Veuillez patienter pendant le chargement.');
+    return;
   }
 
   draw();
@@ -407,7 +364,7 @@ shareBtn.addEventListener("click", async () => {
   const file = new File(
     [blob],
     safeFileName(),
-    { type: "image/png" }
+    { type: 'image/png' }
   );
 
   if (
@@ -419,37 +376,33 @@ shareBtn.addEventListener("click", async () => {
 
       await navigator.share({
         files: [file],
-        title: "Mon invitation"
+        title: 'Mon invitation'
       });
 
     } catch (error) {
-
-      console.log(error);
-
+      console.log('Partage annulé', error);
     }
 
   } else {
 
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
 
-    link.href = url;
-    link.download = safeFileName();
-    link.click();
+    const a = document.createElement('a');
 
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 2000);
+    a.href = url;
+    a.download = safeFileName();
+
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
 
     alert(
-      "Invitation téléchargée. Vous pouvez maintenant l'envoyer sur WhatsApp."
+      'Invitation téléchargée. Vous pouvez maintenant l’envoyer sur WhatsApp.'
     );
 
   }
 
 });
-
-loadResources();
 
 </script>
 
