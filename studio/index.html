@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mon studio | MINZOTO Lab</title>
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<style>
+@font-face{font-family:AM;src:url(fonts/AestheticMoment.ttf)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f5f3;color:#202020}
+header{background:#171717;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}header b span{color:#e7b928}
+main{max-width:520px;margin:auto;padding:18px}
+.panel{background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:18px;margin:14px 0}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font:inherit;font-size:16px}
+button{border:0;border-radius:8px;padding:13px 16px;font:inherit;font-weight:bold;cursor:pointer;background:#222;color:#fff}
+.gold{background:#e7b928;color:#171717;width:100%;margin-top:14px}
+.msg{min-height:20px;font-size:14px;margin:10px 0 0}.err{color:#8d2222}.ok{color:#2c6e2c}.muted{color:#777;font-size:14px;line-height:1.5}
+.hidden{display:none!important}
+.card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;color:#202020;border:1px solid #e6e6e6;margin-top:10px}
+.card img{width:56px;height:88px;object-fit:cover;border-radius:6px}
+canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #ddd}
+</style></head><body>
+<header><b>MINZOTO <span>Lab</span></b><button id="out" class="hidden">Déconnexion</button></header>
+<main>
+<section id="vInvite" class="panel hidden"><h2>Crée ton studio</h2><p class="muted">Tape ton nom comme dans l’invitation et choisis un mot de passe. Toi seul pourras ouvrir ton studio.</p>
+<form id="fInvite" novalidate><label for="iName">Ton nom</label><input id="iName" autocomplete="name"><label for="iPass">Mot de passe (8 caractères minimum)</label><input id="iPass" type="password" autocomplete="new-password"><label for="iPass2">Confirme le mot de passe</label><input id="iPass2" type="password" autocomplete="new-password"><button class="gold">Créer mon studio</button><p id="imsg" class="msg" role="status"></p></form></section>
+<section id="vLogin" class="panel hidden"><h2>Mon studio</h2><p id="expired" class="msg err hidden">Cette invitation est expirée ou déjà utilisée. Si tu as déjà un studio, connecte-toi ci-dessous.</p>
+<form id="fLogin" novalidate><label for="lName">Ton nom</label><input id="lName" autocomplete="username"><label for="lPass">Mot de passe</label><input id="lPass" type="password" autocomplete="current-password"><button class="gold">Ouvrir mon studio</button><p id="lmsg" class="msg" role="status"></p></form></section>
+<section id="vList" class="hidden"><h2 id="hi">Mes affiches</h2><div id="posters"></div><p id="pmsg" class="msg err"></p></section>
+<section id="vEdit" class="hidden"><button id="back">‹ Mes affiches</button><h2 id="eTitle"></h2><div id="eFields"></div><canvas id="cv" style="margin-top:14px"></canvas>
+<button class="gold" id="dl">Télécharger l’affiche</button><button class="gold" id="save" style="background:#222;color:#fff">Enregistrer mes modifications</button><p id="emsg" class="msg" role="status"></p></section>
+</main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,getDocs,collection,updateDoc,writeBatch,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k",authDomain:"minzoto-lab.firebaseapp.com",projectId:"minzoto-lab",storageBucket:"minzoto-lab.firebasestorage.app",messagingSenderId:"591899158602",appId:"1:591899158602:web:01677073ff278ab21e9eb3"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const DOM="@studios.minzoto.lab",mail=s=>s+DOM;
+const show=v=>["vInvite","vLogin","vList","vEdit"].forEach(x=>$(x).classList.toggle("hidden",x!==v));
+const say=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className="msg "+(ok?"ok":"err")};
+const token=new URLSearchParams(location.search).get("invite")||"";
+let slug="",inv=null,cur=null,vals={},bg=null,creating=false,posters=[];
+
+async function start(){
+  if(/^[A-Za-z0-9]{20,64}$/.test(token)){
+    try{const s=await getDoc(doc(db,"invites",token));const d=s.exists()?s.data():null;
+      if(d&&!d.used&&d.expiresAt.toMillis()>Date.now()){inv=d;show("vInvite");return}}catch(e){}
+    $("expired").classList.remove("hidden");
+  }
+  show("vLogin");
+}
+onAuthStateChanged(auth,u=>{
+  if(creating)return;
+  if(u&&u.email&&u.email.endsWith(DOM)){slug=u.email.split("@")[0];$("out").classList.remove("hidden");list()}
+  else{$("out").classList.add("hidden");start()}
+});
+$("out").onclick=()=>signOut(auth);
+
+$("fInvite").onsubmit=async e=>{e.preventDefault();
+  const n=$("iName").value.trim(),p=$("iPass").value;
+  if(slugify(n)!==inv.slug)return say("imsg","Ce nom ne correspond pas à l’invitation.");
+  if(p.length<8)return say("imsg","Le mot de passe doit avoir au moins 8 caractères.");
+  if(p!==$("iPass2").value)return say("imsg","Les deux mots de passe sont différents.");
+  creating=true;let user=null;
+  try{
+    user=(await createUserWithEmailAndPassword(auth,mail(inv.slug),p)).user;
+    const b=writeBatch(db);
+    b.set(doc(db,"studios",inv.slug),{uid:user.uid,name:n,token,createdAt:serverTimestamp()});
+    b.update(doc(db,"invites",token),{used:true,usedBy:user.uid});
+    await b.commit();
+    creating=false;slug=inv.slug;history.replaceState(null,"","./");$("out").classList.remove("hidden");list();
+  }catch(err){
+    creating=false;
+    if(user){try{await user.delete()}catch(x){}}
+    say("imsg",err.code==="auth/email-already-in-use"?"Ce studio existe déjà. Connecte-toi avec ton nom et ton mot de passe.":"Création impossible. Réessaie ou contacte MINZOTO Lab.");
+  }
+};
+$("fLogin").onsubmit=async e=>{e.preventDefault();
+  const s=slugify($("lName").value);
+  if(!s)return say("lmsg","Entre ton nom.");
+  try{await signInWithEmailAndPassword(auth,mail(s),$("lPass").value);$("lPass").value=""}
+  catch(err){say("lmsg",err.code==="auth/too-many-requests"?"Trop d’essais. Réessaie dans quelques minutes.":"Nom ou mot de passe incorrect.")}
+};
+
+async function list(){
+  show("vList");$("pmsg").textContent="";
+  try{
+    const s=await getDocs(collection(db,"studios",slug,"posters"));
+    posters=s.docs.map(d=>({id:d.id,...d.data()}));
+  }catch(err){await signOut(auth);show("vLogin");say("lmsg","Ce compte n’a pas de studio.");return}
+  $("posters").innerHTML="";
+  if(!posters.length)$("pmsg").textContent="Aucune affiche pour le moment. MINZOTO Lab t’en ajoutera bientôt.";
+  posters.forEach(p=>{const b=document.createElement("button");b.className="card";
+    const i=document.createElement("img");i.src=p.image;i.alt="";const t=document.createElement("span");t.textContent=p.title||"Affiche";
+    b.append(i,t);b.onclick=()=>edit(p);$("posters").append(b)});
+}
+async function edit(p){
+  cur=p;vals=Object.assign({},p.values||{});$("eTitle").textContent=p.title||"Affiche";$("emsg").textContent="";
+  $("eFields").innerHTML="";
+  p.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;l.htmlFor="f_"+f.key;
+    const i=document.createElement("input");i.id="f_"+f.key;i.maxLength=40;i.value=vals[f.key]||"";
+    i.oninput=()=>{vals[f.key]=i.value;draw()};$("eFields").append(l,i)});
+  bg=new Image();await new Promise(r=>{bg.onload=r;bg.src=p.image});
+  await document.fonts.load("100px AM");show("vEdit");draw();
+}
+function draw(){
+  const c=$("cv"),x=c.getContext("2d");c.width=bg.width;c.height=bg.height;x.drawImage(bg,0,0);
+  cur.fields.forEach(f=>{const t=(vals[f.key]||"").trim();if(!t)return;
+    let s=f.size;x.textAlign="center";x.fillStyle=f.color;
+    do{x.font=s+"px AM";s-=4}while(x.measureText(t).width>f.maxW&&s>40);
+    x.fillText(t,f.x,f.y)});
+}
+async function save(){
+  try{await updateDoc(doc(db,"studios",slug,"posters",cur.id),{values:vals,updatedAt:serverTimestamp()});cur.values=Object.assign({},vals);say("emsg","Modifications enregistrées.",true);return true}
+  catch(e){say("emsg","Enregistrement impossible. Réessaie.");return false}
+}
+$("save").onclick=save;
+$("back").onclick=()=>list();
+$("dl").onclick=()=>{save();$("cv").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+  a.download=(slug+"-"+(cur.title||"affiche")).replace(/[^\w-]+/g,"-")+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")};
+</script></body></html>
