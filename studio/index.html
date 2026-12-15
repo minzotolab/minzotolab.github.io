@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mon studio | MINZOTO Lab</title>
+<meta property="og:title" content="Ton studio d'invitations | MINZOTO Lab">
+<meta property="og:description" content="Personnalise le nom de chaque invité et télécharge ton invitation.">
+<meta property="og:image" content="https://minzotolab.github.io/og-image.png">
+<meta name="theme-color" content="#171717">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<style>
+:root{--or:#e7b928;--noir:#171717;--txt:#f5f1e6;--mut:#b9b29c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);min-height:100vh;
+background:radial-gradient(900px 500px at 50% -10%,#4a3a0c 0%,transparent 60%),#121212}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;max-width:560px;margin:0 auto}
+header b{letter-spacing:.4px}header b span{color:var(--or)}
+header a{color:var(--mut);font-size:.85rem;text-decoration:none}
+main{max-width:560px;margin:0 auto;padding:6px 16px 40px}
+h1{font-size:1.5rem;line-height:1.2;margin:8px 0 6px;text-align:center}h1 em{font-style:normal;color:var(--or)}
+.lead{text-align:center;color:var(--mut);margin:0 0 16px;line-height:1.45;font-size:.96rem}
+.card{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.82rem;color:var(--mut);margin:12px 0 5px}
+input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff30;background:#fff;color:#111;font-size:1rem}
+input[disabled]{background:#ffffff22;color:var(--txt);border-color:#ffffff22}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:999px;font-size:1.02rem;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
+.gold{background:var(--or);color:#171717}.light{background:#fff;color:#171717}.dark{background:#ffffff1a;color:#fff;border:1px solid #ffffff30}
+.btn[disabled]{opacity:.55}
+.pv{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px #0009;background:#222}
+.pvs{max-width:62%;margin:0 auto 6px}
+.small{font-size:.76rem;color:var(--mut);line-height:1.45;margin:10px 0 0;text-align:center}
+.msg{min-height:1.3em;text-align:center;font-size:.9rem;margin:10px 0 0;color:#ffb4b4}.msg.ok{color:#9be7b2}
+.hide{display:none!important}
+.pcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#ffffff0d;color:var(--txt);border:1px solid #ffffff1c;border-radius:14px;padding:10px;margin-top:10px;cursor:pointer;font:inherit}
+.pcard img{width:64px;height:100px;object-fit:cover;border-radius:8px;flex:none}.pcard b{display:block}.pcard span{color:var(--mut);font-size:.84rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:7px 12px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff24;color:var(--txt);font-size:.84rem;cursor:pointer}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+</style>
+</head>
+<body>
+<header><b>MINZOTO <span>Lab</span></b><a href="/">minzotolab.github.io</a></header>
+<main>
+
+<section id="vLoad"><p class="lead" style="margin-top:40px">Chargement de ton studio…</p></section>
+
+<section id="vBad" class="hide">
+  <h1>Lien introuvable</h1>
+  <p class="lead">Ce lien n'est pas valide. Demande à MINZOTO Lab de te le renvoyer.</p>
+  <a class="btn gold" href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20mon%20lien%20studio%20ne%20marche%20pas.">Écrire à MINZOTO Lab</a>
+</section>
+
+<section id="vEnter" class="hide">
+  <h1>Bienvenue <em id="eHi"></em></h1>
+  <p class="lead">Ton studio d'invitations est prêt. Tu y changes le nom de chaque invité en quelques secondes.</p>
+  <div class="card">
+    <img id="ePrev" class="pv pvs hide" alt="">
+    <label for="eName">Ton nom</label><input id="eName" type="text" maxlength="60" autocomplete="name">
+    <label for="eWa">Ton numéro WhatsApp</label><input id="eWa" type="text" disabled>
+    <button class="btn gold" id="eGo" type="button">Accéder au studio</button>
+    <p class="small">En accédant au studio, tu rejoins gratuitement MINZOTO Lab : tu recevras nos nouveautés et offres par WhatsApp, et tu peux demander à ne plus en recevoir à tout moment.</p>
+    <p class="msg" id="eMsg" role="status"></p>
+  </div>
+</section>
+
+<section id="vHome" class="hide">
+  <h1>Mon <em>studio</em></h1>
+  <p class="lead" id="hSub">Choisis ton invitation.</p>
+  <div id="hList"></div>
+</section>
+
+<section id="vEdit" class="hide">
+  <button class="btn dark" id="back" type="button" style="margin:0 0 12px;padding:10px">‹ Mes invitations</button>
+  <canvas id="cv" class="pv"></canvas>
+  <div class="card" style="margin-top:14px">
+    <label for="gName" id="gLab">Nom de l'invité</label>
+    <input id="gName" type="text" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Ex. Mike Makumbi">
+    <div class="chips" id="chips"></div>
+    <div class="row2"><button class="btn gold" id="dl" type="button">⬇️ Télécharger</button><button class="btn light hide" id="sh" type="button">📲 Partager</button></div>
+    <p class="msg" id="gMsg" role="status"></p>
+  </div>
+</section>
+
+</main>
+<script src="font.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, increment, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const db = getFirestore(initializeApp({
+  apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k", authDomain: "minzoto-lab.firebaseapp.com",
+  projectId: "minzoto-lab", appId: "1:591899158602:web:01677073ff278ab21e9eb3"
+}));
+const $ = id => document.getElementById(id);
+const show = id => { ["vLoad","vBad","vEnter","vHome","vEdit"].forEach(v => $(v).classList.toggle("hide", v !== id)); window.scrollTo(0, 0); };
+const say = (id, t, ok) => { $(id).textContent = t; $(id).className = "msg" + (ok ? " ok" : ""); };
+const ID = /^[A-Za-z0-9]{20,40}$/;
+const clean = s => String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+let sid = "", st = null, posters = [], cur = null, bg = null, fontOk = null;
+
+function loadFont() {
+  if (fontOk) return fontOk;
+  fontOk = new FontFace("AM", "url(" + window.MZ_AM + ")").load().then(f => { document.fonts.add(f); }).catch(() => {});
+  return fontOk;
+}
+function loadImg(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }); }
+function masked(wa) { return "+" + wa.slice(0, 3) + " " + wa.slice(3, 4) + "•• ••• •" + wa.slice(-2); }
+
+async function start() {
+  const q = new URLSearchParams(location.search).get("s");
+  let id = q;
+  try { if (!id) id = localStorage.getItem("mz_studio"); } catch (e) {}
+  if (!id || !ID.test(id)) { show("vBad"); return; }
+  try {
+    const s = await getDoc(doc(db, "studios", id));
+    if (!s.exists() || !s.data().clientWa) { show("vBad"); return; }
+    sid = id; st = s.data();
+    const ps = await getDocs(collection(db, "studios", sid, "posters"));
+    posters = ps.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
+  } catch (e) { show("vBad"); return; }
+  try { localStorage.setItem("mz_studio", sid); } catch (e) {}
+  if (st.status === "entered") return home();
+  $("eHi").textContent = clean(st.clientName).split(" ")[0] || "";
+  $("eName").value = clean(st.clientName);
+  $("eWa").value = masked(st.clientWa);
+  if (posters[0]) { $("ePrev").src = posters[0].image; $("ePrev").classList.remove("hide"); }
+  show("vEnter");
+}
+
+$("eGo").onclick = async () => {
+  const name = clean($("eName").value);
+  if (name.length < 2) return say("eMsg", "Écris ton nom.");
+  $("eGo").disabled = true; say("eMsg", "Ouverture de ton studio…", true);
+  try {
+    try { await setDoc(doc(db, "members", st.clientWa), { name: name.slice(0, 80), whatsapp: st.clientWa, createdAt: serverTimestamp() }); } catch (e) { /* déjà membre : on continue */ }
+    try { localStorage.setItem("mz_member", "1"); localStorage.setItem("mz_name", name); } catch (e) {}
+    await updateDoc(doc(db, "studios", sid), { status: "entered", enteredAt: serverTimestamp() });
+    st.status = "entered";
+    home();
+  } catch (e) { say("eMsg", "Impossible d'ouvrir le studio pour le moment. Vérifie ta connexion et réessaie."); }
+  $("eGo").disabled = false;
+};
+
+function home() {
+  if (!posters.length) {
+    $("hSub").textContent = "Aucune invitation pour le moment. MINZOTO Lab va t'en ajouter bientôt.";
+    $("hList").innerHTML = ""; show("vHome"); return;
+  }
+  if (posters.length === 1) return edit(posters[0], true);
+  $("hSub").textContent = "Choisis l'invitation à personnaliser.";
+  $("hList").innerHTML = "";
+  posters.forEach(p => {
+    const b = document.createElement("button"); b.className = "pcard"; b.type = "button";
+    const i = document.createElement("img"); i.src = p.image; i.alt = "";
+    const d = document.createElement("div"); d.innerHTML = "<b></b><span>Touche pour personnaliser</span>"; d.firstChild.textContent = p.title || "Invitation";
+    b.append(i, d); b.onclick = () => edit(p); $("hList").append(b);
+  });
+  show("vHome");
+}
+
+const namesKey = () => "mz_st_" + sid + "_" + (cur ? cur.id : "");
+function names() { try { return JSON.parse(localStorage.getItem(namesKey()) || "[]"); } catch (e) { return []; } }
+function remember(n) { try { const a = [n].concat(names().filter(x => x !== n)).slice(0, 8); localStorage.setItem(namesKey(), JSON.stringify(a)); } catch (e) {} chips(); }
+function chips() {
+  const box = $("chips"); box.innerHTML = "";
+  names().forEach(n => { const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = n; c.onclick = () => { $("gName").value = n; draw(); }; box.append(c); });
+}
+
+async function edit(p, single) {
+  cur = p; say("gMsg", "");
+  $("back").classList.toggle("hide", !!single);
+  const f = p.fields[0] || {}; $("gLab").textContent = f.label || "Nom de l'invité";
+  $("gName").value = ""; chips();
+  await loadFont();
+  bg = await loadImg(p.image);
+  show("vEdit"); draw();
+  $("sh").classList.toggle("hide", !(navigator.canShare && navigator.share));
+}
+$("back").onclick = () => home();
+$("gName").addEventListener("input", () => draw());
+
+function render(cv, withGhost) {
+  cv.width = bg.naturalWidth; cv.height = bg.naturalHeight;
+  const x = cv.getContext("2d"); x.drawImage(bg, 0, 0);
+  const text = clean($("gName").value);
+  (cur.fields || []).forEach(f => {
+    const ghost = !text && withGhost, t = text || (ghost ? "Nom de l'invité" : "");
+    if (!t) return;
+    let s = f.size; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = f.color;
+    do { x.font = s + "px AM"; s -= 4; } while (x.measureText(t).width > f.maxW && s > 40);
+    x.globalAlpha = ghost ? 0.35 : 1; x.fillText(t, f.x, f.y); x.globalAlpha = 1;
+  });
+}
+function draw() { if (bg) render($("cv"), true); }
+
+function toBlob() {
+  const c = document.createElement("canvas"); render(c, false);
+  return new Promise(r => c.toBlob(r, "image/jpeg", 0.93));
+}
+const fname = () => "invitation-" + (clean($("gName").value).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() || "invite") + ".jpg";
+async function counted(n) {
+  remember(n);
+  try { await updateDoc(doc(db, "studios", sid), { uses: increment(1), lastUseAt: serverTimestamp() }); } catch (e) {}
+}
+$("dl").onclick = async () => {
+  const n = clean($("gName").value);
+  if (n.length < 2) return say("gMsg", "Écris d'abord le nom de l'invité.");
+  const b = await toBlob(); if (!b) return say("gMsg", "Erreur. Réessaie.");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname();
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say("gMsg", "✅ Invitation téléchargée.", true); counted(n);
+};
+$("sh").onclick = async () => {
+  const n = clean($("gName").value);
+  if (n.length < 2) return say("gMsg", "Écris d'abord le nom de l'invité.");
+  const b = await toBlob(); if (!b) return say("gMsg", "Erreur. Réessaie.");
+  const file = new File([b], fname(), { type: "image/jpeg" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); say("gMsg", "✅ Partagée.", true); counted(n); }
+    else say("gMsg", "Le partage n'est pas possible ici. Utilise « Télécharger ».");
+  } catch (e) { /* annulé */ }
+};
+
+start();
+</script>
+</body>
+</html>
