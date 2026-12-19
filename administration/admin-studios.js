@@ -1,6 +1,6 @@
 import { getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDocs, setDoc, addDoc, deleteDoc, query, orderBy, serverTimestamp }
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, updateDoc, query, orderBy, serverTimestamp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const db = getFirestore(getApp()), auth = getAuth(getApp()), $ = id => document.getElementById(id);
 const SITE = "https://minzotolab.github.io/studio/";
@@ -82,32 +82,45 @@ async function load() {
   $("pSlug").innerHTML = studios.map(i => `<option value="${esc(i.id)}">${esc(i.clientName)}</option>`).join("");
   if (keep && studios.some(x => x.id === keep)) $("pSlug").value = keep;
   if (target && studios.some(x => x.id === target)) $("pSlug").value = target;
-  const ent = studios.filter(x => x.status === "entered").length, tot = studios.reduce((a, x) => a + (x.uses || 0), 0);
+  const ent = studios.filter(x => x.ownerUid).length, tot = studios.reduce((a, x) => a + (x.uses || 0), 0);
   $("stStats").textContent = studios.length ? "Studios : " + studios.length + " · Entrés : " + ent + " · Invitations créées : " + tot : "";
   $("stList").innerHTML = studios.length ? studios.map(i => {
-    const st = i.status === "entered" ? "Entré ✓ (membre)" : "Invité, pas encore entré";
-    return `<div class="item"><div class="row"><strong>${esc(i.clientName)}</strong><span class="muted"${i.status === "entered" ? ' style="color:#1a8f3c;font-weight:700"' : ""}>${st}</span></div>
+    const st = i.ownerUid ? "Entré ✓ (mot de passe créé)" : "Invité, pas encore entré";
+    return `<div class="item"><div class="row"><strong>${esc(i.clientName)}</strong><span class="muted"${i.ownerUid ? ' style="color:#1a8f3c;font-weight:700"' : ""}>${st}</span></div>
 <div class="muted">+${esc(i.clientWa)} — créé le ${esc(fmtDate(i.createdAt))} — invitations créées : ${i.uses || 0}</div>
 <div class="actions">
 <button class="small wa" data-w="${esc(i.id)}">Envoyer sur WhatsApp</button>
 <button class="small" data-a="${esc(i.id)}">+ Invitation</button>
 <button class="small" data-p="${esc(i.id)}">Invitations</button>
 <button class="small" data-o="${esc(i.id)}">Ouvrir le studio</button>
+${i.ownerUid ? `<button class="small" data-r="${esc(i.id)}">Réinitialiser l'accès</button>` : ""}
 <button class="small danger" data-d="${esc(i.id)}">Supprimer</button></div><div id="pl_${esc(i.id)}"></div></div>`;
   }).join("") : "<p class='muted'>Aucun studio pour le moment.</p>";
 }
 
 $("stList").addEventListener("click", async e => {
   const g = n => e.target.getAttribute && e.target.getAttribute(n);
-  const w = g("data-w"), a = g("data-a"), p = g("data-p"), o = g("data-o"), d = g("data-d"), x = g("data-x");
+  const w = g("data-w"), a = g("data-a"), p = g("data-p"), o = g("data-o"), d = g("data-d"), x = g("data-x"), r = g("data-r"), cp = g("data-cp");
   if (w) { const s = studios.find(k => k.id === w); if (s) waOpen(s.clientWa, waMsg(s)); }
   else if (a) { target = a; $("pSlug").value = a; $("addPanel").scrollIntoView({ behavior: "smooth" }); }
   else if (o) window.open(link(o), "_blank", "noopener");
+  else if (r) {
+    const s = studios.find(k => k.id === r); if (!s) return;
+    if (!confirm("Réinitialiser l'accès de " + s.clientName + " ? Il pourra créer un nouveau mot de passe avec son lien.")) return;
+    try { await updateDoc(doc(db, "studios", r), { ownerUid: "", status: "invited", v: (s.v || 0) + 1 }); say("stMsg", "Accès réinitialisé. Renvoie-lui son lien : il crée un nouveau mot de passe.", true); load(); }
+    catch (err) { say("stMsg", "Échec : " + (err.code || err.message)); }
+  } else if (cp) {
+    const [s, pid] = cp.split("|"), to = e.target.parentNode.querySelector("select").value;
+    if (!to) return;
+    try { const src = await getDoc(doc(db, "studios", s, "posters", pid)); await addDoc(collection(db, "studios", to, "posters"), { ...src.data(), createdAt: serverTimestamp() }); e.target.textContent = "Copiée ✓"; }
+    catch (err) { e.target.textContent = "Échec"; }
+  }
   else if (p) {
     const box = $("pl_" + p);
     try {
       const r = await getDocs(collection(db, "studios", p, "posters"));
-      box.innerHTML = r.docs.length ? r.docs.map(k => `<div class="row" style="margin-top:8px"><span>${esc(k.data().title || "Invitation")}</span><button class="small danger" data-x="${esc(p)}|${esc(k.id)}">Retirer</button></div>`).join("") : "<p class='muted'>Aucune invitation.</p>";
+      const others = studios.filter(z => z.id !== p).map(z => `<option value="${esc(z.id)}">${esc(z.clientName)}</option>`).join("");
+      box.innerHTML = r.docs.length ? r.docs.map(k => `<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><span>${esc(k.data().title || "Invitation")}</span><span>${others ? `<select style="max-width:130px">${others}</select> <button class="small" data-cp="${esc(p)}|${esc(k.id)}">Copier</button> ` : ""}<button class="small danger" data-x="${esc(p)}|${esc(k.id)}">Retirer</button></span></div>`).join("") : "<p class='muted'>Aucune invitation.</p>";
     } catch (err) { box.innerHTML = "<p class='muted'>Lecture impossible.</p>"; }
   } else if (x) {
     const [s, id] = x.split("|"); if (!confirm("Retirer cette invitation ?")) return;
@@ -129,7 +142,7 @@ $("stInvite").onclick = async () => {
   if (studios.some(s => s.clientWa === wa) && !confirm("Ce numéro a déjà un studio. En créer un autre ?")) return;
   try {
     const id = rid();
-    await setDoc(doc(db, "studios", id), { clientName: name, clientWa: wa, status: "invited", uses: 0, createdAt: serverTimestamp() });
+    await setDoc(doc(db, "studios", id), { clientName: name, clientWa: wa, status: "invited", ownerUid: "", v: 0, uses: 0, createdAt: serverTimestamp() });
     $("stName").value = ""; $("stWa").value = ""; target = id;
     say("stMsg", "Studio créé. Touche « + Invitation » pour ajouter l'invitation, puis « Envoyer sur WhatsApp ».", true); load();
   } catch (e) { say("stMsg", "Échec : " + (e.code || e.message)); }
