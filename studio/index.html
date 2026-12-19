@@ -38,6 +38,10 @@ input[disabled]{background:#ffffff22;color:var(--txt);border-color:#ffffff22}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{padding:7px 12px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff24;color:var(--txt);font-size:.84rem;cursor:pointer}
 .row2{display:flex;gap:10px}.row2 .btn{flex:1}
+.pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:6px;top:6px;width:42px;height:42px;border:0;border-radius:10px;background:transparent;font-size:1.2rem;cursor:pointer}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#fff;color:#111;font:inherit;font-size:1rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.nav button{padding:10px 16px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff1a;color:#fff;font-weight:700;cursor:pointer}
+.lnk{background:none;border:0;color:var(--or);font:inherit;font-size:.86rem;cursor:pointer;padding:8px 0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -54,14 +58,29 @@ input[disabled]{background:#ffffff22;color:var(--txt);border-color:#ffffff22}
 
 <section id="vEnter" class="hide">
   <h1>Bienvenue <em id="eHi"></em></h1>
-  <p class="lead">Ton studio d'invitations est prêt. Tu y changes le nom de chaque invité en quelques secondes.</p>
+  <p class="lead">Ton studio d'invitations est prêt. Crée ton mot de passe : toi seul pourras y entrer.</p>
   <div class="card">
-    <img id="ePrev" class="pv pvs hide" alt="">
     <label for="eName">Ton nom</label><input id="eName" type="text" maxlength="60" autocomplete="name">
     <label for="eWa">Ton numéro WhatsApp</label><input id="eWa" type="text" disabled>
+    <label for="ePw">Crée ton mot de passe (6 caractères minimum)</label>
+    <div class="pw"><input id="ePw" type="password" autocomplete="new-password" minlength="6"><button type="button" class="eye" data-eye="ePw" aria-label="Voir">👁</button></div>
+    <label for="ePw2">Retape ton mot de passe</label>
+    <div class="pw"><input id="ePw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="ePw2" aria-label="Voir">👁</button></div>
     <button class="btn gold" id="eGo" type="button">Accéder au studio</button>
     <p class="small">En accédant au studio, tu rejoins gratuitement MINZOTO Lab : tu recevras nos nouveautés et offres par WhatsApp, et tu peux demander à ne plus en recevoir à tout moment.</p>
     <p class="msg" id="eMsg" role="status"></p>
+  </div>
+</section>
+
+<section id="vLogin" class="hide">
+  <h1>Bonjour <em id="lHi"></em></h1>
+  <p class="lead">Entre ton mot de passe pour ouvrir ton studio.</p>
+  <div class="card">
+    <label for="lPw">Mot de passe</label>
+    <div class="pw"><input id="lPw" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="lPw" aria-label="Voir">👁</button></div>
+    <button class="btn gold" id="lGo" type="button">Ouvrir mon studio</button>
+    <p class="small">Mot de passe oublié ? <a href="https://wa.me/243835263914?text=Bonjour%20MINZOTO%20Lab%2C%20j%27ai%20oubli%C3%A9%20le%20mot%20de%20passe%20de%20mon%20studio." style="color:var(--or)">Écris à MINZOTO Lab</a>, on te rouvre l'accès.</p>
+    <p class="msg" id="lMsg" role="status"></p>
   </div>
 </section>
 
@@ -78,8 +97,15 @@ input[disabled]{background:#ffffff22;color:var(--txt);border-color:#ffffff22}
     <label for="gName" id="gLab">Nom de l'invité</label>
     <input id="gName" type="text" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Ex. Mike Makumbi">
     <div class="chips" id="chips"></div>
+    <button class="lnk" id="listTog" type="button">📋 Plusieurs invités ? Colle ta liste</button>
+    <div id="listBox" class="hide">
+      <textarea id="listTxt" placeholder="Un nom par ligne&#10;Mike Makumbi&#10;Sarah Zita&#10;…"></textarea>
+      <button class="btn dark" id="listGo" type="button" style="margin-top:8px">Démarrer la liste</button>
+    </div>
+    <div id="listNav" class="nav hide"><button id="prev" type="button">‹</button><b id="listPos"></b><button id="next" type="button">›</button></div>
     <div class="row2"><button class="btn gold" id="dl" type="button">⬇️ Télécharger</button><button class="btn light hide" id="sh" type="button">📲 Partager</button></div>
     <p class="msg" id="gMsg" role="status"></p>
+    <button class="lnk" id="out" type="button">Se déconnecter</button>
   </div>
 </section>
 
@@ -89,12 +115,15 @@ input[disabled]{background:#ffffff22;color:var(--txt);border-color:#ffffff22}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, increment, serverTimestamp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const db = getFirestore(initializeApp({
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const app = initializeApp({
   apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k", authDomain: "minzoto-lab.firebaseapp.com",
   projectId: "minzoto-lab", appId: "1:591899158602:web:01677073ff278ab21e9eb3"
-}));
+});
+const db = getFirestore(app), auth = getAuth(app);
 const $ = id => document.getElementById(id);
-const show = id => { ["vLoad","vBad","vEnter","vHome","vEdit"].forEach(v => $(v).classList.toggle("hide", v !== id)); window.scrollTo(0, 0); };
+const show = id => { ["vLoad","vBad","vEnter","vLogin","vHome","vEdit"].forEach(v => $(v).classList.toggle("hide", v !== id)); window.scrollTo(0, 0); };
 const say = (id, t, ok) => { $(id).textContent = t; $(id).className = "msg" + (ok ? " ok" : ""); };
 const ID = /^[A-Za-z0-9]{20,40}$/;
 const clean = s => String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
@@ -108,6 +137,13 @@ function loadFont() {
 function loadImg(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }); }
 function masked(wa) { return "+" + wa.slice(0, 3) + " " + wa.slice(3, 4) + "•• ••• •" + wa.slice(-2); }
 
+const mail = () => sid.toLowerCase() + "-" + (st.v || 0) + "@studio.minzotolab.app";
+const authReady = new Promise(r => { const u = onAuthStateChanged(auth, x => { u(); r(x); }); });
+const ownerOk = () => !!(auth.currentUser && st.ownerUid && auth.currentUser.uid === st.ownerUid);
+async function loadPosters() {
+  const ps = await getDocs(collection(db, "studios", sid, "posters"));
+  posters = ps.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
+}
 async function start() {
   const q = new URLSearchParams(location.search).get("s");
   let id = q;
@@ -117,31 +153,64 @@ async function start() {
     const s = await getDoc(doc(db, "studios", id));
     if (!s.exists() || !s.data().clientWa) { show("vBad"); return; }
     sid = id; st = s.data();
-    const ps = await getDocs(collection(db, "studios", sid, "posters"));
-    posters = ps.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ((a.createdAt && a.createdAt.seconds) || 0) - ((b.createdAt && b.createdAt.seconds) || 0));
   } catch (e) { show("vBad"); return; }
   try { localStorage.setItem("mz_studio", sid); } catch (e) {}
-  if (st.status === "entered") return home();
-  $("eHi").textContent = clean(st.clientName).split(" ")[0] || "";
-  $("eName").value = clean(st.clientName);
-  $("eWa").value = masked(st.clientWa);
-  if (posters[0]) { $("ePrev").src = posters[0].image; $("ePrev").classList.remove("hide"); }
-  show("vEnter");
+  const first = clean(st.clientName).split(" ")[0] || "";
+  if (!st.ownerUid) {                       // première visite : création du mot de passe
+    $("eHi").textContent = first; $("eName").value = clean(st.clientName); $("eWa").value = masked(st.clientWa);
+    return show("vEnter");
+  }
+  await authReady;
+  if (ownerOk()) { try { await loadPosters(); return home(); } catch (e) {} }
+  $("lHi").textContent = first; show("vLogin");
 }
 
+document.addEventListener("click", e => {
+  const id = e.target.getAttribute && e.target.getAttribute("data-eye");
+  if (id) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; }
+});
+
 $("eGo").onclick = async () => {
-  const name = clean($("eName").value);
+  const name = clean($("eName").value), pw = $("ePw").value;
   if (name.length < 2) return say("eMsg", "Écris ton nom.");
-  $("eGo").disabled = true; say("eMsg", "Ouverture de ton studio…", true);
+  if (pw.length < 6) return say("eMsg", "Le mot de passe doit avoir au moins 6 caractères.");
+  if (pw !== $("ePw2").value) return say("eMsg", "Les deux mots de passe ne sont pas les mêmes.");
+  $("eGo").disabled = true; say("eMsg", "Création de ton studio…", true);
   try {
+    let cred;
+    try { cred = await createUserWithEmailAndPassword(auth, mail(), pw); }
+    catch (e) {
+      if (e.code === "auth/email-already-in-use") cred = await signInWithEmailAndPassword(auth, mail(), pw);
+      else throw e;
+    }
     try { await setDoc(doc(db, "members", st.clientWa), { name: name.slice(0, 80), whatsapp: st.clientWa, createdAt: serverTimestamp() }); } catch (e) { /* déjà membre : on continue */ }
     try { localStorage.setItem("mz_member", "1"); localStorage.setItem("mz_name", name); } catch (e) {}
-    await updateDoc(doc(db, "studios", sid), { status: "entered", enteredAt: serverTimestamp() });
-    st.status = "entered";
-    home();
-  } catch (e) { say("eMsg", "Impossible d'ouvrir le studio pour le moment. Vérifie ta connexion et réessaie."); }
+    await updateDoc(doc(db, "studios", sid), { ownerUid: cred.user.uid, status: "entered", enteredAt: serverTimestamp() });
+    st.ownerUid = cred.user.uid; st.status = "entered";
+    await loadPosters(); home();
+  } catch (e) {
+    say("eMsg", e.code === "auth/weak-password" ? "Mot de passe trop faible. Choisis-en un plus long."
+      : e.code === "auth/wrong-password" || e.code === "auth/invalid-credential" ? "Un accès existe déjà pour ce studio. Écris à MINZOTO Lab pour le réinitialiser."
+      : e.code === "auth/operation-not-allowed" ? "L'accès par mot de passe n'est pas encore activé. Préviens MINZOTO Lab."
+      : "Impossible d'ouvrir le studio pour le moment. Vérifie ta connexion et réessaie.");
+  }
   $("eGo").disabled = false;
 };
+
+$("lGo").onclick = async () => {
+  const pw = $("lPw").value; if (!pw) return say("lMsg", "Entre ton mot de passe.");
+  $("lGo").disabled = true; say("lMsg", "Vérification…", true);
+  try {
+    const cred = await signInWithEmailAndPassword(auth, mail(), pw);
+    if (cred.user.uid !== st.ownerUid) { await signOut(auth); throw { code: "auth/wrong-password" }; }
+    await loadPosters(); say("lMsg", ""); home();
+  } catch (e) {
+    say("lMsg", e.code === "auth/too-many-requests" ? "Trop d'essais. Attends quelques minutes puis réessaie." : "Mot de passe incorrect.");
+  }
+  $("lGo").disabled = false;
+};
+$("lPw").addEventListener("keydown", e => { if (e.key === "Enter") $("lGo").click(); });
+$("out").onclick = async () => { try { await signOut(auth); } catch (e) {} location.reload(); };
 
 function home() {
   if (!posters.length) {
@@ -169,7 +238,7 @@ function chips() {
 }
 
 async function edit(p, single) {
-  cur = p; say("gMsg", "");
+  cur = p; say("gMsg", ""); list = []; $("listNav").classList.add("hide"); $("listBox").classList.add("hide"); $("listTxt").value = "";
   $("back").classList.toggle("hide", !!single);
   const f = p.fields[0] || {}; $("gLab").textContent = f.label || "Nom de l'invité";
   $("gName").value = ""; chips();
@@ -195,6 +264,19 @@ function render(cv, withGhost) {
 }
 function draw() { if (bg) render($("cv"), true); }
 
+/* ---- liste d'invités ---- */
+let list = [], li = 0;
+$("listTog").onclick = () => $("listBox").classList.toggle("hide");
+$("listGo").onclick = () => {
+  const seen = new Set(); list = [];
+  $("listTxt").value.split(/\n+/).map(clean).filter(n => n.length >= 2).forEach(n => { if (!seen.has(n.toLowerCase()) && list.length < 200) { seen.add(n.toLowerCase()); list.push(n); } });
+  if (!list.length) return say("gMsg", "Écris au moins un nom, un par ligne.");
+  $("listBox").classList.add("hide"); $("listNav").classList.remove("hide"); at(0);
+};
+function at(i) { li = Math.max(0, Math.min(list.length - 1, i)); $("gName").value = list[li]; $("listPos").textContent = (li + 1) + " / " + list.length; draw(); }
+$("prev").onclick = () => at(li - 1); $("next").onclick = () => at(li + 1);
+function advance() { if (list.length && li < list.length - 1) setTimeout(() => at(li + 1), 600); else if (list.length) say("gMsg", "✅ Liste terminée !", true); }
+
 function toBlob() {
   const c = document.createElement("canvas"); render(c, false);
   return new Promise(r => c.toBlob(r, "image/jpeg", 0.93));
@@ -210,7 +292,7 @@ $("dl").onclick = async () => {
   const b = await toBlob(); if (!b) return say("gMsg", "Erreur. Réessaie.");
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname();
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say("gMsg", "✅ Invitation téléchargée.", true); counted(n);
+  say("gMsg", "✅ Invitation téléchargée.", true); counted(n); advance();
 };
 $("sh").onclick = async () => {
   const n = clean($("gName").value);
@@ -218,7 +300,7 @@ $("sh").onclick = async () => {
   const b = await toBlob(); if (!b) return say("gMsg", "Erreur. Réessaie.");
   const file = new File([b], fname(), { type: "image/jpeg" });
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); say("gMsg", "✅ Partagée.", true); counted(n); }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); say("gMsg", "✅ Partagée.", true); counted(n); advance(); }
     else say("gMsg", "Le partage n'est pas possible ici. Utilise « Télécharger ».");
   } catch (e) { /* annulé */ }
 };
