@@ -288,3 +288,53 @@ transition: opacity .4s ease; animation: introHint 1.8s ease-in-out infinite;
 .omodal .form textarea { min-height: 90px; }
 #oBtn { width: 100%; margin: 16px 0 0; border: 0; cursor: pointer; font: inherit; font-weight: bold; }
 #oBtn:disabled { opacity: .6; cursor: default; }
+
+/* ===== Thème 3 couleurs : vert #12A073 / noir #171717 / jaune #e7b928 (blanc seulement où c'est utile) ===== */
+:root { --green: #12A073; --light: #12A073; }
+html, body { background: var(--green); }
+body { color: #171717; }
+header { background: #171717; border-bottom: 3px solid var(--gold); }
+.logo { color: #fff; }
+nav a { color: #f1f1f1; }
+nav a:hover { color: var(--gold); }
+.hero { background: var(--green); }
+.hero h1 { color: #171717; }
+.hero h1 span { color: #fff; }
+.hero p { color: #0b2a20; }
+.intro { color: #0b2a20; }
+.btn { background: #171717; color: #fff; }
+.btn.gold { background: var(--gold); color: #171717; }
+.hero .btn.gold { box-shadow: 0 2px 0 #171717; }
+section { background: var(--green); }
+.card { background: #fff; border: 0; box-shadow: 0 3px 12px rgba(0,0,0,.18); }
+.card .intro { color: #555; }
+.price { color: #8a6d0a; }
+.chip { border-color: #171717; }
+.chip.active { background: #171717; color: var(--gold); border-color: #171717; }
+.services, .contact { background: #171717; color: #fff; }
+.services h2, .contact h2 { color: #fff; }
+.services .intro, .contact .intro { color: #d6d6d6; }
+.services .price { color: #8a6d0a; }
+.promo { background: var(--gold); }
+.promo .intro { color: #171717; }
+.promo-card { border-color: transparent; }
+.why { background: var(--green); }
+.why .wi { border: 0; box-shadow: 0 3px 12px rgba(0,0,0,.18); }
+.why .intro { color: #0b2a20; }
+.form label { color: #171717; }
+.form label.check { color: #0b2a20; }
+.form label.check a, .hint a { color: #171717; font-weight: bold; }
+.hint { color: #0b2a20; }
+.form input[type=email], .form input[type=text], .form select, .form textarea { border: 2px solid #171717; background: #fff; color: #171717; }
+.mmsg.ok { color: #fff; font-weight: bold; background: #171717; border-radius: 8px; padding: 10px 12px; }
+.mmsg.err { color: #fff; font-weight: bold; background: #8d2222; border-radius: 8px; padding: 10px 12px; }
+.mmsg:empty { padding: 0; background: none; }
+#avis h2, .quote h2, .member h2 { color: #171717; }
+.avis { color: #444; }
+.info-card.creator { border-color: transparent; }
+.when { color: #8d2222; }
+html .xg { background-color: transparent; }
+html .xpill { border-color: #171717; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: #171717; box-shadow: 0 0 0 5px #fff; }
+.hero .pitch p, .pitch p { color: #e8e8e8; }
+.services .card, .contact .card { color: #171717; }
