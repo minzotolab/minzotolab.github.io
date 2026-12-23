@@ -1136,25 +1136,25 @@ openInFbApp("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent
 showHint("Le lien du site s'ouvre pour publication. L'image est enregistrée : ajoute-la à ta publication. La légende est copiée.");
 }
 }
-const CLOTHES_RE = /marque|v[êe]tement/i, MULTI_MAX = 5, MULTI_MIN = 3;
+const CLOTHES_RE = /marque|v[êe]tement/i, LOGO_RE = /logo/i, PHOTO_MAX = 5;
 let multiData = [];
-function isClothes(){ return CLOTHES_RE.test($("projectCategory").value); }
+// Logos et marques de vêtements : 3 à 5 photos. Tout le reste : 2 à 5 photos.
+function photoRule(){ const c = $("projectCategory").value; return { min: (CLOTHES_RE.test(c) || LOGO_RE.test(c)) ? 3 : 2, max: PHOTO_MAX }; }
+function photoTotal(){ return (photoData ? 1 : 0) + multiData.length; }
 function refreshMulti(){
-const on = isClothes();
-$("multiBox").classList.toggle("hidden", !on);
-if (!on) return;
-const n = multiData.length;
-$("multiCount").textContent = n + " image(s) sur " + MULTI_MAX + (n < MULTI_MIN ? " : il en faut au moins " + MULTI_MIN + "." : " : c'est bon" + (n < MULTI_MAX ? ", tu peux en ajouter jusqu'à " + MULTI_MAX + "." : "."));
+const r = photoRule(), n = photoTotal();
+$("multiTitle").textContent = "Photos de ce projet : " + r.min + " minimum, " + r.max + " maximum";
+$("multiCount").textContent = n + " photo(s) sur " + r.max + (n < r.min ? " : il en faut au moins " + r.min + " (la photo du haut compte pour 1)." : " : c'est bon" + (n < r.max ? ", tu peux en ajouter jusqu'à " + r.max + "." : "."));
 $("multiThumbs").innerHTML = multiData.map((d, i) => '<span style="position:relative"><img src="' + d + '" style="width:64px;height:64px;object-fit:cover;border-radius:8px"><button type="button" data-mrm="' + i + '" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c0392b;color:#fff;padding:0">×</button></span>').join("");
 }
 $("projectCategory").addEventListener("change", refreshMulti);
-setInterval(() => { if (isClothes() === $("multiBox").classList.contains("hidden")) refreshMulti(); }, 700);
+let multiSig = ""; setInterval(() => { const sig = $("projectCategory").value + "|" + (photoData ? 1 : 0) + "|" + multiData.length; if (sig !== multiSig) { multiSig = sig; refreshMulti(); } }, 500);
 $("multiThumbs").addEventListener("click", e => { const b = e.target.closest("[data-mrm]"); if (b) { multiData.splice(Number(b.getAttribute("data-mrm")), 1); refreshMulti(); } });
 $("multiPhotos").addEventListener("change", async e => {
 const files = Array.from(e.target.files || []);
 e.target.value = "";
-const room = MULTI_MAX - multiData.length;
-if (files.length > room) say("projectMessage", "Maximum " + MULTI_MAX + " images : les images en trop sont ignorées.");
+const room = PHOTO_MAX - photoTotal();
+if (files.length > room) say("projectMessage", "Maximum " + PHOTO_MAX + " photos : les photos en trop sont ignorées.");
 for (const f of files.slice(0, Math.max(0, room))) {
 try { say("projectMessage", "Préparation des images…", true); multiData.push(await compress(f, 170000)); }
 catch (err) { say("projectMessage", "Une image n'est pas utilisable : " + err.message); }
@@ -1162,25 +1162,31 @@ catch (err) { say("projectMessage", "Une image n'est pas utilisable : " + err.me
 if (files.length <= room) say("projectMessage", "", true);
 refreshMulti();
 });
-async function addClothes(name){
-if (multiData.length < MULTI_MIN) { alert("Pour une marque de vêtements, ajoute au moins " + MULTI_MIN + " images (idéalement " + MULTI_MAX + ")."); return; }
+async function addMulti(name){
+const r = photoRule();
+if (!photoData) { alert("Ajoute d'abord la photo principale (en haut)."); return; }
+if (photoTotal() < r.min) { alert("Pour cette catégorie, ajoute au moins " + r.min + " photos (maximum " + r.max + "). Tu en as " + photoTotal() + "."); return; }
 $("addProjectBtn").disabled = true;
-const total = multiData.length;
+const all = [photoData].concat(multiData);
+const total = all.length;
 try {
-say("projectMessage", "Enregistrement du bloc de " + total + " images…", true);
+say("projectMessage", "Enregistrement du bloc de " + total + " photos…", true);
 const data = {
 name,
 category: $("projectCategory").value,
 description: $("projectDescription").value.trim() || "Aucune description",
-image: multiData[0],
-images: multiData.slice(),
+image: all[0],
+images: all,
 createdAt: serverTimestamp()
 };
 const ref = await addDoc(collection(db,"projects"), data);
 projects.unshift({id: ref.id, ...data});
 multiData = []; $("projectName").value = ""; $("projectDescription").value = "";
+$("projectPhoto").value = ""; photoData = ""; $("photoPreview").classList.add("hidden");
+$("aiAgainBtn").classList.add("hidden"); say("aiMessage","", true);
+autoFilled.projectName = autoFilled.projectCategory = autoFilled.projectDescription = false;
 refreshMulti(); renderProjects();
-say("projectMessage", "Bloc de " + total + " images publié sur le site. Pense à prévenir tes membres (onglet Membres).", true);
+say("projectMessage", "Projet de " + total + " photos publié sur le site. Pense à prévenir tes membres (onglet Membres).", true);
 suggestNews(NEWS_PRESETS.visuels);
 } catch (e) { say("projectMessage", "Échec de l'enregistrement : " + (e.code || e.message)); }
 $("addProjectBtn").disabled = false;
@@ -1188,7 +1194,7 @@ $("addProjectBtn").disabled = false;
 window.addProject = async function () {
 const name = $("projectName").value.trim();
 if (!name) { alert("Entre le nom du projet."); return; }
-if (isClothes()) { addClothes(name); return; }
+addMulti(name); return;
 $("addProjectBtn").disabled = true;
 say("projectMessage","Enregistrement…", true);
 try {

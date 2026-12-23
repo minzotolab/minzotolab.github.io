@@ -120,7 +120,7 @@ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const app = initializeApp({
   apiKey: "AIzaSyDLruZVIQKBQQS6fKW2ZNnCZReJEO5x04k", authDomain: "minzoto-lab.firebaseapp.com",
   projectId: "minzoto-lab", appId: "1:591899158602:web:01677073ff278ab21e9eb3"
-});
+}, "studio");
 const db = getFirestore(app), auth = getAuth(app);
 const $ = id => document.getElementById(id);
 const show = id => { ["vLoad","vBad","vEnter","vLogin","vHome","vEdit"].forEach(v => $(v).classList.toggle("hide", v !== id)); window.scrollTo(0, 0); };

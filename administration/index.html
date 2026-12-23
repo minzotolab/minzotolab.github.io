@@ -78,12 +78,12 @@
 <section id="projects">
 <div class="panel">
 <h2>Ajouter un projet</h2>
-<label for="projectPhoto">Photo (logo, affiche, visuel)</label>
+<label for="projectPhoto">Photo principale (logo, affiche, visuel)</label>
 <input id="projectPhoto" type="file" accept="image/*">
 <img id="photoPreview" class="preview hidden" alt="Aperçu">
-<div id="multiBox" class="notice hidden">
-<strong>Marque de vêtements : ajoute 5 images (minimum 3)</strong>
-<span class="muted" style="display:block">Les images seront regroupées dans un seul bloc sur le site : le visiteur clique pour voir toutes les photos.</span>
+<div id="multiBox" class="notice">
+<strong id="multiTitle">Photos de ce projet</strong>
+<span class="muted" style="display:block">Ajoute ici les autres photos. Elles seront regroupées dans un seul bloc sur le site : le visiteur clique pour voir toutes les photos.</span>
 <input id="multiPhotos" type="file" accept="image/*" multiple>
 <p id="multiCount" class="muted"></p>
 <div id="multiThumbs" style="display:flex;flex-wrap:wrap;gap:8px"></div>
