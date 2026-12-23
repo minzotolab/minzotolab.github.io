@@ -289,52 +289,107 @@ transition: opacity .4s ease; animation: introHint 1.8s ease-in-out infinite;
 #oBtn { width: 100%; margin: 16px 0 0; border: 0; cursor: pointer; font: inherit; font-weight: bold; }
 #oBtn:disabled { opacity: .6; cursor: default; }
 
-/* ===== Thème 3 couleurs : vert #12A073 / noir #171717 / jaune #e7b928 (blanc seulement où c'est utile) ===== */
-:root { --green: #12A073; --light: #12A073; }
+/* ===== Nouveau look MINZOTO : vert #12A073 / noir #171717 / jaune #e7b928 (cartes à gros contour et ombre pleine) ===== */
+:root { --green: #12A073; --light: #12A073; --ink: #171717; }
 html, body { background: var(--green); }
-body { color: #171717; }
-header { background: #171717; border-bottom: 3px solid var(--gold); }
-.logo { color: #fff; }
-nav a { color: #f1f1f1; }
-nav a:hover { color: var(--gold); }
-.hero { background: var(--green); }
-.hero h1 { color: #171717; }
-.hero h1 span { color: #fff; }
-.hero p { color: #0b2a20; }
-.intro { color: #0b2a20; }
-.btn { background: #171717; color: #fff; }
-.btn.gold { background: var(--gold); color: #171717; }
-.hero .btn.gold { box-shadow: 0 2px 0 #171717; }
-section { background: var(--green); }
-.card { background: #fff; border: 0; box-shadow: 0 3px 12px rgba(0,0,0,.18); }
-.card .intro { color: #555; }
-.price { color: #8a6d0a; }
-.chip { border-color: #171717; }
-.chip.active { background: #171717; color: var(--gold); border-color: #171717; }
-.services, .contact { background: #171717; color: #fff; }
-.services h2, .contact h2 { color: #fff; }
-.services .intro, .contact .intro { color: #d6d6d6; }
-.services .price { color: #8a6d0a; }
-.promo { background: var(--gold); }
-.promo .intro { color: #171717; }
-.promo-card { border-color: transparent; }
-.why { background: var(--green); }
-.why .wi { border: 0; box-shadow: 0 3px 12px rgba(0,0,0,.18); }
-.why .intro { color: #0b2a20; }
-.form label { color: #171717; }
-.form label.check { color: #0b2a20; }
-.form label.check a, .hint a { color: #171717; font-weight: bold; }
-.hint { color: #0b2a20; }
-.form input[type=email], .form input[type=text], .form select, .form textarea { border: 2px solid #171717; background: #fff; color: #171717; }
-.mmsg.ok { color: #fff; font-weight: bold; background: #171717; border-radius: 8px; padding: 10px 12px; }
-.mmsg.err { color: #fff; font-weight: bold; background: #8d2222; border-radius: 8px; padding: 10px 12px; }
-.mmsg:empty { padding: 0; background: none; }
-#avis h2, .quote h2, .member h2 { color: #171717; }
-.avis { color: #444; }
-.info-card.creator { border-color: transparent; }
-.when { color: #8d2222; }
+body { color: var(--ink); }
+h2 { font-size: clamp(28px, 7vw, 44px); font-weight: 900; line-height: 1.05; letter-spacing: -.5px; margin: 0 0 14px; }
+h2::after { content: ""; display: block; width: 64px; height: 8px; background: var(--gold); border: 2px solid var(--ink); border-radius: 99px; margin: 14px 0 0; }
+.member h2::after, .quote h2::after, .contact h2::after, .why h2::after { margin-left: auto; margin-right: auto; }
+.intro { color: #06281d; font-size: 16px; }
+section { background: var(--green); padding: 64px 6%; }
+@media (min-width: 900px) { section { padding: 84px 9%; } }
+
+/* En-tête */
+header { background: var(--green); border-bottom: 3px solid var(--ink); position: sticky; top: 0; z-index: 30; }
+.logo { color: var(--ink); font-weight: 900; letter-spacing: -.5px; }
+.logo span { background: var(--ink); color: var(--gold); padding: 2px 9px; border-radius: 8px; margin-left: 3px; }
+nav a { color: var(--ink); font-weight: 700; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--gold); }
+.join-top { background: var(--gold); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); animation: none; }
+.join-top:hover { background: #f0c63c; }
+
+/* Accueil : bloc noir arrondi */
+.hero { background: var(--ink); border-radius: 0 0 36px 36px; padding-bottom: 34px; position: relative; z-index: 1; }
+.hero h1 { color: #fff; font-weight: 900; letter-spacing: -1px; }
+.hero h1 span { color: var(--gold); }
+.hero p, .hero p#heroText { color: #d9d9d9; }
+.logo-stars { width: 70px; }
+.hero .btn { border: 2px solid var(--gold); background: transparent; color: #fff; box-shadow: none; }
+.hero .btn.gold { background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 var(--green); }
+.info-card { border: 2px solid var(--ink); }
+.pitch { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.pitch b { color: var(--ink); }
+.pitch p, .hero .pitch p { color: #2b2b2b; }
+.pitch .btn, .hero .pitch .btn { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: none; }
+.creator { background: #fff; border-color: #fff; }
+.creator p, .hero .creator p { color: #333; }
+.xpill { background: transparent; border-color: var(--gold); color: #fff; box-shadow: none; }
+.xpill b { color: var(--gold); }
 html .xg { background-color: transparent; }
-html .xpill { border-color: #171717; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: #171717; box-shadow: 0 0 0 5px #fff; }
-.hero .pitch p, .pitch p { color: #e8e8e8; }
-.services .card, .contact .card { color: #171717; }
+
+/* Boutons */
+.btn { background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 999px; font-weight: 800; padding: 13px 24px; box-shadow: 3px 3px 0 var(--gold); }
+.btn.gold { background: var(--gold); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* Cartes */
+.card { background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.card h3 { font-weight: 900; }
+.card .intro { color: #555; font-size: 14px; }
+.art { background: var(--gold); color: var(--ink); border-bottom: 2px solid var(--ink); letter-spacing: 1px; font-weight: 900; }
+.card:nth-child(2) .art { background: var(--ink); color: var(--gold); }
+.card:nth-child(3) .art { background: var(--green); color: var(--ink); }
+.card:nth-child(4) .art { background: #fff; color: var(--ink); }
+.art.has-img { background: #f4f4f2; }
+.price { color: #7a5f06; font-weight: 900; }
+.chip { border: 2px solid var(--ink); background: #fff; font-weight: 700; }
+.chip.active { background: var(--ink); color: var(--gold); }
+.badge { border: 2px solid var(--ink); }
+
+/* Tarifs : section noire */
+.services { background: var(--ink); color: #fff; }
+.services h2 { color: #fff; }
+.services .intro { color: #d6d6d6; }
+.services .card { color: var(--ink); border-color: var(--gold); box-shadow: 6px 6px 0 var(--gold); }
+
+/* Promotions : section jaune */
+.promo { background: var(--gold); }
+.promo .intro { color: var(--ink); }
+.promo h2::after { background: var(--ink); border-color: var(--ink); }
+.promo-card { border-color: var(--ink); }
+
+/* Pourquoi choisir */
+.why { background: var(--green); }
+.why .wi { background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+.why .wn { background: var(--gold); color: var(--ink); border: 2px solid var(--ink); }
+.why .intro { color: #06281d; }
+
+/* Devis : section jaune */
+.quote { background: var(--gold); }
+.quote h2::after { background: var(--green); }
+.quote .intro, .quote .hint, .quote .form label { color: var(--ink); }
+
+/* Membre : vert */
+.member { background: var(--green); }
+
+/* Formulaires */
+.form label { color: var(--ink); }
+.form label.check, .hint { color: #1f1f1f; }
+.form label.check a, .hint a { color: var(--ink); font-weight: 800; }
+.form input[type=email], .form input[type=text], .form select, .form textarea { border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.form input:focus, .form select:focus, .form textarea:focus { box-shadow: 4px 4px 0 var(--ink); outline: 0; }
+.mmsg.ok { color: #fff; font-weight: bold; background: var(--ink); border-radius: 10px; padding: 10px 12px; }
+.mmsg.err { color: #fff; font-weight: bold; background: #8d2222; border-radius: 10px; padding: 10px 12px; }
+.mmsg:empty { padding: 0; background: none; }
+.avis { color: #444; }
+
+/* Contact + pied de page : noir */
+.contact { background: var(--ink); color: #fff; }
+.contact h2 { color: var(--gold); }
+.contact .intro { color: #d6d6d6; }
+.contact .btn.gold { box-shadow: 3px 3px 0 var(--green); border-color: var(--gold); }
+footer { background: var(--ink); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--ink); box-shadow: 0 0 0 6px #fff; }
