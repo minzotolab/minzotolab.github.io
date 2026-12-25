@@ -1139,9 +1139,12 @@ showHint("Le lien du site s'ouvre pour publication. L'image est enregistrée : a
 const CLOTHES_RE = /marque|v[êe]tement/i, LOGO_RE = /logo/i, PHOTO_MAX = 5;
 let multiData = [];
 // Logos et marques de vêtements : 3 à 5 photos. Tout le reste : 2 à 5 photos.
-function photoRule(){ const c = $("projectCategory").value; return { min: (CLOTHES_RE.test(c) || LOGO_RE.test(c)) ? 3 : 2, max: PHOTO_MAX }; }
+function isMulti(){ const c = $("projectCategory").value; return CLOTHES_RE.test(c) || LOGO_RE.test(c); }
+// Logos et marques de vêtements : 3 à 5 photos. Toutes les autres catégories : 1 seule photo.
+function photoRule(){ return { min: 3, max: PHOTO_MAX }; }
 function photoTotal(){ return (photoData ? 1 : 0) + multiData.length; }
 function refreshMulti(){
+$("multiBox").classList.toggle("hidden", !isMulti());
 const r = photoRule(), n = photoTotal();
 $("multiTitle").textContent = "Photos de ce projet : " + r.min + " minimum, " + r.max + " maximum";
 $("multiCount").textContent = n + " photo(s) sur " + r.max + (n < r.min ? " : il en faut au moins " + r.min + " (la photo du haut compte pour 1)." : " : c'est bon" + (n < r.max ? ", tu peux en ajouter jusqu'à " + r.max + "." : "."));
@@ -1194,7 +1197,7 @@ $("addProjectBtn").disabled = false;
 window.addProject = async function () {
 const name = $("projectName").value.trim();
 if (!name) { alert("Entre le nom du projet."); return; }
-addMulti(name); return;
+if (isMulti()) { addMulti(name); return; }
 $("addProjectBtn").disabled = true;
 say("projectMessage","Enregistrement…", true);
 try {
